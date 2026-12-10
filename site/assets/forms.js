@@ -56,6 +56,9 @@
     var C = content();
     var opts = options || {};
     var labels = C.forms.labels;
+    /* §74: on an accelerator's own page the message hint is its kind's
+       (shared.productKinds.<kind>.messageHint); everywhere else, the site's. */
+    var pageKind = (UI.productKind && UI.productKind((C.products || []).filter(function (p) { return p.slug === opts.product; })[0])) || {};
     var meta = instance(kind);
     var uid = "form-" + kind + "-" + Math.random().toString(36).slice(2, 8);
     var submitLabel = opts.submitLabel || labels.submitDemo;
@@ -108,7 +111,7 @@
           field({
             id: uid + "-message", label: labels.message, wide: true,
             control: '<textarea class="textarea" id="' + uid + '-message" name="message" placeholder="' +
-              UI.esc(labels.messagePlaceholder) + '"></textarea>'
+              UI.esc(pageKind.messageHint || labels.messagePlaceholder) + '"></textarea>'
           }) +
           '<div class="field field--wide">' +
             '<label class="checkline"><input type="checkbox" name="consent" required>' +

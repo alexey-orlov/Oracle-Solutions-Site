@@ -260,6 +260,9 @@ window.SITE_CONTENT = {
            an accelerator has not; its two uses instead. */
         formSub: "Tell us the account or project you have in mind, and when the team needs the platform.",
         contactBlurb: "Your first call for a live demo or the first environment of a project.",
+        /* The hint in the ask's message box (forms.js): the site's asks for
+           the volume and today's process, which a platform build has not. */
+        messageHint: "The region, and whether the customer's OCI tenancy is ready.",
         labels: {
           /* The Overview's figures measure the setup, not a business number. */
           outcomes: "What changes in the setup",
