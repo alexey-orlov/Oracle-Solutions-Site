@@ -2824,6 +2824,278 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 }
 /* ===== end Round 22 · Technology and Delivery ===== */
 
+/* ===== ai-data-platform-accelerator:BEGIN · the accelerator kind (PROVENANCE §74) =====
+   An accelerator's Technology tab draws the pack's deployment diagram in the
+   strip's shapes and colours (grey boxes on an 8px cut, the blue-ringed
+   tenancy on a 12px cut, white rings inside it), then what it sets up beside
+   the Oracle products widget; its Delivery tab is the two ways SoftServe uses
+   it over what the customer provides and what stays with the project. */
+.tech--accelerator { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3rem); }
+.dp-wrap { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+
+.dp {
+  --flow-blue: #1485c4;
+  --flow-pipe: #4a8fbc;
+  --flow-cloud: #f4fafe;
+  --flow-node-ring: #a9d3f1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: .5rem;
+  margin: 0;
+  min-width: 0;
+}
+.dp-col { display: flex; flex-direction: column; gap: .625rem; min-width: 0; }
+.dp-head { font-size: .75rem; font-weight: 700; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.dp-who { font-size: .875rem; line-height: 1.4; color: var(--text-body); text-wrap: balance; }
+.dp-name { font-weight: 700; font-size: 1rem; line-height: 1.25; color: inherit; text-wrap: balance; }
+.dp-sub { font-size: .875rem; line-height: 1.35; color: var(--text-muted); text-wrap: balance; }
+
+.dp-steps { display: flex; flex-direction: column; gap: 1.75rem; margin: 0; padding: 0; list-style: none; }
+.dp-step { position: relative; display: flex; flex-direction: column; }
+.dp-card, .dp-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .25rem;
+  padding: .875rem .875rem 1rem;
+  text-align: center;
+  color: var(--text);
+  background: var(--bg-raised);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+.dp-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1.375rem;
+  width: 2px;
+  height: 1rem;
+  margin-left: -1px;
+  background: var(--flow-pipe);
+}
+.dp-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1.5rem;
+  margin-left: -6px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--flow-pipe);
+}
+.dp-step.is-strong .dp-card { background: var(--text); color: #ffffff; }
+.dp-step.is-strong .dp-sub { color: rgba(255, 255, 255, .82); }
+
+.dp-link, .dp-down { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.dp-arrow-glyph { width: 1.75rem; height: .875rem; fill: none; stroke: var(--flow-pipe); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); }
+.dp-link { padding: .375rem 0; }
+
+.dp-tenancy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  height: 100%;
+  padding: 1rem 1rem 1.125rem;
+  background: var(--flow-cloud);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+.dp-tenancy::before, .dp-platform::before, .dp-service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dp-tenancy::before {
+  background: var(--flow-blue);
+  clip-path: polygon(evenodd,
+    12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px, 12px 0,
+    12.62px 1.5px, 1.5px 12.62px, 1.5px calc(100% - 12.62px), 12.62px calc(100% - 1.5px),
+    calc(100% - 12.62px) calc(100% - 1.5px), calc(100% - 1.5px) calc(100% - 12.62px),
+    calc(100% - 1.5px) 12.62px, calc(100% - 12.62px) 1.5px, 12.62px 1.5px);
+}
+.dp-tenancy-label {
+  display: flex;
+  flex-direction: column;
+  gap: .125rem;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--flow-blue);
+}
+.dp-tenancy-sub { font-weight: 400; }
+
+.dp-platform, .dp-service {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .25rem;
+  padding: .875rem .875rem 1rem;
+  text-align: center;
+  color: var(--text);
+  background: #ffffff;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+.dp-platform::before, .dp-service::before {
+  background: var(--flow-node-ring);
+  clip-path: polygon(evenodd,
+    8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px, 8px 0,
+    8.41px 1px, 1px 8.41px, 1px calc(100% - 8.41px), 8.41px calc(100% - 1px),
+    calc(100% - 8.41px) calc(100% - 1px), calc(100% - 1px) calc(100% - 8.41px),
+    calc(100% - 1px) 8.41px, calc(100% - 8.41px) 1px, 8.41px 1px);
+}
+.dp-platform::before { background: var(--flow-blue); }
+.dp-platform .dp-name { font-size: 1.125rem; }
+.dp-ready {
+  margin-top: .375rem;
+  padding-top: .5rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: .8125rem;
+  line-height: 1.4;
+  color: var(--action-pressed);
+  text-wrap: balance;
+}
+
+.dp-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.dp-optional {
+  align-self: center;
+  margin-top: .25rem;
+  padding: .0625rem .375rem;
+  border: 1px dashed var(--flow-pipe);
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--action-pressed);
+}
+
+.dp-guards { display: flex; flex-direction: column; gap: .5rem; padding-top: .25rem; }
+.dp-guards-title { font-size: .75rem; font-weight: 700; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; text-align: center; color: var(--flow-blue); }
+.dp-guard-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.dp-guard {
+  display: flex;
+  flex-direction: column;
+  gap: .125rem;
+  padding: .625rem .625rem .75rem;
+  text-align: center;
+  color: var(--text);
+  background: #e3f0f9;
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px),
+    calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+}
+.dp-guard .dp-name { font-size: .875rem; }
+.dp-guard .dp-sub { font-size: .8125rem; }
+
+.dp-box--outcome { background: var(--action); color: #ffffff; }
+.dp-box--outcome .dp-sub { color: rgba(255, 255, 255, .88); }
+.dp-down { padding: .125rem 0; }
+
+.dp-outside { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; margin-top: 1rem; }
+.dp-box--outside {
+  background: transparent;
+  clip-path: none;
+  border: 1.5px dashed var(--flow-pipe);
+}
+.dp-in { position: relative; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.25rem; }
+.dp-in-line { position: relative; display: block; width: 0; height: 2.25rem; border-left: 2px dashed var(--flow-pipe); order: -1; }
+.dp-in-line::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -7px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 8px solid var(--flow-pipe);
+}
+.dp-in-label { font-size: .8125rem; line-height: 1.3; color: var(--text-muted); }
+
+/* From 1024px: three columns, Deploy and Use either side of the tenancy, the
+   arrows pointing right, and "data in" pointing left into the tenancy. */
+@media (min-width: 1024px) {
+  .dp { grid-template-columns: minmax(0, 21fr) 2.25rem minmax(0, 54fr) 2.25rem minmax(0, 21fr); column-gap: .375rem; align-items: stretch; }
+  .dp-arrow-glyph { transform: none; }
+  .dp-down .dp-arrow-glyph { transform: rotate(90deg); }
+  .dp-link { padding: 0; }
+  .dp-col--deploy .dp-steps { flex: 1; justify-content: center; }
+  .dp-outside { margin-top: auto; }
+  .dp-in { flex-direction: column; align-items: stretch; gap: .25rem; min-height: 0; margin-left: calc(-2.25rem - .75rem); }
+  .dp-in-line { order: 0; width: auto; height: 0; border-left: 0; border-top: 2px dashed var(--flow-pipe); }
+  .dp-in-line::before { top: -7px; left: -2px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 0; border-right: 8px solid var(--flow-pipe); }
+  .dp-in-label { order: -1; text-align: center; }
+}
+
+/* What it sets up, beside the Oracle products widget (the .tech-grid
+   columns); the areas two across where they fit. */
+.ax-areas { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.ax-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2rem; }
+.ax-area { display: flex; flex-direction: column; gap: .625rem; padding-top: .875rem; border-top: 1px solid var(--border-hairline); }
+.ax-area-name { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.3; letter-spacing: 0; color: var(--text); }
+.ax-list li.is-later { color: var(--text-muted); }
+.ax-later {
+  display: inline-block;
+  margin-left: .25rem;
+  padding: 0 .375rem;
+  border: 1px dashed var(--flow-pipe, #4a8fbc);
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--action-pressed);
+  white-space: nowrap;
+}
+
+/* The widget's Required / Optional tag (an accelerator's picks only). */
+.op-need {
+  align-self: flex-start;
+  margin-top: .25rem;
+  padding: .0625rem .375rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.op-need--required { background: var(--surface-select); color: var(--action-pressed); }
+.op-need--optional { border: 1px dashed #4a8fbc; color: var(--text-muted); }
+
+/* Delivery: the two ways SoftServe uses it, then what the customer provides
+   beside what stays with the project. */
+.aw { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3rem); }
+.aw-block { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.aw-ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.aw-way {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1.25rem 1.25rem 1.375rem;
+  background: var(--bg-raised);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+.aw-when { align-self: flex-start; padding: .125rem .5rem; font-size: .8125rem; font-weight: 700; line-height: 1.5; color: #ffffff; background: var(--action); }
+.aw-name { font-family: var(--font-sans); font-weight: 400; font-size: 1.25rem; line-height: 1.25; letter-spacing: 0; color: var(--text); text-wrap: balance; }
+.aw-text { font-size: .9375rem; line-height: 1.5; color: var(--text-body); text-wrap: pretty; }
+.aw-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.aw-out { display: flex; flex-direction: column; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.aw-out li { display: flex; gap: .625rem; font-size: var(--fs-sm); line-height: 1.55; color: var(--text-body); }
+.aw-out .icon { width: .875rem; height: .875rem; flex: none; margin-top: .3125rem; color: var(--text-muted); }
+
+@media (min-width: 768px) {
+  .aw-ways, .aw-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* ===== ai-data-platform-accelerator:END ===== */
+
 /* ——— skip link ———————————————————————————————————————— */
 
 .skip-link {
