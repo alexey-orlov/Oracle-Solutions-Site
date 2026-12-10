@@ -41,8 +41,10 @@ var C = sandbox.window.SITE_CONTENT;
 var CFG = sandbox.window.SITE_CONFIG;
 
 /* How many solution-kind products the catalog holds; accelerators
-   (`kind: "accelerator"`, PROVENANCE §74) are not counted. Adding a solution
-   changes this one number. */
+   (`kind: "accelerator"`, PROVENANCE §74) are not counted. The exact count
+   (7 → 8 → 9 → 10 as products were added) only catches a product lost or
+   duplicated by an edit: no other rule reads it, and no layout or job group
+   depends on it. Adding a solution raises this one number in the same change. */
 var EXPECTED_SOLUTION_PRODUCTS = 10;
 /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — a product's kind. A
    product with no `kind` is a solution and every rule below applies to it as
