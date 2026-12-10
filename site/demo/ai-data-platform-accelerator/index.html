@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pack-spec" content="pack-spec sha256:aefdef348d11 commit:uncommitted">
+<title>AI Data Platform accelerator · Interactive walkthrough</title>
+<meta name="claude:search" content="A guided walkthrough on synthetic data: a SoftServe engineer builds a ready Oracle AI Data Platform environment in a customer's own OCI tenancy with a Terraform stack in OCI Resource Manager. A read-only preflight check, one form whose inputs carry through, one run of about 40 minutes that also sets up the Workbench, the outputs, and day-2 scripts to hand over, start and stop, and tear down. Dark interface with green accents; a six-step interactive tour.">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="ad-body">
+
+<header class="ad-top">
+  <div class="ad-brand"><span class="ad-mark" aria-hidden="true"></span><b class="ad-brand-name">AI Data Platform accelerator</b></div>
+  <nav class="ad-tabs" role="tablist" id="tabs"></nav>
+  <div class="ad-right">
+    <span class="ad-chip ad-chip-data">Synthetic data</span>
+    <span class="ad-tour-pill" id="tour-pill" hidden>Guided walkthrough</span>
+    <button type="button" class="ad-tour-toggle" id="tour-toggle">Restart walkthrough</button>
+  </div>
+</header>
+
+<main class="ad-main" id="app"></main>
+
+<!-- toast -->
+<div class="ad-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- welcome / end card -->
+<div class="modal ad-gate" id="gate" hidden>
+  <div class="modal-card">
+    <h2 class="ad-gate-title" id="gate-title">One form, one run, a ready AI Data Platform</h2>
+    <p class="ad-gate-body" id="gate-body">A SoftServe engineer builds Oracle AI Data Platform in a customer's own OCI tenancy: a read-only check, one form, one run. Follow it from the check to the team's first sign-in.</p>
+    <p class="ad-gate-steps" id="gate-steps">6 steps · about 4 minutes</p>
+    <div class="gate-actions">
+      <button class="ad-btn-fill" id="gate-start" type="button">Start the walkthrough</button>
+      <button class="ad-btn-ghost" id="gate-free" type="button">Explore on my own</button>
+    </div>
+    <div id="gate-try" hidden></div>
+    <p class="gate-note">Synthetic data: tenancy, names, links and IDs. Screens are simplified.</p>
+  </div>
+</div>
+
+<!-- tour callout -->
+<div class="tour" id="tour" hidden>
+  <div class="tour-card">
+    <div class="tour-top">
+      <span class="tour-step" id="tour-step"></span>
+      <button class="tour-close" id="tour-skip" type="button" aria-label="Skip this step">Skip</button>
+    </div>
+    <strong class="tour-title" id="tour-title"></strong>
+    <p class="tour-body" id="tour-body"></p>
+    <div class="tour-progress" id="tour-progress"></div>
+    <button class="tour-next" id="tour-next" type="button" hidden>Next</button>
+  </div>
+</div>
+
+<script src="tour-engine.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

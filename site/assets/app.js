@@ -219,6 +219,15 @@
       (kind.icon ? icon(kind.icon, "chip-icon") : "") +
       "<span>" + esc(kind.chip) + "</span></span>";
   }
+
+  /* The ask's lead on a product's Contacts tab. The site's lead offers a
+     workshop and a Jumpstart proof of value, which an accelerator has not,
+     so a kind may carry its own (shared.productKinds.<kind>.formSub). */
+  function talkSub(slug) {
+    var product = slug ? C.products.filter(function (p) { return p.slug === slug; })[0] : null;
+    var kind = productKind(product);
+    return (kind && kind.formSub) || C.forms.demo.sub;
+  }
   /* ai-data-platform-accelerator:END */
 
   /* A badge is an action, not a label — which is why it is read off the config
@@ -529,7 +538,7 @@
 
     var talkPanel = '<div class="contact-pane" id="' + talkPane + '"' +
       (withKit ? ' role="tabpanel" aria-labelledby="' + talkTab + '"' : "") + ">" +
-        '<p class="body-text contact-split-sub">' + esc(C.forms.demo.sub) + "</p>" +
+        '<p class="body-text contact-split-sub">' + esc(talkSub(opts.product)) + "</p>" + /* §74: a kind's own lead */
         (forms
           ? '<div class="contact-talk-form">' + forms.render("demo", {
               product: opts.product, heading: false, submitLabel: ask

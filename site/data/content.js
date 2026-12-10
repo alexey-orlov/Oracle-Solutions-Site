@@ -253,8 +253,11 @@ window.SITE_CONTENT = {
            chip says Planned. */
         metricKinds: {
           estimated: { tooltip: "SoftServe's estimate, set against building the same by hand." },
-          forecast: { chip: "Planned", tooltip: "Planned by SoftServe; not yet run with a customer." }
+          forecast: { chip: "Planned", tooltip: "SoftServe's plan, not a measured result." }
         },
+        /* The ask's lead on the kind's Contacts tab (app.js talkSub): no
+           workshop or proof of value, which an accelerator has not. */
+        formSub: "Tell us the account or project you have in mind. SoftServe builds the platform in the customer's own tenancy, for a live demo or the first environment of a project.",
         labels: {
           deployAria: "How the accelerator builds the platform",
           dataIn: "data in",
@@ -3506,7 +3509,7 @@ window.SITE_CONTENT = {
               unit: "minutes of an engineer's work",
               direction: "down",
               scale: { min: 0, max: 480 },
-              before: { value: 480, label: "1 day" },
+              before: { value: 420, label: "6–8 h" },
               after: { value: 15, label: "15 min" }
             },
             line: "The check, the form and the start, before the run goes on unattended."
@@ -3577,7 +3580,7 @@ window.SITE_CONTENT = {
           {
             n: 5,
             title: "Hand over, run and exit",
-            text: "Links and next steps arrive as a handover; a test sign-in as a team member proves the team's rights. Scripts stop and start compute; teardown removes all the run created.",
+            text: "Links and next steps arrive as a handover; a test run as a team member proves the team's rights. Scripts stop and start compute; teardown removes all the run created.",
             shot: {
               full: "assets/img/steps/ai-data-platform-accelerator-5.jpg",
               alt: "The handover for the team: links, next steps and the smoke test's result, beside the start, stop and teardown scripts."
