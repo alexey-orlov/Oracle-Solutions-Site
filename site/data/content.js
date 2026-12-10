@@ -255,10 +255,14 @@ window.SITE_CONTENT = {
           estimated: { tooltip: "SoftServe's estimate, set against building the same by hand." },
           forecast: { chip: "Planned", tooltip: "SoftServe's plan, not a measured result." }
         },
-        /* The ask's lead on the kind's Contacts tab (app.js talkSub): no
-           workshop or proof of value, which an accelerator has not. */
+        /* The ask's lead on the kind's Contacts tab (app.js talkSub), and the
+           line under its contact card (app.js talkBlurb): no workshop, which
+           an accelerator has not; its two uses instead. */
         formSub: "Tell us the account or project you have in mind. SoftServe builds the platform in the customer's own tenancy, for a live demo or the first environment of a project.",
+        contactBlurb: "Your first call for a live demo or the first environment of a project.",
         labels: {
+          /* The Overview's figures measure the setup, not a business number. */
+          outcomes: "What changes in the setup",
           deployAria: "How the accelerator builds the platform",
           dataIn: "data in",
           optional: "optional",
@@ -3562,7 +3566,7 @@ window.SITE_CONTENT = {
           {
             n: 3,
             title: "One run builds everything",
-            text: "The run, about 40 minutes and unattended, builds an isolated compartment, team access, a vault, a budget alert, the database, a landing bucket, AI models and the platform.",
+            text: "The run, about 40 minutes and unattended, builds an isolated compartment, team access, a vault, a budget alert, the database, an optional landing bucket and the platform, with access to AI models.",
             shot: {
               full: "assets/img/steps/ai-data-platform-accelerator-3.jpg",
               alt: "The run in OCI Resource Manager: the compartment, access, vault, database, bucket and platform created in turn."
@@ -3571,7 +3575,7 @@ window.SITE_CONTENT = {
           {
             n: 4,
             title: "The Workbench is set up",
-            text: "Inside the same run, the Workbench, the platform's workspace where the team builds, gets the team's role, the database as a catalog and notebooks that stop when idle.",
+            text: "Inside the same run, the Workbench, the platform's workspace where the team builds, gets the team's role, the database connected and ready to query, and notebooks that stop when idle.",
             shot: {
               full: "assets/img/steps/ai-data-platform-accelerator-4.jpg",
               alt: "The Workbench after the run: the team's role, the database catalog and a notebook cluster set to stop when idle."
@@ -3636,7 +3640,7 @@ window.SITE_CONTENT = {
             },
             services: [
               { name: "Oracle Autonomous AI Lakehouse", sub: "business data, vector search, low-code apps" },
-              { name: "OCI Generative AI", sub: "chat and embedding models" },
+              { name: "OCI Generative AI", sub: "chat and embedding models on demand" },
               { name: "OCI Object Storage", sub: "landing bucket for files from outside", optional: true }
             ],
             guardrailsTitle: "Built-in guardrails",
@@ -3714,7 +3718,7 @@ window.SITE_CONTENT = {
           {
             name: "A live demo in the customer's tenancy",
             when: "1 day, planned",
-            text: "The environment ready in under an hour, sample data loaded and the customer walked through the Workbench the same day."
+            text: "SoftServe builds the platform in the morning, loads sample data and walks the customer through the Workbench in the afternoon."
           },
           {
             name: "The first environment of a project",
@@ -3728,8 +3732,7 @@ window.SITE_CONTENT = {
         ],
         notIncluded: [
           "Loading data and building pipelines, dashboards or agents: the project's work",
-          "Connecting source systems such as ERP or HR: project work; files can land in the bucket",
-          "Private networking: the next version"
+          "Connecting source systems such as ERP or HR: project work; files can land in the bucket"
         ]
       }
     }
