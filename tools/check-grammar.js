@@ -5,8 +5,11 @@
  *
  *   node tools/check-grammar.js
  *
- * Exits 0 and prints "OK" when all seven products pass; exits 1 and lists
- * every failure otherwise. No dependencies.
+ * Exits 0 and prints "OK" when every product passes; exits 1 and lists
+ * every failure otherwise. No dependencies. A product is a solution (no
+ * `kind`) or an accelerator (`kind: "accelerator"`, PROVENANCE §74), which
+ * has rules of its own (checkAccelerator) and is exempt from a few of the
+ * solution's, each a branch on isAccelerator().
  */
 
 "use strict";
@@ -305,7 +308,118 @@ function checkHeroImage(where, image) {
    because it is its catalog tile's photograph (the Services page, which had
    one, left in round 18). */
 
+/* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — an accelerator's own
+   rules: the kind's chip in place of a job group, the deployment diagram, the
+   capability areas, the Oracle products marked required or optional, the
+   ways SoftServe uses it, what the customer provides and what stays with
+   the project, and figures that are never printed as proven. */
+var ACCELERATOR_TABS = ["overview", "technology", "delivery", "contacts"];
+var ACCELERATOR_LABELS = ["deployAria", "dataIn", "optional", "required", "optionalPick", "featuresTitle", "roadmap", "ways", "prerequisites", "notIncluded"];
+function checkAcceleratorKind() {
+  var kind = ((C.shared || {}).productKinds || {}).accelerator;
+  var kw = "shared.productKinds.accelerator";
+  if (!kind) return fail(kw, "missing — an accelerator's chip, tabs and labels are read here");
+  ["chip", "tooltip", "icon", "kitNext"].forEach(function (k) {
+    if (!str(kind[k])) fail(kw, k + " missing");
+  });
+  var appK = fs.readFileSync(path.join(root, "site/assets/app.js"), "utf8");
+  if (str(kind.icon) && appK.indexOf('"' + kind.icon + '":') === -1) fail(kw, 'icon "' + kind.icon + '" is not in assets/app.js ICONS');
+  if (str(kind.kitNext) && kind.kitNext.indexOf("{link}") === -1) fail(kw, "kitNext must carry {link} — the confirmation's way to the ask");
+  if (str(kind.kitNext) && /\{povDuration\}|proof of value/i.test(kind.kitNext)) fail(kw, "kitNext names a proof of value — an accelerator runs none of its own");
+  if (!arr(kind.tabs) || kind.tabs.join(",") !== ACCELERATOR_TABS.join(",")) {
+    fail(kw, "tabs must be " + ACCELERATOR_TABS.join(", ") + " — no Use cases tab (§74)");
+  }
+  ACCELERATOR_LABELS.forEach(function (k) {
+    if (!str((kind.labels || {})[k])) fail(kw + ".labels", k + " missing");
+  });
+  Object.keys(kind.metricKinds || {}).forEach(function (k) {
+    if (METRIC_KINDS.indexOf(k) === -1) fail(kw + ".metricKinds", '"' + k + '" is not ' + METRIC_KINDS.join(" / "));
+    else if (!str((kind.metricKinds[k] || {}).tooltip)) fail(kw + ".metricKinds." + k, "tooltip missing");
+  });
+}
+
+function checkAccelerator(p, w) {
+  var kind = ((C.shared || {}).productKinds || {}).accelerator || {};
+  var o = p.overview || {};
+  var t = p.technology || {};
+  var dl = p.delivery || {};
+  if (p.category !== undefined) fail(w, "an accelerator has no job group — delete category; its chip is the kind's (§74)");
+  if (p.categoryChip !== kind.chip) fail(w, 'categoryChip is "' + p.categoryChip + '" — an accelerator\'s chip is "' + kind.chip + '"');
+  (o.metrics || []).forEach(function (m, i) {
+    if (m.kind === "proven") fail(w + ".metrics[" + i + "]", "an accelerator has no customer case yet — nothing is printed as proven");
+  });
+  if (((C.overview || {}).caseStudies || []).some(function (c) { return c.product && c.product.slug === p.slug; })) {
+    fail("overview.caseStudies", "carries a card for the accelerator " + p.slug + " — the home page shows solutions only");
+  }
+
+  /* The deployment diagram: Deploy → Built in the customer's tenancy → Use. */
+  var dp = t.deploy;
+  var dw = w + ".technology.deploy";
+  if (!dp) fail(w, "technology.deploy missing — an accelerator's picture is its deployment");
+  else {
+    var dep = dp.deploy || {};
+    if (!str(dep.title)) fail(dw, "deploy.title missing");
+    if (!arr(dep.steps) || dep.steps.length < 2 || dep.steps.length > 4) fail(dw, "deploy.steps must hold 2–4 steps");
+    else dep.steps.forEach(function (s, i) {
+      if (!str(s.name)) fail(dw, "deploy.steps[" + i + "].name missing");
+      if (str(s.sub) && words(s.sub) > 8) fail(dw, "deploy.steps[" + i + "].sub is " + words(s.sub) + " words (max 8)");
+    });
+    var built = dp.built || {};
+    if (!str(built.title)) fail(dw, "built.title missing — the tenancy box names where it is built");
+    var pf = built.platform || {};
+    if (!str(pf.name) || pf.name.indexOf("Oracle ") !== 0) fail(dw, "built.platform.name must be the Oracle platform it builds");
+    if (!str(pf.ready)) fail(dw, "built.platform.ready missing — what is ready on delivery");
+    if (!arr(built.services) || built.services.length < 1 || built.services.length > 4) fail(dw, "built.services must hold 1–4 services");
+    else built.services.forEach(function (s, i) {
+      if (!str(s.name)) fail(dw, "built.services[" + i + "].name missing");
+      if (s.optional !== undefined && typeof s.optional !== "boolean") fail(dw, "built.services[" + i + "].optional must be true or absent");
+    });
+    if (!arr(built.guardrails) || built.guardrails.length < 3 || built.guardrails.length > 6) fail(dw, "built.guardrails must hold 3–6");
+    else built.guardrails.forEach(function (g, i) { if (!str(g.name)) fail(dw, "built.guardrails[" + i + "].name missing"); });
+    var use = dp.use || {};
+    if (!str(use.title) || !use.team || !str(use.team.name) || !use.outcome || !str(use.outcome.name)) {
+      fail(dw, "use needs a title, the team and its outcome");
+    }
+    if (use.outside !== undefined && (!str(use.outside.name) || !str(use.outside.arrow))) fail(dw, "use.outside needs a name and its arrow's words");
+  }
+
+  /* What it sets up: the spec's capability areas, each its own lines. */
+  var areas = t.capabilities;
+  if (!arr(areas) || areas.length < 3 || areas.length > 6) fail(w, "technology.capabilities must hold 3–6 capability areas");
+  else areas.forEach(function (a, i) {
+    var aw = w + ".technology.capabilities[" + i + "]";
+    if (!str(a.area)) fail(aw, "area missing");
+    if (!arr(a.items) || a.items.length < 2) return fail(aw, "items must hold at least 2");
+    a.items.forEach(function (item, j) {
+      var text = typeof item === "string" ? item : (item || {}).text;
+      if (!str(text)) fail(aw, "items[" + j + "] is empty");
+      else if (words(text) > 18) fail(aw, "items[" + j + "] is " + words(text) + " words (max 18)");
+      if (typeof item === "object" && item && item.state !== "roadmap") fail(aw, "items[" + j + '] is an object, so its state must be "roadmap"');
+    });
+  });
+  (t.oracle || []).forEach(function (pick, i) {
+    if (typeof (pick || {}).required !== "boolean") fail(w + ".technology.oracle[" + i + "]", "required must be true or false — an accelerator marks what the form can leave out");
+  });
+  if (!(t.oracle || []).some(function (pick) { return pick && pick.required === true; })) fail(w + ".technology.oracle", "names nothing required");
+
+  /* Delivery: how SoftServe uses it, what the customer provides, what stays with the project. */
+  if (!arr(dl.ways) || dl.ways.length < 2 || dl.ways.length > 3) fail(w, "delivery.ways must hold 2–3 ways SoftServe uses it");
+  else dl.ways.forEach(function (way, i) {
+    var ww = w + ".delivery.ways[" + i + "]";
+    ["name", "when", "text"].forEach(function (k) { if (!str(way[k])) fail(ww, k + " missing"); });
+    if (str(way.when) && way.when.length > 12) fail(ww, 'when "' + way.when + '" is longer than 12 characters — a tag');
+    if (str(way.text) && words(way.text) > 30) fail(ww, "text is " + words(way.text) + " words (max 30)");
+    if (/[€$£]|\bprice/i.test([way.name, way.text].join(" "))) fail(ww, "names a price — an accelerator is not priced on its own");
+  });
+  ["prerequisites", "notIncluded"].forEach(function (k) {
+    if (!arr(dl[k]) || dl[k].length < 3) fail(w, "delivery." + k + " must hold at least 3 lines");
+    else dl[k].forEach(function (line, i) { if (!str(line)) fail(w, "delivery." + k + "[" + i + "] is empty"); });
+  });
+}
+/* ai-data-platform-accelerator:END */
+
 /* ---- products ---- */
+if ((C.products || []).some(isAccelerator)) checkAcceleratorKind();
 var solutionCount = arr(C.products) ? C.products.filter(function (p) { return !isAccelerator(p); }).length : 0;
 if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
   fail("products", "expected exactly " + EXPECTED_SOLUTION_PRODUCTS + " solution products (accelerators not counted), got " + (arr(C.products) ? solutionCount : "none"));
@@ -889,6 +1003,7 @@ if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
 
   /* invariants carried over from SCHEMA.md */
   if (!p.tile || !arr(p.tile.outcomes) || p.tile.outcomes.length !== 3) fail(w, "tile.outcomes must hold exactly 3");
+  if (isAccelerator(p)) checkAccelerator(p, w);
 });
 
 /* ---- E5 · the contact card ---- */

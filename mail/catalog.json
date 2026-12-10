@@ -60,6 +60,12 @@
       "name": "Repair-or-replace decisions",
       "oneLiner": "A replacement paid for only when the rules require one, and the right job booked first time: repair-or-replace calls on damaged vehicles, containers and equipment, measured from photos.",
       "group": "Video & image intelligence"
+    },
+    {
+      "slug": "ai-data-platform-accelerator",
+      "name": "AI Data Platform accelerator",
+      "oneLiner": "A ready Oracle AI Data Platform in the customer's own OCI tenancy in about 40 minutes: one form and one run instead of a working day of console setup.",
+      "group": "Accelerator"
     }
   ],
   "roles": [

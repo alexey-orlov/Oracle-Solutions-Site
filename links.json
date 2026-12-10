@@ -89,6 +89,14 @@
       "interactiveDemo": "demo/repair-or-replace-decisions/index.html",
       "interactiveDemoArtifact": "https://claude.ai/artifact/DCgrK6RjucSP7LKBYTKdh3",
       "video": ""
+    },
+    "ai-data-platform-accelerator": {
+      "onePager": "",
+      "salesDeck": "",
+      "featureList": "",
+      "interactiveDemo": "",
+      "interactiveDemoArtifact": "",
+      "video": ""
     }
   }
 }
