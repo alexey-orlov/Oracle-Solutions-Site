@@ -9,8 +9,8 @@ never leave links.json, because anything the site serves is readable by anyone.
 This builds `window.SITE_LINKS` from links.json each time it is asked:
 
   - tools/serve.py answers GET /data/links.js with it, on every request;
-  - a publish writes it beside the publish wrapper and maps data/links.js there:
-        python3 tools/site_links.py --out .work/publish/data/links.js
+  - a publish gets it from tools/stage-publish.js, which runs this tool, strips
+    the comments and puts the result in the staged copy as data/links.js;
   - tools/check-grammar.js evaluates it, so its checks see what the site sees.
 
 No file under site/ holds a link: the checker fails site/data/links.js if it

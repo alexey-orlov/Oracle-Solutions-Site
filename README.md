@@ -58,6 +58,7 @@ oracle-solutions-site/
 │   ├── check-grammar.js      asserts every product fills every grammar slot, and the links and emails hold
 │   ├── sync-links.js         validates links.json; writes mail/catalog.json (product names, no links)
 │   ├── site_links.py         builds data/links.js from links.json when asked (serve.py, a publish); never stored
+│   ├── stage-publish.js      stages the page's files for a publish in .work/stage/, without code comments (START-HERE §6)
 │   ├── mail-preview.js       renders every email to .work/mail-preview/, plus as-read.txt for a copy review
 │   ├── serve.py              the local server: port 8765, this Mac only, never cached; answers data/links.js from links.json
 │   ├── n8n-workflow.js       builds the n8n workflow from mail/n8n/
