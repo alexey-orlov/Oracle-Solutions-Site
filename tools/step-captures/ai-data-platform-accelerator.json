@@ -1,0 +1,23 @@
+[
+ {"_run": "The five How it works frames and the poster of AI Data Platform accelerator, from its walkthrough (2026-12-10, PROVENANCE 74). Serve site/ (python3 tools/serve.py <port> site; the URLs below use 8765, change the port to yours), then: PORT=95xx W=1280 H=800 DPR=2 STEPS=tools/step-captures/ai-data-platform-accelerator.json node tools/step-mocks/cap.mjs about:blank <outdir>; then each frame resampled to 1744 wide, JPEG q82, into site/assets/img/steps/ (docs/ASSETS.md 1.2), and the poster (shot at 1280 x 720) resampled to 1600 x 900, JPEG q84, into site/assets/img/posters/. States: 1 preflight (the check, GO); 2 form, scrolled so the team and its members sit in view; 3 running (the run mid-way, some stages ticked, one running); 4 workbench; 5 day2 (handover and smoke test run); poster value (the before and after band)."},
+ {"size": {"w": 1280, "h": 800}},
+ {"goto": "http://127.0.0.1:8765/demo/ai-data-platform-accelerator/index.html?tour=off&ui=clean&state=preflight"},
+ {"sleep": 900},
+ {"shot": "ai-data-platform-accelerator-1"},
+ {"goto": "http://127.0.0.1:8765/demo/ai-data-platform-accelerator/index.html?tour=off&ui=clean&state=form"},
+ {"sleep": 900},
+ {"shot": "ai-data-platform-accelerator-2"},
+ {"goto": "http://127.0.0.1:8765/demo/ai-data-platform-accelerator/index.html?tour=off&ui=clean&state=running"},
+ {"sleep": 900},
+ {"shot": "ai-data-platform-accelerator-3"},
+ {"goto": "http://127.0.0.1:8765/demo/ai-data-platform-accelerator/index.html?tour=off&ui=clean&state=workbench"},
+ {"sleep": 900},
+ {"shot": "ai-data-platform-accelerator-4"},
+ {"goto": "http://127.0.0.1:8765/demo/ai-data-platform-accelerator/index.html?tour=off&ui=clean&state=day2"},
+ {"sleep": 900},
+ {"shot": "ai-data-platform-accelerator-5"},
+ {"size": {"w": 1280, "h": 720}},
+ {"goto": "http://127.0.0.1:8765/demo/ai-data-platform-accelerator/index.html?tour=off&ui=clean&state=value"},
+ {"sleep": 900},
+ {"shot": "poster"}
+]
