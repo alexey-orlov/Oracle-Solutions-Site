@@ -85,6 +85,13 @@
     "source": "SoftServe deck imagery",
     "credit": "SoftServe"
   },
+  "ai-data-platform-accelerator": {
+    "file": "heroes/ai-data-platform-accelerator.jpg",
+    "alt": "Thin silver plates stacked edge to edge, rising in a stepped tower against a dark ground",
+    "focal": "50% 45%",
+    "source": "SoftServe deck imagery",
+    "credit": "SoftServe"
+  },
   "services": {
     "file": "heroes/services.jpg",
     "alt": "An engineer seen from behind at a wall of code on dark monitors in a low-lit workspace",
