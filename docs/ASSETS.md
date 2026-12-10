@@ -364,8 +364,9 @@ no other picture on the site by path or bytes.
 
 ## 3. Headshots — `assets/img/people/`
 
-Four ship: Karsten's since 2026-09-14 (§3.1), and since round 13 the three product
-leads named on the product Contacts cards (§3.2).
+Five ship: Karsten's since 2026-09-14 (§3.1), since round 13 the three product
+leads named on the product Contacts cards (§3.2), and since 2026-12-10 the AI Data
+Platform accelerator's lead (§3.3).
 
 ### 3.1 `karsten-tramborg.jpg`
 
@@ -438,6 +439,26 @@ and would otherwise sit at half the size of the others.
 which is a stronger footing than §3.1's team-slide offset. Alex still sees all three
 faces on the Contacts tabs; if one is wrong, blank that person's `photo` and the
 card falls back to initials.
+
+### 3.3 `pawel-domal.jpg` (2026-12-10)
+
+Ships. 240 × 240 JPEG, progressive, q85, 12 KB, on Pawel Domal's card on the AI
+Data Platform accelerator's Contacts tab (`people["pawel-domal"].photo`,
+PROVENANCE §74.2).
+
+**Source.** Alex, 2026-12-10, asked whether it could come from Outlook. It came by
+§3.2's route: Teams' web cache holds his directory photo under
+`displayname=Pawel%20Domal` (one directory id across all 16 entries), and its
+196 px copy matched the Outlook file `{…2D2C-0F0000000000}…` (300 × 300) at 0.9998
+among the 651 photos there, with the runner-up at 0.77. The Microsoft 365 connector
+returns no profile photos, so the two caches are the route.
+
+**Treatment.** §3.2's, with the PNG flattened on white first
+(`-background white -alpha remove`) and a 224 px crop from `+26+2`, which brings his
+head to about the size of Karsten's beside it on the card.
+
+**Identity.** By the directory's name key, as §3.2. If the face is wrong, blank
+`photo` and the card shows *PD*.
 
 ---
 
