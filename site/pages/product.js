@@ -815,10 +815,11 @@
     var use = d.use || {};
     if (!dep.steps || !built.platform || !use.team) return "";
     var steps = dep.steps.map(function (step) {
-      return '<li class="dp-step' + (step.strong ? " is-strong" : "") + '">' +
+      /* The card carries the cut; the step's arrow down hangs off the item. */
+      return '<li class="dp-step' + (step.strong ? " is-strong" : "") + '"><span class="dp-card">' +
         '<span class="dp-name">' + flowText(step.name) + "</span>" +
         (step.sub ? '<span class="dp-sub">' + flowText(step.sub) + "</span>" : "") +
-        "</li>";
+        "</span></li>";
     }).join("");
     var services = (built.services || []).map(function (svc) {
       return '<li class="dp-service">' +
