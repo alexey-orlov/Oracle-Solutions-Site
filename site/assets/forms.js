@@ -66,8 +66,12 @@
         "<span>" + UI.esc(role.label) + "</span></label>";
     }).join("");
 
+    /* An accelerator is listed only on its own page's form: the home page and
+       the site-wide ask list the solutions (PROVENANCE §74). */
     var productOptions = ['<option value="">' + UI.esc(C.forms.productPlaceholder) + "</option>"]
-      .concat(UI.orderedProducts().map(function (product) {
+      .concat(UI.orderedProducts().filter(function (product) {
+        return !product.kind || product.slug === opts.product;
+      }).map(function (product) {
         return '<option value="' + UI.esc(product.slug) + '"' +
           (product.slug === opts.product ? " selected" : "") + ">" + UI.esc(product.name) + "</option>";
       })).join("");
@@ -445,7 +449,7 @@
         '<label class="field-label" for="' + uid + '-product">' + UI.esc(copy.productLabel) + "</label>" +
         '<select class="select" id="' + uid + '-product" name="product" required>' +
           '<option value="" selected disabled>' + UI.esc(copy.productPlaceholder) + "</option>" +
-          UI.orderedProducts().map(function (product) {
+          UI.orderedProducts().filter(function (product) { return !product.kind; }).map(function (product) {
             return '<option value="' + UI.esc(product.slug) + '">' + UI.esc(product.name) + "</option>";
           }).join("") +
         "</select>" +

@@ -991,8 +991,48 @@
     return tier ? tier.duration : "";
   }
 
+  /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — an accelerator's
+     Delivery tab. It is not sold in tiers and has no proof of value of its
+     own (pack spec: not priced on its own), so the packages table has
+     nothing to hold: the tab says how SoftServe uses it, with when each use
+     is ready, what the customer provides, and what stays with the project. */
+  function acceleratorDelivery(product) {
+    var UI = window.UI;
+    var d = product.delivery || {};
+    var ways = (d.ways || []).map(function (way) {
+      return '<li class="aw-way">' +
+        '<span class="aw-when nums">' + UI.esc(way.when) + "</span>" +
+        '<h3 class="aw-name">' + UI.esc(way.name) + "</h3>" +
+        '<p class="aw-text">' + UI.esc(way.text) + "</p>" +
+        "</li>";
+    }).join("");
+    function list(items, cls) {
+      return '<ul class="' + cls + '">' + (items || []).map(function (item) {
+        return "<li>" + UI.icon(cls === "tick-list" ? "check" : "dot") + "<span>" + UI.esc(item) + "</span></li>";
+      }).join("") + "</ul>";
+    }
+    return '<section class="panel reveal aw">' +
+      '<div class="aw-block">' +
+        '<h2 class="op-title aw-title">' + UI.esc(kindLabel(product, "ways")) + "</h2>" +
+        '<ol class="aw-ways">' + ways + "</ol>" +
+      "</div>" +
+      '<div class="aw-pair">' +
+        '<div class="aw-block">' +
+          '<h2 class="op-title aw-title">' + UI.esc(kindLabel(product, "prerequisites")) + "</h2>" +
+          list(d.prerequisites, "tick-list") +
+        "</div>" +
+        '<div class="aw-block">' +
+          '<h2 class="op-title aw-title">' + UI.esc(kindLabel(product, "notIncluded")) + "</h2>" +
+          list(d.notIncluded, "aw-out") +
+        "</div>" +
+      "</div>" +
+      "</section>";
+  }
+  /* ai-data-platform-accelerator:END */
+
   function deliveryTab(product) {
     var UI = window.UI;
+    if (isAccelerator(product)) return acceleratorDelivery(product);
     var shared = C().shared.delivery || {};
     var tiers = shared.tiers || [];
     var d = product.delivery || {};
@@ -1069,11 +1109,16 @@
      (Alex, 2026-09-29), so the confirmation closes on the ask alone. */
   function kitOptions(product) {
     var tab = C().salesKit.tab;
+    /* An accelerator has no proof of value of its own, so its confirmation
+       closes on its own next step, never on a proof-of-value length (§74). */
+    var next = isAccelerator(product)
+      ? (kindOf(product).kitNext || "")
+      : (tab.nextDemo || "").replace("{povDuration}", povDuration(product));
     return {
       product: product.slug,
       routeLink: { label: tab.routeLabel, href: talkHref(product.slug) },
       next: [
-        { text: (tab.nextDemo || "").replace("{povDuration}", povDuration(product)), link: { label: tab.nextDemoLink, href: talkHref(product.slug) } }
+        { text: next, link: { label: tab.nextDemoLink, href: talkHref(product.slug) } }
       ]
     };
   }
