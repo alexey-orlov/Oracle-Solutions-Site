@@ -36,6 +36,22 @@ try {
 
 var C = sandbox.window.SITE_CONTENT;
 var CFG = sandbox.window.SITE_CONFIG;
+
+/* How many solution-kind products the catalog holds; accelerators
+   (`kind: "accelerator"`, PROVENANCE §74) are not counted. Adding a solution
+   changes this one number. */
+var EXPECTED_SOLUTION_PRODUCTS = 10;
+/* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — a product's kind. A
+   product with no `kind` is a solution and every rule below applies to it as
+   before. An accelerator builds an Oracle platform in the customer's tenancy:
+   it is exempt only from the solution's job group, industries, case study,
+   priced tiers, data-flow strip and the no-implementation-terms rule on its
+   one-liner and hero line, and it has rules of its own (checkAccelerator). */
+var PRODUCT_KINDS = ["accelerator"];
+function isAccelerator(p) { return !!p && p.kind === "accelerator"; }
+/* An accelerator's planned figure with no starting point: the After row alone. */
+var ACCELERATOR_METRIC_FORMS = ["target"];
+/* ai-data-platform-accelerator:END */
 /* The site's view of links.json: the walkthrough, its artifact copy, the video. */
 var LINKS = sandbox.window.SITE_LINKS || {};
 
@@ -290,9 +306,15 @@ function checkHeroImage(where, image) {
    one, left in round 18). */
 
 /* ---- products ---- */
-if (!arr(C.products) || C.products.length !== 10) {
-  fail("products", "expected exactly 10 products, got " + (arr(C.products) ? C.products.length : "none"));
+var solutionCount = arr(C.products) ? C.products.filter(function (p) { return !isAccelerator(p); }).length : 0;
+if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
+  fail("products", "expected exactly " + EXPECTED_SOLUTION_PRODUCTS + " solution products (accelerators not counted), got " + (arr(C.products) ? solutionCount : "none"));
 }
+(C.products || []).forEach(function (p) {
+  if (p.kind !== undefined && PRODUCT_KINDS.indexOf(p.kind) === -1) {
+    fail("products[" + p.slug + "]", 'kind "' + p.kind + '" is not ' + PRODUCT_KINDS.join(" / ") + " — a solution carries no kind");
+  }
+});
 
 (C.products || []).forEach(function (p) {
   var w = "products[" + p.slug + "]";
@@ -313,6 +335,8 @@ if (!arr(C.products) || C.products.length !== 10) {
   }
   ["oneLiner", "heroLine", "heroCaption"].forEach(function (k) {
     if (!str(p[k])) return;
+    /* An accelerator's value is the platform it builds, so it names it. */
+    if (isAccelerator(p)) return;
     implementationTerms(p[k]).forEach(function (term) {
       fail(w, k + ' names the implementation ("' + term + '") — it sells the business value; the platform, engine and data architecture belong on the chips and the Technology tab');
     });
@@ -489,6 +513,17 @@ if (!arr(C.products) || C.products.length !== 10) {
         fail(mw, "sources is internal research — a figure's provenance lives in docs/PROVENANCE.md §41, and content.js ships in view-source; delete the key");
       }
       var vz = m.visual || {};
+      /* An accelerator's planned figure (§74): one After row printing the
+         figure, no Today row, never proven. Checked here and nowhere else. */
+      if (isAccelerator(p) && ACCELERATOR_METRIC_FORMS.indexOf(vz.form) !== -1) {
+        if (m.kind === "proven") fail(mw, "a target is planned, never proven — kind forecast or estimated");
+        if (vz.before !== undefined) fail(mw, "visual.before belongs to a chart with a starting point — a target prints its After row alone");
+        if (!vz.after || !str(vz.after.label) || vz.after.label !== fig.text) fail(mw, "visual.after.label must equal figure.text — a target's After row prints the figure");
+        if (str(vz.after && vz.after.label) && vz.after.label.length > 12) fail(mw, "visual.after.label is longer than 12 characters");
+        if (!str(vz.unit)) fail(mw, "visual.unit missing");
+        if (["up", "down"].indexOf(vz.direction) === -1) fail(mw, 'visual.direction "' + vz.direction + '" is not up / down');
+        return;
+      }
       if (METRIC_FORMS.indexOf(vz.form) === -1) {
         return fail(mw, 'visual.form "' + vz.form + '" is not ' + METRIC_FORMS.join(" / "));
       }
@@ -586,7 +621,10 @@ if (!arr(C.products) || C.products.length !== 10) {
   /* 2.5 industries — the chips are superseded by the industryCases tabs; only
      the "where else this applies" line survives, under the tab component. */
   if (o.industries !== undefined) fail(w, "overview.industries is superseded by overview.industryCases — nothing renders it");
-  if (!str(o.industriesNote)) fail(w, "overview.industriesNote missing");
+  /* An accelerator is the same stack for every customer: no industries (§74). */
+  if (isAccelerator(p)) {
+    if (o.industriesNote !== undefined || o.industryCases !== undefined) fail(w, "an accelerator lists no industries — delete overview.industriesNote and overview.industryCases (§74)");
+  } else if (!str(o.industriesNote)) fail(w, "overview.industriesNote missing");
 
   /* 2.6 scope — not rendered since round 20 (it sat inside More detail); it
      moves to the Jumpstart tab next round, so its shape still holds. More
@@ -602,6 +640,7 @@ if (!arr(C.products) || C.products.length !== 10) {
      There is no empty state: a block whose only content is "nothing published
      yet" is worse than its absence on a page sellers demo live. */
   if (o.caseStudy === undefined) fail(w, "overview.caseStudy missing — it is null where no case study ships");
+  if (isAccelerator(p) && o.caseStudy !== null) fail(w, "an accelerator has no Use cases tab, so no case study renders — overview.caseStudy is null (§74)");
   if (o.successStory !== undefined) fail(w, "overview.successStory is superseded by overview.caseStudy — nothing renders it");
   if (o.caseStudy !== null && o.caseStudy !== undefined) {
     var cs = o.caseStudy;
@@ -684,8 +723,10 @@ if (!arr(C.products) || C.products.length !== 10) {
     if (!str(shot.alt)) fail(sw, "shot.alt missing — the frame's text equivalent");
   });
 
-  /* E2 · Industry use cases — the tab component */
-  if (!arr(o.industryCases) || o.industryCases.length < 3 || o.industryCases.length > 6) {
+  /* E2 · Industry use cases — the tab component (none on an accelerator, above) */
+  if (isAccelerator(p)) {
+    /* checked above */
+  } else if (!arr(o.industryCases) || o.industryCases.length < 3 || o.industryCases.length > 6) {
     fail(w, "overview.industryCases must hold 3–6 cases, got " + (arr(o.industryCases) ? o.industryCases.length : "none"));
   } else {
     var seenKeys = [];
@@ -726,6 +767,8 @@ if (!arr(C.products) || C.products.length !== 10) {
      widget. The shapes it replaced render nowhere, so a returning one fails
      by name. */
   ["narrative", "stack", "capabilities", "groups", "layers", "integration", "notUsed", "flow", "security", "architecture"].forEach(function (k) {
+    /* An accelerator's Technology tab renders its capability areas (§74). */
+    if (k === "capabilities" && isAccelerator(p)) return;
     if (t[k] !== undefined) fail(w, "technology." + k + " is superseded by round 22's strip and widget — nothing renders it");
   });
   if (!str(t.line)) fail(w, "technology.line missing — the one line under the strip");
@@ -740,7 +783,11 @@ if (!arr(C.products) || C.products.length !== 10) {
     if (box.note !== undefined && box.note !== null && !str(box.note)) fail(bw, "note must be a non-empty string, null or absent");
     if (str(box.note) && words(box.note) > max) fail(bw, "note is " + words(box.note) + " words (max " + max + ")");
   }
-  if (!dg) fail(w, "technology.diagram missing — the strip is the tab's picture");
+  /* An accelerator draws its deployment (technology.deploy, checkAccelerator),
+     never the strip: it moves no data from a source to a destination (§74). */
+  if (isAccelerator(p)) {
+    if (dg !== undefined) fail(w, "technology.diagram is the solution's data-flow strip — an accelerator draws technology.deploy (§74)");
+  } else if (!dg) fail(w, "technology.diagram missing — the strip is the tab's picture");
   else {
     flowBox("source", dg.source, 14);
     if (!arr(dg.destinations) || dg.destinations.length > 2) {
