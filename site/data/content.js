@@ -3498,7 +3498,7 @@ window.SITE_CONTENT = {
               direction: "down",
               scale: { min: 0, max: 480 },
               before: { value: 420, label: "6–8 h" },
-              after: { value: 55, label: "under 1 h" }
+              after: { value: 55, label: "1 hour" }
             },
             line: "From the tenancy check to a ready Workbench, against building it by hand."
           },
@@ -3566,7 +3566,7 @@ window.SITE_CONTENT = {
           {
             n: 3,
             title: "One run builds everything",
-            text: "The run, about 40 minutes and unattended, builds an isolated compartment, team access, a vault, a budget alert, the database, an optional landing bucket and the platform, with access to AI models.",
+            text: "The unattended run, about 40 minutes, builds an isolated compartment, team access, a vault, a budget alert, the database, an optional landing bucket and the platform, with AI models.",
             shot: {
               full: "assets/img/steps/ai-data-platform-accelerator-3.jpg",
               alt: "The run in OCI Resource Manager: the compartment, access, vault, database, bucket and platform created in turn."

@@ -421,8 +421,12 @@ function checkAccelerator(p, w) {
     if (str(way.text) && words(way.text) > 40) fail(ww, "text is " + words(way.text) + " words (max 40)");
     if (/[€$£]|\bprice/i.test([way.name, way.text].join(" "))) fail(ww, "names a price — an accelerator is not priced on its own");
   });
+  /* Two lines at least: a list of one is a sentence. Beyond that the content
+     decides — the fresh-eye review (2026-12-10) moved private networking out
+     of notIncluded, since it is the accelerator's next version, not the
+     project's work, which left two. */
   ["prerequisites", "notIncluded"].forEach(function (k) {
-    if (!arr(dl[k]) || dl[k].length < 3) fail(w, "delivery." + k + " must hold at least 3 lines");
+    if (!arr(dl[k]) || dl[k].length < 2) fail(w, "delivery." + k + " must hold at least 2 lines");
     else dl[k].forEach(function (line, i) { if (!str(line)) fail(w, "delivery." + k + "[" + i + "] is empty"); });
   });
 }
