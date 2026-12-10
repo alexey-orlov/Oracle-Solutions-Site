@@ -577,7 +577,7 @@
        so peers never stand at two sizes side by side (site.css .kpi-value). */
     var widest = metrics.reduce(function (em, metric) { return Math.max(em, figureEm(metric.figure || {})); }, 1);
     return '<section class="kpi-widget reveal" aria-labelledby="' + id + '" data-kpi-widget style="--fig-em-max: ' + widest + '">' +
-      '<h2 class="kpi-widget-title" id="' + id + '">' + UI.esc(label("outcomes")) + "</h2>" +
+      '<h2 class="kpi-widget-title" id="' + id + '">' + UI.esc(kindLabel(product, "outcomes") || label("outcomes")) + "</h2>" + /* §74: a kind's own heading */
       '<div class="kpi-grid kpi-grid--' + metrics.length + '">' +
         metrics.map(function (metric) { return kpiTile(metric, product); }).join("") +
       "</div>" +

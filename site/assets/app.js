@@ -220,14 +220,17 @@
       "<span>" + esc(kind.chip) + "</span></span>";
   }
 
-  /* The ask's lead on a product's Contacts tab. The site's lead offers a
-     workshop and a Jumpstart proof of value, which an accelerator has not,
-     so a kind may carry its own (shared.productKinds.<kind>.formSub). */
-  function talkSub(slug) {
+  /* The ask's lead on a product's Contacts tab and the line under its
+     contact card. The site's lead offers a workshop and a Jumpstart proof of
+     value, and the card's line a workshop, which an accelerator has not, so a
+     kind may carry its own (shared.productKinds.<kind>.formSub and
+     .contactBlurb); without one, both stay the site's. */
+  function kindOfSlug(slug) {
     var product = slug ? C.products.filter(function (p) { return p.slug === slug; })[0] : null;
-    var kind = productKind(product);
-    return (kind && kind.formSub) || C.forms.demo.sub;
+    return productKind(product) || {};
   }
+  function talkSub(slug) { return kindOfSlug(slug).formSub || C.forms.demo.sub; }
+  function talkBlurb(slug) { return kindOfSlug(slug).contactBlurb || ""; }
   /* ai-data-platform-accelerator:END */
 
   /* A badge is an action, not a label — which is why it is read off the config
@@ -446,7 +449,8 @@
       ? '<a class="contact-mail" href="mailto:' + esc(person.email) + '">' +
         icon("mail") + "<span>" + esc(person.email) + "</span></a>"
       : "";
-    var blurb = person.blurb ? '<p class="contact-blurb">' + esc(person.blurb) + "</p>" : "";
+    var said = opts.blurb || person.blurb; /* §74: a kind's own line (talkBlurb) */
+    var blurb = said ? '<p class="contact-blurb">' + esc(said) + "</p>" : "";
     var rows = everyone.map(function (p) {
       return '<li class="contact-person">' + contactPhoto(p) +
         '<div class="contact-person-copy">' + contactWho(p) + contactSocial(p) + "</div></li>";
@@ -469,7 +473,7 @@
      left above the band read as a caption to the screen before (2026-09-29). */
   function contactSplit(options) {
     var opts = options || {};
-    var card = contactCard({ className: "contact-card--panel", people: opts.people });
+    var card = contactCard({ className: "contact-card--panel", people: opts.people, blurb: opts.blurb }); /* §74 */
     var intro = !opts.intro ? "" : '<div class="contact-intro">' +
       (opts.intro.eyebrow ? '<p class="eyebrow eyebrow--accent">' + esc(opts.intro.eyebrow) + "</p>" : "") +
       '<h2 class="h2 contact-intro-title">' + esc(opts.intro.title) + "</h2>" +
@@ -558,6 +562,7 @@
         formId: CONTACT_ANCHORS.talk,
         intro: opts.intro,
         people: opts.people || [],
+        blurb: talkBlurb(opts.product), /* §74: a kind's own line under the card */
         form: '<div class="contact-tabs" data-contact-tabs="' + esc(opts.key || "site") + '">' +
           pick + talkPanel + kitPanel + "</div>"
       }) +
