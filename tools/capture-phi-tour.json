@@ -1,0 +1,326 @@
+[
+ {
+  "sleep": 900
+ },
+ {
+  "assert": {
+   "expr": "!document.querySelector('#gate').hidden && document.querySelector('#gate-title').textContent.trim() === 'Check a bid against what past work really took'",
+   "name": "the welcome card shows its title"
+  }
+ },
+ {
+  "shot": "00-gate"
+ },
+ {
+  "click": "#gate-start"
+ },
+ {
+  "sleep": 700
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 1 of 6'",
+   "name": "step 1"
+  }
+ },
+ {
+  "assert": {
+   "expr": "window.DEMO.tour.stepId() === 'links'",
+   "name": "the first step is the links step"
+  }
+ },
+ {
+  "shot": "01-links"
+ },
+ {
+  "click": "#btn-confirm-links"
+ },
+ {
+  "sleep": 900
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 2 of 6 · 1 of 2'",
+   "name": "step 2, part 1 of 2"
+  }
+ },
+ {
+  "shot": "02-send"
+ },
+ {
+  "click": "#btn-send"
+ },
+ {
+  "sleep": 900
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 2 of 6 · 2 of 2'",
+   "name": "the counter moved inside step 2"
+  }
+ },
+ {
+  "shot": "03-plan"
+ },
+ {
+  "click": "#btn-run"
+ },
+ {
+  "sleep": 2300
+ },
+ {
+  "shot": "04-running"
+ },
+ {
+  "sleep": 5200
+ },
+ {
+  "assert": {
+   "expr": "window.DEMO.tour.stepId() === 'band' && !document.querySelector('#tour-next').hidden",
+   "name": "the passive value step shows Next"
+  }
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 3 of 6'",
+   "name": "step 3"
+  }
+ },
+ {
+  "assert": {
+   "expr": "!window.DEMO.tour.avoidHit()",
+   "name": "the card does not cover the band"
+  }
+ },
+ {
+  "assert": {
+   "expr": "Math.round(window.DEMO.kpis(window.DEMO.state()).inQuestion / 1000) === 369 && document.querySelector('#band').textContent.indexOf('€369K') >= 0",
+   "name": "the band shows the computed value in question"
+  }
+ },
+ {
+  "assert": {
+   "expr": "(function(){var t=document.querySelector('#band').textContent;return t.indexOf('80% less')>=0&&t.indexOf('6 to rate')>=0&&t.indexOf('6 of 6')>=0&&document.querySelectorAll('#band .ph-tile').length===4;})()",
+   "name": "the band carries the brief's three measures beside the money"
+  }
+ },
+ {
+  "shot": "05-band"
+ },
+ {
+  "click": "#tour-next"
+ },
+ {
+  "sleep": 800
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 4 of 6 · 1 of 2'",
+   "name": "step 4, part 1 of 2"
+  }
+ },
+ {
+  "shot": "06-open"
+ },
+ {
+  "eval": "window.DEMO.tour.next ? (document.querySelector('[data-finding=\"F1\"] button, [data-finding=\"F1\"] [role=button]') || document.querySelector('[data-finding=\"F1\"]')).click() : 0; true"
+ },
+ {
+  "sleep": 900
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 4 of 6 · 2 of 2'",
+   "name": "the counter moved inside step 4"
+  }
+ },
+ {
+  "assert": {
+   "expr": "!!document.querySelector('#comparables')",
+   "name": "the comparable work table is open"
+  }
+ },
+ {
+  "shot": "07-evidence"
+ },
+ {
+  "click": "[data-record=\"r1\"]"
+ },
+ {
+  "sleep": 900
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 5 of 6'",
+   "name": "step 5"
+  }
+ },
+ {
+  "assert": {
+   "expr": "!!document.querySelector('#record') && document.querySelector('#record').textContent.length > 40",
+   "name": "the source record is shown"
+  }
+ },
+ {
+  "assert": {
+   "expr": "!window.DEMO.tour.avoidHit()",
+   "name": "the card does not cover the comparable work"
+  }
+ },
+ {
+  "shot": "08-record"
+ },
+ {
+  "assert": {
+   "expr": "(function(){var s=document.querySelector('#strip').getBoundingClientRect();return s.top>=50&&s.top<=80&&document.querySelector('#strip').textContent.indexOf('€369K')>=0;})()",
+   "name": "the numbers strip is in sight before the override"
+  }
+ },
+ {
+  "click": "[data-toggle=\"F1:cq\"]"
+ },
+ {
+  "sleep": 1000
+ },
+ {
+  "assert": {
+   "expr": "Math.round(window.DEMO.kpis(window.DEMO.state()).inQuestion / 1000) === 338",
+   "name": "the numbers recomputed after the override"
+  }
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 6 of 6 · 1 of 4'",
+   "name": "step 6, part 1 of 4"
+  }
+ },
+ {
+  "assert": {
+   "expr": "(function(){var s=document.querySelector('#strip').getBoundingClientRect();return s.top>=50&&s.top<=80&&document.querySelector('#strip').textContent.indexOf('€338K')>=0&&(window.innerWidth<900||!window.DEMO.tour.avoidHit());})()",
+   "name": "the strip shows the recomputed numbers, uncovered"
+  }
+ },
+ {
+  "shot": "09-excluded"
+ },
+ {
+  "click": "#tab-review"
+ },
+ {
+  "sleep": 900
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 6 of 6 · 2 of 4'",
+   "name": "the counter moved inside step 6"
+  }
+ },
+ {
+  "shot": "10-review"
+ },
+ {
+  "click": "[data-rate=\"F1:both\"]"
+ },
+ {
+  "sleep": 900
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 6 of 6 · 3 of 4'",
+   "name": "the counter moved again inside step 6"
+  }
+ },
+ {
+  "assert": {
+   "expr": "window.DEMO.kpis(window.DEMO.state()).findings.confirmed === 1 && window.DEMO.kpis(window.DEMO.state()).findings.reviewed === 1",
+   "name": "the rating reached the numbers"
+  }
+ },
+ {
+  "shot": "11-rated"
+ },
+ {
+  "click": "#btn-export"
+ },
+ {
+  "sleep": 900
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#tour-step').textContent === 'Step 6 of 6 · 4 of 4'",
+   "name": "the counter moved on the export click"
+  }
+ },
+ {
+  "assert": {
+   "expr": "!document.querySelector('#export').hidden && document.querySelectorAll('#export tbody tr').length === 6",
+   "name": "the check list is open with its six checks"
+  }
+ },
+ {
+  "assert": {
+   "expr": "(function(){var c=document.querySelector('#tour').getBoundingClientRect(),b=document.querySelector('#btn-download').getBoundingClientRect();var onButton=!(c.right<=b.left||c.left>=b.right||c.bottom<=b.top||c.top>=b.bottom);return window.DEMO.tour.stepId()==='download'&&!onButton&&!window.DEMO.tour.avoidHit();})()",
+   "name": "the card covers neither the Download button nor, where there is room, the list"
+  }
+ },
+ {
+  "shot": "12-export"
+ },
+ {
+  "click": "#btn-download"
+ },
+ {
+  "sleep": 1200
+ },
+ {
+  "assert": {
+   "expr": "document.querySelector('#export').hidden && !document.querySelector('#gate').hidden && document.querySelectorAll('#gate-try button').length === 3",
+   "name": "the end card renders its three doors"
+  }
+ },
+ {
+  "shot": "13-end"
+ },
+ {
+  "click": "#gate-try button[data-door=\"planner\"]"
+ },
+ {
+  "sleep": 6200
+ },
+ {
+  "assert": {
+   "expr": "window.DEMO.state().team === 'planning' && window.DEMO.state().answered && Math.round(window.DEMO.kpis(window.DEMO.state()).inQuestion / 1000) === 95",
+   "name": "the planner's door re-runs the answer for planning"
+  }
+ },
+ {
+  "shot": "14-planner"
+ },
+ {
+  "click": "[data-act=\"follow\"]"
+ },
+ {
+  "sleep": 500
+ },
+ {
+  "assert": {
+   "expr": "!!document.querySelector('#follow-answer') && !document.querySelector('[data-act=\"follow\"]')",
+   "name": "the follow-up is answered in the same conversation"
+  }
+ },
+ {
+  "click": "#follow-answer [data-record]"
+ },
+ {
+  "sleep": 700
+ },
+ {
+  "assert": {
+   "expr": "!!document.querySelector('#record') && /Linden Park/.test(document.querySelector('#record').textContent)",
+   "name": "the follow-up's answer opens its record"
+  }
+ },
+ {
+  "shot": "15-follow-up"
+ }
+]

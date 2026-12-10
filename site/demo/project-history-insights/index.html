@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pack-spec" content="pack-spec sha256:a6358f1cf70b commit:303d3d0">
+<title>Project history insights — guided walkthrough</title>
+<meta name="claude:search" content="A guided walkthrough of a product demo on invented data: an estimator uploads a draft bid for a building's concrete frame and asks what to check before pricing. The page shows past projects' records linked by work package, a plan of lookups, findings with their source records, a comparison the viewer can overrule, and an expert review with an exportable check list. Dark interface with green accents; a six-step interactive tour.">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="ph-body">
+
+<header class="ph-top">
+  <div class="ph-brand"><span class="ph-mark" aria-hidden="true"></span><b class="ph-brand-name">Project history insights</b></div>
+  <nav class="ph-tabs" role="tablist">
+    <button type="button" class="ph-tab" id="tab-history" role="tab" data-view-tab="history">History</button>
+    <button type="button" class="ph-tab" id="tab-ask" role="tab" data-view-tab="ask">Ask</button>
+    <button type="button" class="ph-tab" id="tab-review" role="tab" data-view-tab="review">Review</button>
+  </nav>
+  <div class="ph-right">
+    <span class="ph-chip ph-chip-data">Invented data</span>
+    <span class="ph-tour-pill" id="tour-pill" hidden>Guided walkthrough</span>
+    <button type="button" class="ph-tour-toggle" id="tour-toggle">Restart walkthrough</button>
+    <span class="ph-user" id="user-chip"></span>
+  </div>
+</header>
+
+<main class="ph-main" id="app"></main>
+
+<!-- export modal -->
+<div class="ph-modal" id="export" hidden></div>
+
+<!-- toast -->
+<div class="ph-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- welcome / end card -->
+<div class="modal ph-gate" id="gate" hidden>
+  <div class="modal-card">
+    <h2 class="ph-gate-title" id="gate-title">Check a bid against what past work really took</h2>
+    <p class="ph-gate-body" id="gate-body">You are an estimator about to price a building's concrete frame. Three past projects are on record: ask them what to check before the price is fixed.</p>
+    <p class="ph-gate-steps" id="gate-steps">6 steps · about 3 minutes</p>
+    <div class="gate-actions">
+      <button class="ph-btn-fill" id="gate-start" type="button">Start the walkthrough</button>
+      <button class="ph-btn-ghost" id="gate-free" type="button">Explore on my own</button>
+    </div>
+    <div id="gate-try" hidden></div>
+    <p class="gate-note">Invented data: projects, companies, people and amounts.</p>
+  </div>
+</div>
+
+<!-- tour callout -->
+<div class="tour" id="tour" hidden>
+  <div class="tour-card">
+    <div class="tour-top">
+      <span class="tour-step" id="tour-step"></span>
+      <button class="tour-close" id="tour-skip" type="button" aria-label="Skip this step">Skip</button>
+    </div>
+    <strong class="tour-title" id="tour-title"></strong>
+    <p class="tour-body" id="tour-body"></p>
+    <div class="tour-progress" id="tour-progress"></div>
+    <button class="tour-next" id="tour-next" type="button" hidden>Next</button>
+  </div>
+</div>
+
+<script src="tour-engine.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
