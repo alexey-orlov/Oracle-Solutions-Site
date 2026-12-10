@@ -41,7 +41,9 @@ window.SITE_CONFIG = {
     "cross-system-erp-qa",
     "business-metrics-qa",
     "fleet-route-optimization",
-    "repair-or-replace-decisions"
+    "repair-or-replace-decisions",
+    /* The accelerator closes the list: it builds a platform, the solutions above run on one (PROVENANCE §74). */
+    "ai-data-platform-accelerator"
   ],
   /* Links to the walkthrough, the video and the kit documents are not here:
      they live in links.json at the repo root (round 12, docs/CONFIG.md).
@@ -111,6 +113,14 @@ window.SITE_CONFIG = {
       marketplaceUrl: "",
       videoPoster: "assets/img/posters/repair-or-replace-decisions.jpg",
       successStoryUrl: ""
+    },
+    /* ai-data-platform-accelerator:BEGIN — the poster comes with the walkthrough. */
+    "ai-data-platform-accelerator": {
+      marketplace: false,
+      marketplaceUrl: "",
+      videoPoster: "",
+      successStoryUrl: ""
     }
+    /* ai-data-platform-accelerator:END */
   }
 };

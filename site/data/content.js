@@ -3434,7 +3434,303 @@ window.SITE_CONTENT = {
         ],
         advanced: "across business units / advanced"
       }
+    },
+
+    /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — the site's
+       first accelerator (shared.productKinds.accelerator). Words and numbers
+       from the pack spec (Oracle-Packaging-Skills packs/
+       ai-data-platform-accelerator/pack-spec.md). Kept last in products[]:
+       content-case.js addresses the older entries by index. */
+    {
+      slug: "ai-data-platform-accelerator",
+      kind: "accelerator",
+      name: "AI Data Platform accelerator",
+      contactPerson: "pawel-domal",
+      headline: { accent: "AI Data Platform", rest: "accelerator" },
+      categoryChip: "Accelerator",
+      facet: "oracle-ai-data-platform",
+      oneLiner: "A ready Oracle AI Data Platform in the customer's own OCI tenancy in about 40 minutes: one form and one run instead of a working day of console setup.",
+      tags: ["Accelerator", "AI Data Platform"],
+      hero: {
+        image: {
+          file: "assets/img/heroes/ai-data-platform-accelerator.jpg",
+          alt: "Thin silver plates stacked edge to edge, rising in a stepped tower against a dark ground",
+          focal: "50% 45%"
+        }
+      },
+      heroCaption: "How soon can the team start building?",
+      tile: {
+        outcomes: [
+          "A ready platform in about 40 minutes, from one form and one run",
+          "Workbench set up for the team: role, database catalog, notebooks",
+          "Secrets in a vault, a budget alert and auto-stop from day one"
+        ]
+      },
+      overview: {
+        problemSolution: {
+          problem: {
+            headline: "A day of setup before day one",
+            text: "An engineer spends a working day of console setup before the team can start, and every demo and project pays it again. Missed steps return as access errors and bills."
+          },
+          solution: {
+            headline: "One form, one run: ready in about 40 minutes",
+            text: "An engineer fills in one form and starts one run. About 40 minutes later the team opens a secured, budget-capped environment: about 15 minutes of work instead of a day."
+          }
+        },
+        metrics: [
+          {
+            key: "time-to-platform",
+            title: "Time to a ready platform",
+            kind: "estimated",
+            owner: "Head of data platform",
+            figure: { prefix: "about", text: "40 min" },
+            visual: {
+              form: "compression",
+              unit: "minutes to a ready platform",
+              direction: "down",
+              scale: { min: 0, max: 480 },
+              before: { value: 420, label: "6–8 h" },
+              after: { value: 40, label: "40 min" }
+            },
+            line: "From starting the run to a ready Workbench, against building it by hand."
+          },
+          {
+            key: "hands-on-time",
+            title: "Engineer's hands-on time",
+            kind: "estimated",
+            owner: "Cloud or platform engineering lead",
+            figure: { prefix: "about", text: "15 min" },
+            visual: {
+              form: "compression",
+              unit: "minutes of an engineer's work",
+              direction: "down",
+              scale: { min: 0, max: 480 },
+              before: { value: 480, label: "1 day" },
+              after: { value: 15, label: "15 min" }
+            },
+            line: "The check, the form and the start, before the run goes on unattended."
+          },
+          {
+            key: "request-to-demo",
+            title: "From request to a live demo",
+            kind: "forecast",
+            owner: "Head of data platform",
+            figure: { text: "1 day" },
+            visual: {
+              form: "target",
+              unit: "working days from request to demo",
+              direction: "down",
+              scale: { min: 0, max: 5 },
+              after: { value: 1, label: "1 day" }
+            },
+            line: "Built in the morning, sample data loaded, the customer walked through it that afternoon."
+          }
+        ],
+        features: [
+          "Read-only tenancy check answers GO or NO-GO before anything is built",
+          "One form in OCI Resource Manager, smallest sizes by default",
+          "One run builds and sets up everything; any error fails it",
+          "Isolated compartment, team group and least-privilege policies, every resource tagged",
+          "Workbench ready: team role, database catalog, notebooks that stop when idle",
+          "Database password only in OCI Vault; budget alert from day one",
+          "Handover from the run's outputs; smoke test run as a team member",
+          "Start, stop, inventory and one teardown that removes everything"
+        ],
+        steps: [
+          {
+            n: 1,
+            title: "Check the tenancy",
+            text: "A read-only check in OCI Cloud Shell, the console's built-in terminal, answers GO or NO-GO: home region, administrator rights, quotas, name clashes. A NO-GO stops before anything is built.",
+            shot: {
+              full: "assets/img/steps/ai-data-platform-accelerator-1.jpg",
+              alt: "OCI Cloud Shell: the read-only tenancy check lists each test with its result and ends in GO."
+            }
+          },
+          {
+            n: 2,
+            title: "Fill in one form",
+            text: "Project name, region, team, budget and sizes go into one form in OCI Resource Manager, the cloud's service that builds resources from a script. Sizes start at the smallest.",
+            shot: {
+              full: "assets/img/steps/ai-data-platform-accelerator-2.jpg",
+              alt: "The OCI Resource Manager form: project name, region, team and budget, with sizes at their smallest."
+            }
+          },
+          {
+            n: 3,
+            title: "One run builds everything",
+            text: "About 40 minutes, unattended: an isolated compartment, team access, a vault, a budget alert, the database, a landing bucket, AI models and the platform. Any error fails it.",
+            shot: {
+              full: "assets/img/steps/ai-data-platform-accelerator-3.jpg",
+              alt: "The run in OCI Resource Manager: the compartment, access, vault, database, bucket and platform created in turn."
+            }
+          },
+          {
+            n: 4,
+            title: "The Workbench is set up",
+            text: "Inside the same run, the Workbench, the platform's workspace where the team builds, gets the team's role, the database as a catalog and notebooks that stop when idle.",
+            shot: {
+              full: "assets/img/steps/ai-data-platform-accelerator-4.jpg",
+              alt: "The Workbench after the run: the team's role, the database catalog and a notebook cluster set to stop when idle."
+            }
+          },
+          {
+            n: 5,
+            title: "Hand over, run and exit",
+            text: "Links and next steps come back as a handover, and a test sign-in as a team member proves the team's rights. Scripts stop and start compute; one teardown removes everything.",
+            shot: {
+              full: "assets/img/steps/ai-data-platform-accelerator-5.jpg",
+              alt: "The handover for the team: links, next steps and the smoke test's result, beside the start, stop and teardown scripts."
+            }
+          }
+        ],
+        scope: {
+          in: [
+            "One isolated compartment with team access and least-privilege policies",
+            "Oracle AI Data Platform with its workspace and AI features on",
+            "Oracle Autonomous AI Lakehouse connected to the Workbench as a catalog",
+            "OCI Generative AI models and an optional landing bucket",
+            "Vault, budget alert, auto-stop and a scripted teardown",
+            "A handover for the team and a smoke test"
+          ],
+          out: [
+            "Loading data and building pipelines, dashboards or agents: the project's work",
+            "Connecting source systems such as ERP or HR: project work; files can land in the bucket",
+            "Private networking: the next version",
+            "Creating the OCI tenancy: the customer's; the run needs one"
+          ]
+        },
+        caseStudy: null
+      },
+      technology: {
+        line: "A Terraform stack, a script that builds cloud resources, runs once in OCI Resource Manager inside the customer's tenancy.",
+        oracle: [
+          { id: "oci", role: "Tenancy, access, vault, budget", required: true },
+          { id: "ai-data-platform", role: "The platform it builds", required: true },
+          { id: "ai-lakehouse", role: "Database, connected as catalog", required: true },
+          { id: "oci-generative-ai", role: "Chat and embedding models", required: false },
+          { id: "oci-object-storage", role: "Landing bucket for files", required: false }
+        ],
+        /* The pack's deploy_diagram, word for word: Deploy → Built in the
+           customer's own OCI tenancy → Use. */
+        deploy: {
+          deploy: {
+            title: "Deploy",
+            who: "A SoftServe engineer, about 15 minutes hands-on",
+            steps: [
+              { name: "Check the tenancy", sub: "read-only GO or NO-GO" },
+              { name: "Fill in one form", sub: "project name, region, team, budget" },
+              { name: "Start one run", sub: "about 40 minutes, unattended", strong: true }
+            ]
+          },
+          built: {
+            title: "Built in the customer's own OCI tenancy",
+            sub: "one isolated compartment",
+            platform: {
+              name: "Oracle AI Data Platform",
+              sub: "one workbench for data engineering, analytics and AI",
+              ready: "Ready on delivery: team role · database catalog · notebook cluster that stops when idle"
+            },
+            services: [
+              { name: "Oracle Autonomous AI Lakehouse", sub: "business data, vector search, low-code apps" },
+              { name: "OCI Generative AI", sub: "chat and embedding models" },
+              { name: "OCI Object Storage", sub: "landing bucket for files from outside", optional: true }
+            ],
+            guardrailsTitle: "Built-in guardrails",
+            guardrails: [
+              { name: "Team access", sub: "least privilege, one compartment" },
+              { name: "Secrets in a vault", sub: "no passwords in code or logs" },
+              { name: "Budget alert", sub: "spend watched from day one" },
+              { name: "Auto-stop", sub: "idle notebooks; optional database schedule" },
+              { name: "Clean exit", sub: "tagged resources, scripted teardown" }
+            ]
+          },
+          use: {
+            title: "Use",
+            team: { name: "Project team", sub: "data engineers, analysts, AI developers" },
+            outcome: { name: "Starts building on day one", sub: "pipelines, dashboards, AI assistants" },
+            outside: { name: "Source systems", sub: "ERP, HR, files: connected by the project", arrow: "data in" }
+          }
+        },
+        /* The feature list by the spec's five capability areas, its own
+           lines; one tested-offline line left out as too technical. */
+        capabilities: [
+          {
+            area: "Check and deploy",
+            items: [
+              "Tenancy checked first, read-only: home region, administrator rights, quotas, name clashes",
+              "One form in OCI Resource Manager: 37 inputs, smallest sizes by default",
+              "One run builds and sets up everything; any error fails the run",
+              "Runs from OCI Cloud Shell, with nothing to install"
+            ]
+          },
+          {
+            area: "Build the platform",
+            items: [
+              "One isolated compartment, every resource tagged",
+              "Team group, new or existing, with least-privilege policies",
+              "Oracle AI Data Platform with its workspace, AI features on",
+              "Oracle Autonomous AI Lakehouse, with Oracle APEX and SQL Developer Web",
+              "OCI Generative AI chat and embedding models, nothing to deploy",
+              "Landing bucket for files arriving from outside",
+              "Public endpoints behind mutual TLS and OCI sign-in, optional IP allow-list",
+              { text: "Private networking", state: "roadmap" }
+            ]
+          },
+          {
+            area: "Set up the Workbench",
+            items: [
+              "Team given the Workbench administrator role",
+              "Database connected to the Workbench as a catalog",
+              "Spark notebook cluster that stops after 15 idle minutes"
+            ]
+          },
+          {
+            area: "Guardrails",
+            items: [
+              "Database password kept only in OCI Vault, never in logs or outputs",
+              "Monthly budget with an email alert from day one",
+              "Notebook cluster stops when idle; optional database schedule",
+              "Tags from one input; a re-run changes nothing unless an input does"
+            ]
+          },
+          {
+            area: "Hand over, run and exit",
+            items: [
+              "Links, IDs and next steps as run outputs, and a handover for the team generated from them",
+              "Smoke test, run as a team member, proves the team's rights",
+              "Start and stop the notebook cluster and the database",
+              "Read-only inventory of the environment, secrets masked",
+              "Teardown removes everything, including what the platform creates itself"
+            ]
+          }
+        ]
+      },
+      delivery: {
+        ways: [
+          {
+            name: "A live demo in the customer's tenancy",
+            when: "1 day",
+            text: "The environment in about 40 minutes, sample data loaded and the customer walked through the Workbench the same day."
+          },
+          {
+            name: "The first environment of a project",
+            when: "Same day",
+            text: "A proof of value or a project starts on an environment that is already isolated, secured and budget-capped, and grows into the project without a rebuild."
+          }
+        ],
+        prerequisites: [
+          "An OCI tenancy with its home region subscribed",
+          "Administrator rights for the engineer who runs it",
+          "Quotas for the database and the platform, checked before the run"
+        ],
+        notIncluded: [
+          "Loading data and building pipelines, dashboards or agents: the project's work",
+          "Connecting source systems such as ERP or HR: project work; files can land in the bucket",
+          "Private networking: the next version"
+        ]
+      }
     }
+    /* ai-data-platform-accelerator:END */
 
   ],
 
