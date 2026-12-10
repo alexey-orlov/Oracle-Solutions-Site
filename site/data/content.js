@@ -3214,7 +3214,7 @@ window.SITE_CONTENT = {
           },
           {
             n: 3,
-            title: "Compare similar work",
+            title: "Compare past work",
             text: "Past work of the same type is found for the draft's items, with what differs. The answer shows how it was split, who delivered it, at what cost and time.",
             shot: {
               full: "assets/img/steps/project-history-insights-3.jpg",
