@@ -94,7 +94,13 @@ window.SITE_CONTENT = {
         "oracle-ai-database": { name: "Oracle AI Database", group: "platform", icon: "oracle-database" },
         "primavera-p6": { name: "Oracle Primavera P6 Enterprise Project Portfolio Management", group: "connected", icon: "industry-construction" },
         "aconex": { name: "Oracle Aconex", group: "connected", icon: "pattern-documents" },
-        "primavera-unifier": { name: "Oracle Primavera Unifier", group: "connected", icon: "pattern-documents" }
+        "primavera-unifier": { name: "Oracle Primavera Unifier", group: "connected", icon: "pattern-documents" },
+        /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — the spec's
+           "OCI Generative AI" and "OCI Object Storage", spelled out in full
+           as every registry name is. */
+        "oci-generative-ai": { name: "Oracle Cloud Infrastructure Generative AI", group: "platform", icon: "oracle-generative-ai" },
+        "oci-object-storage": { name: "Oracle Cloud Infrastructure Object Storage", group: "platform", icon: "oracle-object-storage" }
+        /* ai-data-platform-accelerator:END */
       }
     },
     /* Round 22 (Alex, 2026-09-29): the Delivery tab is the pack one-pager's
@@ -139,7 +145,15 @@ window.SITE_CONTENT = {
         name: "Oleksii Orlov",
         title: "Distinguished Product Advisor, SoftServe",
         photo: "assets/img/people/oleksii-orlov.jpg"
+      },
+      /* ai-data-platform-accelerator:BEGIN — no headshot yet: the card
+         shows his initials. */
+      "pawel-domal": {
+        name: "Pawel Domal",
+        title: "Associate Cloud Architect, SoftServe",
+        photo: ""
       }
+      /* ai-data-platform-accelerator:END */
     },
     heroAsideTitle: "What you get",
     heroAsideFootLabel: "Proof of value",
@@ -219,6 +233,43 @@ window.SITE_CONTENT = {
         tooltip: "Set against published industry rates or the way the work is done today; the proof of value measures the real change."
       }
     },
+    /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — a product's kind.
+       A product with no `kind` is a solution: a business application with
+       its job group, use cases, case study and service packages. An
+       accelerator (`kind: "accelerator"`) builds an Oracle platform in the
+       customer's own tenancy: no job group, industries, case study or
+       priced tiers (Alex, 2026-12-10: "do not force it into the solution
+       canvas"). Its chip stands where a solution's job group chip does; its
+       tabs drop Use cases; its Technology tab draws the deployment, and its
+       Delivery tab says how SoftServe uses it. */
+    productKinds: {
+      accelerator: {
+        chip: "Accelerator",
+        tooltip: "Builds a ready Oracle platform in the customer's own tenancy",
+        icon: "kind-accelerator",
+        tabs: ["overview", "technology", "delivery", "contacts"],
+        /* The kind chips keep their word; the tooltip says what stands
+           behind an accelerator's figure, since no proof of value runs. */
+        metricKinds: {
+          estimated: { tooltip: "SoftServe's estimate, from its own test deployments." },
+          forecast: { tooltip: "Planned by SoftServe; not yet run with a customer." }
+        },
+        labels: {
+          deployAria: "How the accelerator builds the platform",
+          dataIn: "data in",
+          optional: "optional",
+          required: "Required",
+          optionalPick: "Optional",
+          featuresTitle: "What it sets up",
+          roadmap: "next version",
+          ways: "How SoftServe uses it",
+          prerequisites: "The customer provides",
+          notIncluded: "Stays with the project"
+        },
+        kitNext: "Have an account in mind? {link} — SoftServe builds a ready platform in the customer’s own tenancy and walks the team through it within a day."
+      }
+    },
+    /* ai-data-platform-accelerator:END */
     sectionLabels: {
       /* `scope` and its two columns rendered inside More detail, which round
          20 removed; they stay for the Jumpstart tab next round. */
