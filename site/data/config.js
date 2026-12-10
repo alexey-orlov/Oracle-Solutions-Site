@@ -36,6 +36,7 @@ window.SITE_CONFIG = {
     "account-insights",
     "workforce-optimization",
     "plan-vs-actual-investigation",
+    "project-history-insights",
     "case-evidence-collection",
     "cross-system-erp-qa",
     "business-metrics-qa",
@@ -67,6 +68,12 @@ window.SITE_CONFIG = {
       marketplace: false,
       marketplaceUrl: "",
       videoPoster: "assets/img/posters/plan-vs-actual-investigation.jpg",
+      successStoryUrl: ""
+    },
+    "project-history-insights": {
+      marketplace: false,
+      marketplaceUrl: "",
+      videoPoster: "",
       successStoryUrl: ""
     },
     "large-document-extraction": {

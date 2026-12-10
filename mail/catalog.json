@@ -26,6 +26,12 @@
       "group": "Deep research & investigation"
     },
     {
+      "slug": "project-history-insights",
+      "name": "Project history insights",
+      "oneLiner": "Fewer overruns: project teams check every bid and budget against what past projects really took, record by record.",
+      "group": "Deep research & investigation"
+    },
+    {
       "slug": "case-evidence-collection",
       "name": "Case evidence collection",
       "oneLiner": "Investigators spend their hours deciding cases, not gathering evidence: every case file arrives complete and built the same way, whoever works it.",

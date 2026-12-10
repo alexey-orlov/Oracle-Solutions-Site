@@ -290,8 +290,8 @@ function checkHeroImage(where, image) {
    one, left in round 18). */
 
 /* ---- products ---- */
-if (!arr(C.products) || C.products.length !== 9) {
-  fail("products", "expected exactly 9 products, got " + (arr(C.products) ? C.products.length : "none"));
+if (!arr(C.products) || C.products.length !== 10) {
+  fail("products", "expected exactly 10 products, got " + (arr(C.products) ? C.products.length : "none"));
 }
 
 (C.products || []).forEach(function (p) {

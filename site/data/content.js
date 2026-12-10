@@ -93,7 +93,8 @@ window.SITE_CONTENT = {
         "fusion-erp": { name: "Oracle Fusion Cloud ERP", group: "connected", icon: "platform-oracle-ai-fusion" },
         "oracle-ai-database": { name: "Oracle AI Database", group: "platform", icon: "oracle-database" },
         "primavera-p6": { name: "Oracle Primavera P6 Enterprise Project Portfolio Management", group: "connected", icon: "industry-construction" },
-        "aconex": { name: "Oracle Aconex", group: "connected", icon: "pattern-documents" }
+        "aconex": { name: "Oracle Aconex", group: "connected", icon: "pattern-documents" },
+        "primavera-unifier": { name: "Oracle Primavera Unifier", group: "connected", icon: "pattern-documents" }
       }
     },
     /* Round 22 (Alex, 2026-09-29): the Delivery tab is the pack one-pager's
@@ -108,7 +109,7 @@ window.SITE_CONTENT = {
     delivery: {
       caption: "Service packages",
       tiers: [
-        { id: "pov", name: "Jumpstart proof of value", size: "S", duration: "4–12 weeks" },
+        { id: "pov", name: "Jumpstart proof of value", size: "S", duration: "4–13 weeks" },
         { id: "integration", name: "Integration", size: "M", duration: "3–5 months" },
         { id: "scaling", name: "Scaling", size: "L", duration: "3–12 months" }
       ],
@@ -438,6 +439,16 @@ window.SITE_CONTENT = {
         metric: { value: "Variances traced", label: "every cost and schedule overrun explained, in hours of expert time rather than weeks" },
         line: "When a project finishes over budget or late, nobody can say reliably which work packages caused it, by how much or why.",
         product: { slug: "plan-vs-actual-investigation", name: "Plan vs actual investigation" }
+      },
+      {
+        id: "project-history-engagement",
+        descriptor: "A major construction and engineering contractor",
+        area: "Draft bids checked against past projects' records",
+        industry: "construction",
+        status: "in-preparation",
+        metric: { value: "Every draft bid", label: "checked against what past projects recorded, with less research time per question" },
+        line: "Estimators price each part of a bid on experience, while what similar work really cost sits in other teams' project files, reached by email and calls.",
+        product: { slug: "project-history-insights", name: "Project history insights" }
       }
     ],
 
@@ -3092,7 +3103,287 @@ window.SITE_CONTENT = {
     ],
     "advanced": "multi-market / advanced"
   }
-}
+},
+    {
+      slug: "project-history-insights",
+      name: "Project history insights",
+      contactPerson: "dmytro-dudchenko",
+      headline: { accent: "Project history", rest: "insights" },
+      category: "deep-research",
+      categoryChip: "Deep research & investigation",
+      facet: "oci-nvidia",
+      oneLiner: "Fewer overruns: project teams check every bid and budget against what past projects really took, record by record.",
+      tags: ["Deep research & investigation", "OCI + NVIDIA NeMo"],
+      hero: {
+        image: {
+          file: "assets/img/heroes/project-history-insights.jpg",
+          alt: "Bands of fine metal ribs folding over one another like loose pages, lit from the side in the dark",
+          focal: "50% 55%"
+        }
+      },
+      heroCaption: "What did similar work really take?",
+      tile: {
+        outcomes: [
+          "Comparable past work for each draft bid or budget, like for like",
+          "How similar work was split, who delivered it, at what cost and time",
+          "Every finding linked to its record, with the checks to make before deciding"
+        ]
+      },
+      overview: {
+        problemSolution: {
+          problem: {
+            headline: "Every bid and budget is fixed from memory",
+            text: "Estimators and planners set each project's work split, cost and schedule on experience, while past projects' records sit unread. Wrong assumptions return as overruns and lost margin."
+          },
+          solution: {
+            headline: "Each bid and budget checked on evidence",
+            text: "Each team asks about its draft and sees how similar work was split, delivered, priced and scheduled, record by record. Commitments rest on past outcomes: overruns fall and margin steadies."
+          }
+        },
+        metrics: [
+          {
+            key: "research-time",
+            title: "Time to research what similar work took",
+            kind: "estimated",
+            owner: "Head of tendering and estimating",
+            figure: { prefix: "up to", text: "80% less" },
+            visual: {
+              form: "range",
+              unit: "hours of research per question",
+              direction: "down",
+              scale: { min: 0, max: 100 },
+              before: { value: 100, label: "current time" },
+              range: { lo: 0, hi: 80, label: "80% less" }
+            },
+            line: "Hours a team spends per question, against email, calls and manual searches today."
+          },
+          {
+            key: "findings-with-records",
+            title: "Findings supported by their records",
+            kind: "estimated",
+            owner: "Head of project controls",
+            figure: { text: "0 → 90%+" },
+            visual: {
+              form: "dumbbell",
+              unit: "findings that come with their record",
+              direction: "up",
+              scale: { min: 0, max: 100 },
+              before: { value: 0, label: "0%" },
+              after: { value: 90, label: "90%+" }
+            },
+            line: "Findings backed by their records; today's answers come by email and phone without them."
+          }
+        ],
+        features: [
+          "Estimate, cost, schedule and contract exports loaded as they are",
+          "Records linked by work package and work type, gaps listed",
+          "Draft bid or budget uploaded with the question",
+          "Answers shaped for tendering, planning and cost control",
+          "Comparable past work found, with what differs from the draft",
+          "How similar work was split, who delivered it, at what cost",
+          "Findings with source records, confidence, gaps and checks before deciding",
+          "Experts rate each finding useful and supported by its records"
+        ],
+        industriesNote: "Wherever a bid or a budget is set for work that resembles past work on record: also utilities, chemicals, mining and data centres, and proposal pricing in aerospace, defence and shipbuilding.",
+        steps: [
+          {
+            n: 1,
+            title: "Past records link up",
+            text: "Past estimates, cost records, schedules and contracts load as they are and link into one history by work package, a part of the job priced on its own.",
+            shot: {
+              full: "assets/img/steps/project-history-insights-1.jpg",
+              alt: "The history screen: three past projects' exports loaded and linked by work package, the unlinked records listed beside them."
+            },
+            features: [
+              "Estimate, cost, schedule and contract exports loaded as they are",
+              "Records linked by work package and work type, gaps listed"
+            ]
+          },
+          {
+            n: 2,
+            title: "Ask with a draft",
+            text: "An estimator, a planner or a cost controller uploads a draft bid or budget and asks in their own words: what to check before pricing, how similar work was delivered.",
+            shot: {
+              full: "assets/img/steps/project-history-insights-2.jpg",
+              alt: "A draft bid uploaded with an estimator's question, and the app at work: comparable past frames found, the comparison running."
+            },
+            features: [
+              "Draft bid or budget uploaded with the question",
+              "Answers shaped for tendering, planning and cost control"
+            ]
+          },
+          {
+            n: 3,
+            title: "Similar work, compared",
+            text: "Past work of the same type is found for the draft's items, with what differs. The answer shows how it was split, who delivered it, at what cost and time.",
+            shot: {
+              full: "assets/img/steps/project-history-insights-3.jpg",
+              alt: "Three comparable past concrete frames beside the draft: what differs, who delivered each, at what cost, time and rate."
+            },
+            features: [
+              "Comparable past work found, with what differs from the draft",
+              "How similar work was split, who delivered it, at what cost"
+            ]
+          },
+          {
+            n: 4,
+            title: "Findings with records",
+            text: "Each finding arrives with its records, a confidence level, the gaps in the data and the checks to make first. Experts rate each one; the decision stays with the team.",
+            shot: {
+              full: "assets/img/steps/project-history-insights-4.jpg",
+              alt: "A finding with its source record open at the cited row, the checks to make first, and the expert's rating."
+            },
+            features: [
+              "Findings with source records, confidence, gaps and checks before deciding",
+              "Experts rate each finding useful and supported by its records"
+            ]
+          }
+        ],
+        industryCases: [
+          {
+            industry: "construction",
+            label: "Construction",
+            image: "assets/img/industries/construction.jpg",
+            problem: "A contractor prices every work package of a bid (each part of the job priced on its own) and picks its own crews or a subcontractor for each, going by the estimator's memory of the last similar job. A work package priced too low loses its margin; one priced too high loses the bid.",
+            solution: "Estimators upload the draft bill of quantities (the bid's priced work list) and see what similar work packages cost, how long they took and who delivered them, each figure linked to its record. Fewer work packages lose money, and bids are priced to win."
+          },
+          {
+            industry: "energy",
+            label: "Energy",
+            image: "assets/img/industries/energy.jpg",
+            problem: "At a utility or energy company, the capital projects director budgets each line, substation, pipeline or plant unit and splits it into contracts, going by what the last similar contracts were awarded at. What they really ended at, after changes and contractors' claims for extra payment, sits in closed project files, so budgets overrun.",
+            solution: "The capital projects team uploads the draft scope and sees what similar contracts were awarded at and ended at, with the changes and claims behind the gap, each linked to its record. Budgets rest on final costs rather than award values, and hold."
+          },
+          {
+            industry: "life-sciences",
+            label: "Pharma & life sciences",
+            image: "assets/img/industries/life-sciences.jpg",
+            problem: "A drug maker puts each new plant out to contractors and judges the prices that come back against its last build, as remembered by whoever ran it. Changes ordered during the build then push the final cost past the approved budget, and the start-up date slips.",
+            solution: "The capital projects team sets each returned bid beside what similar work on its past builds was priced at and finally cost, each figure linked to its record. Weak bids are caught before award, and the approved budget and start-up date hold."
+          },
+          {
+            industry: "manufacturing",
+            label: "Manufacturing",
+            image: "assets/img/industries/manufacturing.jpg",
+            problem: "A maker of custom equipment quotes each order within a day or two and decides which operations to run in-house and which to send out. Estimators go by the last similar order they remember; a wrong call loses the order's margin or delivers late.",
+            solution: "Before quoting, estimators see what similar assemblies really took in hours, in the cost of steps sent to outside shops and in lead time, against their quotes, each linked to its work order. Quotes keep their margin, and delivery dates hold."
+          }
+        ],
+        scope: {
+          in: [
+            "Two or three past projects' file exports",
+            "The work types confirmed as comparable across those projects",
+            "Questions from tendering and estimating, planning and cost control",
+            "Comparable work, the work split and delivery comparison, findings with their records",
+            "Expert review of the findings"
+          ],
+          out: [
+            "Live connections to cost, scheduling or contract systems",
+            "A recommended work split, scored scenarios or automated decisions",
+            "Today's subcontractor quotes, supplier capacity and team workload",
+            "Explaining a running project's overruns",
+            "Generated tender documents"
+          ]
+        },
+        caseStudy: {
+          descriptor: "A major construction and engineering contractor",
+          area: "Draft bids checked against past projects' records",
+          industry: "construction",
+          status: "in-preparation",
+          metrics: [
+            { value: "Every draft bid", label: "checked against what past projects recorded, with less research time per question" }
+          ],
+          story: "A first engagement is in delivery at a contractor that decides, for each part of a bid, how to split the work and whether its own crews or a specialist subcontractor delivers it. Its tendering, planning and cost-control teams will check each draft bid against what past projects recorded. The research-time saving is an estimate, set against the hours the same research takes today by email, calls and manual searches; illustrative, not contractual.",
+          scope: [
+            { label: "Stage", value: "Proof of value in delivery" },
+            { label: "Data footprint", value: "Estimate, cost, schedule and contract exports" },
+            { label: "Review", value: "The contractor's own experts rate each finding" }
+          ],
+          ndaLine: "Customer under NDA · results follow at the end of the proof of value",
+          downloadLabel: "Download the case summary"
+        }
+      },
+      technology: {
+        line: "Two kinds of search work together: by meaning, and by work-package code, contract number and activity id.",
+        oracle: [
+          { id: "oci", role: "Storage, document reading, search" },
+          { id: "oracle-ai-database", role: "Linked history, vector search" },
+          { id: "primavera-p6", role: "Planned and actual dates" },
+          { id: "fusion-erp", role: "Costs per work package" },
+          { id: "primavera-unifier", role: "Contracts and change records" }
+        ],
+        diagram: {
+          source: { name: "Oracle Primavera P6", note: "with cost records, contracts, past estimates and the draft bid or budget" },
+          destinations: [
+            { name: "Project teams", note: "tendering, planning and cost control, in the app" }
+          ],
+          toPlatform: "estimates, costs, schedules, contracts and the draft",
+          fromPlatform: "comparable work, findings, checks and clarification questions",
+          platform: { label: "Oracle Cloud Infrastructure", services: "Object Storage, Document Understanding, Oracle AI Database, OCI Search with OpenSearch" },
+          app: { name: "Project history insights by SoftServe", note: "each bid or budget checked against past projects" },
+          engine: { name: "NVIDIA AI-Q Blueprint", note: "cited search and reasoning" }
+        }
+      },
+      delivery: {
+        povDuration: "13 weeks",
+        scope: [
+          "Two or three past projects' exports: each team's questions answered with records.",
+          "Live feeds, today's quotes and team capacity beside the history, access by team.",
+          "Every project and business unit, with results tracked per unit; a recommended work-package split with scored scenarios."
+        ],
+        rows: [
+          {
+            area: "History gathered",
+            cells: [
+              { mark: "partial", text: "Two or three projects' file exports, linked by work package and work type" },
+              { mark: "included", text: "Live feeds; access by project and team" },
+              { mark: "advanced", text: "Every project and business unit on one history" }
+            ]
+          },
+          {
+            area: "Questions with a draft",
+            cells: [
+              { mark: "included", text: "Three teams upload drafts and ask in their own words" },
+              { mark: "included", text: "Drafts the proof could not read are handled" },
+              { mark: "advanced", text: "Every business unit, in its own terms" }
+            ]
+          },
+          {
+            area: "Comparable work found",
+            cells: [
+              { mark: "partial", text: "Like-for-like past work with rates, cost, time and risks" },
+              { mark: "included", text: "Past cost adjusted for year and place" },
+              { mark: "advanced", text: "Comparables from the whole portfolio" }
+            ]
+          },
+          {
+            area: "Work split and delivery compared",
+            cells: [
+              { mark: "partial", text: "How work was split, who delivered it, outcomes by route" },
+              { mark: "included", text: "Today's quotes and team capacity beside the history" },
+              { mark: "advanced", text: "Routes compared across business units" }
+            ]
+          },
+          {
+            area: "Findings and review",
+            cells: [
+              { mark: "partial", text: "Findings with records, checks, clarifications, expert rating" },
+              { mark: "included", text: "Cited figures checked automatically; experts' disagreements fed back" },
+              { mark: "advanced", text: "Review across business units, with results tracked per unit" }
+            ]
+          },
+          {
+            area: "Recommendations",
+            cells: [
+              { mark: "none" },
+              { mark: "none" },
+              { mark: "included", text: "Recommended work split, scored scenarios, outcomes recorded back" }
+            ]
+          }
+        ],
+        advanced: "across business units / advanced"
+      }
+    }
 
   ],
 
@@ -3158,7 +3449,7 @@ window.SITE_CONTENT = {
       again: "Request another kit",
       routeLink: { label: "Talk to us", route: "#/#talk" },
       povTitle: "See the fit in an account?",
-      povBody: "Let’s discuss a Proof of Value on the customer’s own data — 4–12 weeks, ending in measurable KPIs.",
+      povBody: "Let’s discuss a Proof of Value on the customer’s own data — 4–13 weeks, ending in measurable KPIs.",
       povLink: "Talk to us"
     },
     tab: {
