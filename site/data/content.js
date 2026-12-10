@@ -258,7 +258,7 @@ window.SITE_CONTENT = {
         /* The ask's lead on the kind's Contacts tab (app.js talkSub), and the
            line under its contact card (app.js talkBlurb): no workshop, which
            an accelerator has not; its two uses instead. */
-        formSub: "Tell us the account or project you have in mind. SoftServe builds the platform in the customer's own tenancy, for a live demo or the first environment of a project.",
+        formSub: "Tell us the account or project you have in mind, and when the team needs the platform.",
         contactBlurb: "Your first call for a live demo or the first environment of a project.",
         labels: {
           /* The Overview's figures measure the setup, not a business number. */
