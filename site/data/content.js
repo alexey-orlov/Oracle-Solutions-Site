@@ -3474,11 +3474,11 @@ window.SITE_CONTENT = {
         problemSolution: {
           problem: {
             headline: "A day of setup before day one",
-            text: "An engineer spends about a working day of console setup before the team can start; every demo and project pays it again. Missed steps return as access errors and bills."
+            text: "An engineer spends about a working day of console setup before the team can start; every demo and project pays it again."
           },
           solution: {
             headline: "One form, one run: ready in under an hour",
-            text: "An engineer fills in one form and starts one unattended run. The engineer's part takes about 15 minutes, the whole setup under an hour; the team starts that day."
+            text: "An engineer fills in the form and starts the run; it builds the platform and sets up the Workbench unattended, and the team starts the same day."
           }
         },
         metrics: [
@@ -3494,7 +3494,7 @@ window.SITE_CONTENT = {
               direction: "down",
               scale: { min: 0, max: 480 },
               before: { value: 420, label: "6–8 h" },
-              after: { value: 55, label: "1 hour" }
+              after: { value: 55, label: "under 1 h" }
             },
             line: "From the tenancy check to a ready Workbench, against building it by hand."
           },
@@ -3502,7 +3502,7 @@ window.SITE_CONTENT = {
             key: "hands-on-time",
             title: "Engineer's hands-on time",
             kind: "estimated",
-            owner: "Cloud or platform engineering lead",
+            owner: "SoftServe delivery manager",
             figure: { prefix: "about", text: "15 min" },
             visual: {
               form: "compression",
@@ -3518,7 +3518,7 @@ window.SITE_CONTENT = {
             key: "time-to-demo",
             title: "Time to a live demo",
             kind: "forecast",
-            owner: "Head of data platform",
+            owner: "Oracle or SoftServe seller",
             figure: { text: "1 day" },
             visual: {
               form: "target",
@@ -3527,7 +3527,7 @@ window.SITE_CONTENT = {
               scale: { min: 0, max: 5 },
               after: { value: 1, label: "1 day" }
             },
-            line: "Built in the morning, sample data loaded, the customer walked through it that afternoon."
+            line: "From the customer's request to a live demo in their own tenancy."
           }
         ],
         features: [
