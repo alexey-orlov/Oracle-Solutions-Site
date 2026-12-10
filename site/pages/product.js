@@ -438,7 +438,9 @@
      and no chart at all otherwise, where the figure alone is the tile. The
      bars are aria-hidden; the rows are text, so a screen reader hears
      "Today ~2 days, After ~30 min". */
-  var KPI_FORMS = { compression: true, range: true, dumbbell: true, baseline: true };
+  /* `target` is an accelerator's planned figure with no starting point
+     (PROVENANCE §74): the After row alone, printing the figure. */
+  var KPI_FORMS = { compression: true, range: true, dumbbell: true, baseline: true, target: true };
 
   function share(v) {
     var n = Number(v);
@@ -511,6 +513,8 @@
            today's number and never as the saving. */
         rows = kpiRow(today, "", text, true);
       }
+    } else if (viz.form === "target") {
+      rows = kpiRow(then, "", text, true);
     }
     /* An empty chart still takes its row, so the tiles' lines stay level. */
     return '<div class="kpi-chart' + (rows ? " kpi-chart--" + viz.form : "") + '">' + rows + "</div>";
@@ -535,9 +539,13 @@
     return Math.max(1, Math.round(em * 100) / 100);
   }
 
-  function kpiTile(metric) {
+  function kpiTile(metric, product) {
     var UI = window.UI;
     var kind = (C().shared.metricKinds || {})[metric.kind] || {};
+    /* An accelerator's figures come from SoftServe's own test runs and plan,
+       never a proof of value: the same chip word, its kind's own tooltip. */
+    var own = ((kindOf(product) || {}).metricKinds || {})[metric.kind];
+    if (own) kind = { chip: kind.chip, tooltip: own.tooltip || kind.tooltip };
     var viz = metric.visual || {};
     var figure = metric.figure || {};
     var chart = KPI_FORMS[viz.form] ? kpiChart(viz, figure) : '<div class="kpi-chart"></div>';
@@ -571,7 +579,7 @@
     return '<section class="kpi-widget reveal" aria-labelledby="' + id + '" data-kpi-widget style="--fig-em-max: ' + widest + '">' +
       '<h2 class="kpi-widget-title" id="' + id + '">' + UI.esc(label("outcomes")) + "</h2>" +
       '<div class="kpi-grid kpi-grid--' + metrics.length + '">' +
-        metrics.map(function (metric) { return kpiTile(metric); }).join("") +
+        metrics.map(function (metric) { return kpiTile(metric, product); }).join("") +
       "</div>" +
       "</section>";
   }
@@ -760,6 +768,12 @@
             '<span class="op-copy">' +
               '<span class="op-name">' + UI.esc(item.name) + "</span>" +
               '<span class="op-role">' + UI.esc(pick.role) + "</span>" +
+              /* An accelerator says which of its Oracle products it always
+                 builds and which the form can leave out (PROVENANCE §74). */
+              (typeof pick.required === "boolean"
+                ? '<span class="op-need op-need--' + (pick.required ? "required" : "optional") + '">' +
+                  UI.esc(kindLabel(product, pick.required ? "required" : "optionalPick")) + "</span>"
+                : "") +
             "</span>" +
             "</li>";
         }).join("") + "</ul>" +
