@@ -2,7 +2,7 @@
   "$comment": "The mini-site's machine-readable description of itself. The oracle-packs plugin's listing and demo skills read it before they edit, check, preview or publish this site. Change it in the same commit as the thing it describes. Prose rules live in docs/START-HERE.md; enforcement lives in tools/check-grammar.js.",
   "name": "Oracle AI & Data Solutions",
   "contract": {
-    "round": 29,
+    "round": 30,
     "asOf": "2026-12-09",
     "$comment": "Bump in any round that changes a content.js key, a config switch, a product tab, a checker rule or a publish rule. The plugin compares this with the round its own listing references were written against and defers to the site when the site is newer."
   },
@@ -24,9 +24,9 @@
     "demos": "site/demo",
     "denyList": "tools/deny-list.json",
     "links": "links.json",
-    "$linksComment": "Round 15: links.json is the only file that stores a link, keyed by the product slug (= the listing's slug = the pack's slug: = site/demo/<slug>/). data/links.js is never a file under site/: tools/serve.py answers it from links.json, and a publish builds it with buildSiteLinks into siteLinks and maps data/links.js to that file.",
-    "siteLinks": ".work/publish/data/links.js",
-    "buildSiteLinks": "python3 tools/site_links.py --out .work/publish/data/links.js",
+    "$linksComment": "Round 15: links.json is the only file that stores a link, keyed by the product slug (= the listing's slug = the pack's slug: = site/demo/<slug>/). data/links.js is never a file under site/: tools/serve.py answers it from links.json, and a publish takes it from the staged copy at siteLinks, which publish.stage builds with tools/site_links.py and strips of its comments (round 30).",
+    "siteLinks": ".work/stage/data/links.js",
+    "buildSiteLinks": "node --expose-internals tools/stage-publish.js",
     "syncLinks": "node tools/sync-links.js",
     "mail": "mail"
   },
@@ -49,38 +49,29 @@
     "h1Width": 320
   },
   "publish": {
-    "target": "https://claude.ai/artifact/HTEJADBQF3ZevFPuSoTHri",
+    "target": "https://claude.ai/artifact/KatyxyiAdW8HRZJagjy15k",
+    "targetSlug": "9680134f-8c9b-41b2-82a7-f79b92b68293",
+    "$targetComment": "Round 30 (PROVENANCE §73): the site's page since 2026-12-09, owned by the Claude account Alex works from. A session publishes only to a page its own account owns. A page is private until its owner shares it from the page's Share menu; no session can change that.",
     "neverPublishTo": [
+      "https://claude.ai/artifact/HTEJADBQF3ZevFPuSoTHri",
       "https://claude.ai/artifact/98wafGUphFSyGSr6ctJiiN",
       "https://claude.ai/code/artifact/41e4f3b6-47d9-4ef2-af99-99c40c02b89b"
     ],
+    "$neverPublishToComment": "The first is the site's earlier page, frozen at PROVENANCE §69: it belongs to another Claude account. The other two are one page, the archived near-black theme.",
     "root": "site",
-    "wrapper": {
-      "from": "site/index.html",
-      "to": ".work/publish/index.html",
-      "stripExactLines": [
-        "<!DOCTYPE html>",
-        "<html lang=\"en\" data-theme=\"light\" data-brand=\"ss26\">",
-        "<head>",
-        "</head>",
-        "<body>",
-        "</body>",
-        "</html>",
-        "<meta charset=\"utf-8\">",
-        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-      ]
-    },
-    "contentTypes": {
-      ".woff": "font/woff",
-      ".woff2": "font/woff2",
-      ".ttf": "font/ttf"
+    "stage": {
+      "run": "node --expose-internals tools/stage-publish.js",
+      "from": "repo root",
+      "out": ".work/stage",
+      "fileList": ".work/stage-files.json",
+      "$comment": "Round 30: a publish sends files from the staged copy, never from site/. The tool follows the page's own references from site/index.html, leaves out neverInArtifact, removes every code comment from the .js, .css, .html and .svg files (the comments carry review notes and names the page must not show) and builds data/links.js from links.json. index.html goes as the complete document it is: the page tools take a whole HTML document, so the nine-line wrapper of rounds 1 to 29 is retired."
     },
     "neverInArtifact": [
       "index-legacy.html",
       "assets/site-legacy.css",
       "data/endpoint.local.json"
     ],
-    "fullTree": "Every path the target's list_files already shows, plus the new files: since round 12 that includes data/links.js, without which every Interactive demo button disappears — since round 15 built for each publish by paths.buildSiteLinks and mapped from paths.siteLinks, never from site/ — since round 14 assets/img/softserve-star-white.svg, the footer's spark, and since round 18 assets/img/bands/* (the Bespoke band's two crops, replaced in §57) and assets/img/groups/ask.svg (the catalog's last tile), and since 2026-09-29 (PROVENANCE §53) assets/img/brand/softserve-logo-white.svg, the About tile's logo, and since §54 assets/img/heroes/products.jpg, the catalog's hero, and since §55 assets/img/posters/*, the stills in the product heroes' frames (every product with a walkthrough or a recording needs its poster on the artifact), and since §62 assets/img/heroes/offer-products.jpg and offer-services.jpg, S2's two pictures, and since §70 assets/img/customers/riyadh-air.svg, Riyadh Air's logo; round 18 also removes pages/services.js from the artifact by mapping it to null, since files left out of a publish are kept, and version 1790678606-4e27 (2026-09-29) removed data/review.js and assets/review.js, the Internal panel, the same way, and version 1790702708-a5ce (round 22, PROVENANCE §58) data/diagrams.js, the SVG diagrams the Technology tab's HTML strip replaced. Never the whole folder: the archived theme's files stay off this artifact.",
+    "fullTree": "Exactly the files publish.stage lists (124 on 2026-12-09): index.html, the scripts, styles, pictures and fonts it references, and data/links.js. Never the whole folder: the archived theme's files, the walkthrough folders under site/demo/ (each walkthrough is its own page, demoTargets) and any file no page references stay off the page. A file the site stops referencing leaves the stage, and the publish that follows names it in remove.",
     "demoTargets": "links.json: products[<slug>].interactiveDemoArtifact (round 12; config.js carries no link to a kit artifact). Nothing copies it (round 15): the next publish builds data/links.js from links.json"
   },
   "neverShip": {

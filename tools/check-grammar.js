@@ -3406,7 +3406,7 @@ if (/request a demo/i.test(raw)) {
 (function () {
   var stored = "site/data/links.js";
   if (fs.existsSync(path.join(root, stored))) {
-    fail(stored, "a stored copy of links.json — delete it: tools/serve.py serves data/links.js from links.json, and a publish writes it with python3 tools/site_links.py --out .work/publish/data/links.js");
+    fail(stored, "a stored copy of links.json — delete it: tools/serve.py serves data/links.js from links.json, and a publish builds it into the staged copy with node --expose-internals tools/stage-publish.js");
   }
   var ignored = "";
   try { ignored = fs.readFileSync(path.join(root, ".gitignore"), "utf8"); } catch (error) { /* an empty list fails below */ }

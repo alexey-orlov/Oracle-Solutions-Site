@@ -257,7 +257,7 @@ Expected first for `workforce-optimization` and `large-document-extraction`. Emp
 
 ```json
 {
-  "siteUrl": "https://claude.ai/artifact/HTEJADBQF3ZevFPuSoTHri",
+  "siteUrl": "https://claude.ai/artifact/KatyxyiAdW8HRZJagjy15k",
   "products": {
     "workforce-optimization": {
       "onePager": "https://softserveinc-my.sharepoint.com/:b:/p/…",
@@ -281,7 +281,7 @@ Every product in `content.js` needs an entry with all six keys; an empty string 
 | `video` | The recorded demo: YouTube, Vimeo, SharePoint or Stream | the site and the kit email |
 | `siteUrl` (top level) | The address the kit email links product pages to | the kit email |
 
-**After changing `interactiveDemo`, `interactiveDemoArtifact` or `video`, publish the site.** The local server shows the change on the next reload, and a publish builds `data/links.js` from this file (`python3 tools/site_links.py --out .work/publish/data/links.js`, START-HERE §6). `node tools/sync-links.js` validates the file and rewrites `mail/catalog.json` (product names for the email, no links). `tools/check-grammar.js` runs the same validation. It also fails `site/data/links.js` if a copy ever appears there, and fails a link from this file found in any other file of the repo (`docs/PROVENANCE.md`, the round log, excepted). The kit documents need no command: the email picks them up on the next request.
+**After changing `interactiveDemo`, `interactiveDemoArtifact` or `video`, publish the site.** The local server shows the change on the next reload, and a publish builds `data/links.js` from this file (`node --expose-internals tools/stage-publish.js` builds it into the staged copy, START-HERE §6). `node tools/sync-links.js` validates the file and rewrites `mail/catalog.json` (product names for the email, no links). `tools/check-grammar.js` runs the same validation. It also fails `site/data/links.js` if a copy ever appears there, and fails a link from this file found in any other file of the repo (`docs/PROVENANCE.md`, the round log, excepted). The kit documents need no command: the email picks them up on the next request.
 
 ### `interactiveDemo`
 

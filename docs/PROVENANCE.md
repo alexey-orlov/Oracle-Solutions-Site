@@ -8449,3 +8449,31 @@ _The same session as §71, on Fable, running the packaging plugin's demo step (o
 
 - **Checks on the tree:** `sync-links` OK; *check-grammar: OK — 10 products* with its standing warning (`overview.about.title`); the plugin's `sweep_site.py` with its two standing *AIDP* findings and nothing in the new files; the deny sweep on the new files empty. On the local server: the product page at 1440, 1280, 1024, 768, 375 and 320 with no horizontal overflow, the poster and the four step pictures loading with their new alt texts, the button opening the walkthrough in a new tab, and a clean console. Looked at: the hero at 1024 and 375, How it works at 1440, every final frame and the poster.
 - **Open for Alex:** START-HERE §9, under §72.
+
+## 73. The site published to a new page, from a staged copy with no code comments, 2026-12-09
+
+_The same session as §71 and §72, on Fable. Three Opus agents read the site's text files line by line before the publish; the session looked at every picture, wrote the staging tool and published. Touched: the new `tools/stage-publish.js`, `site/index.html` (one meta line), `links.json` (two kit links, `siteUrl`), `site.manifest.json` (round 30), `tools/check-grammar.js` (one message), `README.md`, and START-HERE, HANDOFF, CONFIG and SS26-THEME under `docs/`._
+
+- **The asks (Alex, 2026-12-09):** *"Publish the site at the links"*, with the feature list's share link, and *"Can you create other shareable links on your own?"*. By widget: the site goes to a *New page from this account*, with *"can you check that your changes are live in my github repo?"*. Then *"ok, i will create links myself"*, with five links.
+- **Why a new page.** The site's page since 2026-09 (HTEJADBQF3ZevFPuSoTHri) belongs to another Claude account than the one this session ran under: the page tools answered *not found*, the account's own list did not hold it, and the link asked a signed-out browser to sign in. A session publishes only to a page its own account owns, so Alex chose a new page. The earlier link is frozen at §69 and listed under `publish.neverPublishTo`.
+- **The links.** `links.json` › `project-history-insights` holds `featureList`, `salesDeck` and `onePager` as Alex gave them. The session could not make them: the Microsoft 365 connector is read-only and had no signed-in account, and the browser showed Microsoft's sign-in page. Two of his five links have no key: the walkthrough's one-file copy on OneDrive and the executive summary (START-HERE §9, under §73).
+- **The read before publishing.** A page published from files the session did not write is read whole first. Three agents read every line of `data/content.js`, `data/config.js`, `data/content-case.js`, `index.html`, `assets/app.js`, `assets/forms.js`, `assets/brand.js`, the four `pages/*.js`, `assets/site.css` and `assets/home-alt.css`; the session viewed all 86 photographs and 19 drawings on contact sheets and read the five fonts' own name tables.
+  - **Clean:** no secret, no endpoint (`formEndpoint` is empty), nothing written to the visitor's browser, no customer named but Riyadh Air.
+  - **Found:** the comments of the scripts and styles carry review notes: Alex's name with dated quotes, clearance remarks (*the one customer cleared to be named*) and picture-source notes. A page's source is open to everyone who can open the page.
+  - **Small things, left as they are:** START-HERE §9, under §73.
+- **The staging tool, `tools/stage-publish.js`.** It follows the page's references from `site/index.html` to a closed set of files, skips the manifest's `publish.neverInArtifact`, copies the set to `.work/stage/` and removes every comment on the way: from scripts by the parser's own comment ranges (Node's bundled acorn, hence `--expose-internals`), failing if the token stream changes; from styles outside strings; from HTML and SVG. It builds `data/links.js` from `links.json` the same way and writes the file list for the publish. The repo's files keep their comments.
+- **What went up:** 124 files, 19.4 MB: `index.html` as a complete document, with a search description after its title, 11 scripts, 2 styles, 5 fonts, 86 photographs and 19 drawings; the 33 text files among them go without comments. Not on the page: the legacy theme, any file no page references, and the walkthrough folders, since on claude.ai the buttons open each walkthrough's own page.
+- **The page:** https://claude.ai/artifact/KatyxyiAdW8HRZJagjy15k, version 1796884211-2dab, private to its owner.
+- **Before and after:**
+
+| | Before | §73 |
+|---|---|---|
+| The site's page | HTEJADBQF3ZevFPuSoTHri, another account's, at §69 with nine products | KatyxyiAdW8HRZJagjy15k, this account's, at §72 with ten |
+| What a publish sends | files from `site/`, comments included, behind a wrapper with nine lines stripped | files from `.work/stage/`, comments removed, `index.html` whole |
+| `links.json` › `siteUrl` | the earlier link | the new page |
+| Manifest | round 29; `publish.wrapper`, `publish.contentTypes` | round 30; `publish.stage`, `publish.targetSlug`; the earlier link under `neverPublishTo` |
+| `project-history-insights` kit links | the feature list | all three |
+
+- **Checks:** the staged copy served locally rendered the home page, the catalog, three product pages (Project history insights among them) and `#/alt` with no broken picture, ten products in `SITE_LINKS`, and one expected 404, `data/endpoint.local.json`, which only a local run asks for. After the publish, `list_files` showed the 124 staged paths and nothing else, and eight text files compared by `sha256` matched their staged copies. `sync-links` OK; *check-grammar: OK*. Not checked: the page as claude.ai renders it, since the session's browser was not signed in.
+- **The walkthrough pages, opened signed out the same day:** Large docs, Workforce optimization and Cross-system ERP Q&A open; Plan vs actual investigation, Fleet route optimization and Repair-or-replace decisions ask for a sign-in; Account insights is a OneDrive file; Project history insights is private.
+- **Open for Alex:** START-HERE §9, under §73.

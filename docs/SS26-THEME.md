@@ -10,7 +10,7 @@ theme is kept, runnable, as an archive. Both live in one tree.
 | Stylesheet | `site/assets/site.css` | `site/assets/site-legacy.css` |
 | Copy | `site/data/content.js` + `site/data/content-case.js` (re-casing overlay) | `site/data/content.js` alone |
 | Brand marks | `site/assets/img/brand/*.svg` (ink, and white where a mark sits on a dark ground: the About tile's logo since 2026-09-29), resolved by `assets/brand.js` | `site/assets/img/*.svg` (white) |
-| Artifact | https://claude.ai/artifact/HTEJADBQF3ZevFPuSoTHri | https://claude.ai/artifact/98wafGUphFSyGSr6ctJiiN (frozen) |
+| Artifact | https://claude.ai/artifact/KatyxyiAdW8HRZJagjy15k (since 2026-12-09; before it https://claude.ai/artifact/HTEJADBQF3ZevFPuSoTHri, frozen) | https://claude.ai/artifact/98wafGUphFSyGSr6ctJiiN (frozen) |
 
 The archive is a frozen snapshot: it is published from before this pass, so its
 copy of the shared renderers predates `brand.js`. Leave it that way — it is
@@ -338,14 +338,11 @@ cuts an outline drawn outside the box. `prefers-reduced-motion` drops every scal
   plate eyebrows (`sectionLabels.problemEyebrow`, `solutionEyebrow`) land in
   `.eyebrow`, which uppercases them by design — their stored values are sentence
   case and that is correct.
-- **Publish:** strip the nine skeleton lines from `index.html` into
-  `.work/publish/index.html` (its `<html>` line is
-  `<html lang="en" data-theme="light" data-brand="ss26">`), then the Artifact tool with
-  `url: https://claude.ai/artifact/HTEJADBQF3ZevFPuSoTHri`, `root: site`, and a
-  `files` map. The fonts need an explicit `contentType` (`font/woff`,
-  `font/woff2`, `font/ttf`). Publish only what the SS26 page references — nine
-  legacy files and `assets/site.css` are deliberately not on this artifact
-  (`action: list_files` should show 101 entries).
+- **Publish:** `docs/START-HERE.md` §6. Stage with
+  `node --expose-internals tools/stage-publish.js`, then publish the staged files
+  that changed to `site.manifest.json` › `publish.target`. Only what the SS26 page
+  references is staged, so the legacy files never reach the page (124 files on
+  2026-12-09).
 - **QA:** the pane's screenshots are unreliable when the Browser pane is hidden;
   a JS probe that walks every text leaf for contrast, checks horizontal overflow,
   resolved font families and broken images is faster and stricter. It must treat
