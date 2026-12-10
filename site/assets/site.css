@@ -2965,7 +2965,7 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
   text-wrap: balance;
 }
 
-.dp-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.dp-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .dp-optional {
   align-self: center;
   margin-top: .25rem;
