@@ -73,7 +73,7 @@ window.SITE_CONFIG = {
     "project-history-insights": {
       marketplace: false,
       marketplaceUrl: "",
-      videoPoster: "",
+      videoPoster: "assets/img/posters/project-history-insights.jpg",
       successStoryUrl: ""
     },
     "large-document-extraction": {

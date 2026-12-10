@@ -3192,7 +3192,7 @@ window.SITE_CONTENT = {
             text: "Past estimates, cost records, schedules and contracts load as they are and link into one history by work package, a part of the job priced on its own.",
             shot: {
               full: "assets/img/steps/project-history-insights-1.jpg",
-              alt: "The history screen: three past projects' exports loaded and linked by work package, the unlinked records listed beside them."
+              alt: "The history screen: three past projects' records loaded from four systems and linked by work package, the unlinked ones listed."
             },
             features: [
               "Estimate, cost, schedule and contract exports loaded as they are",
@@ -3205,7 +3205,7 @@ window.SITE_CONTENT = {
             text: "An estimator, a planner or a cost controller uploads a draft bid or budget and asks in their own words: what to check before pricing, how similar work was delivered.",
             shot: {
               full: "assets/img/steps/project-history-insights-2.jpg",
-              alt: "A draft bid uploaded with an estimator's question, and the app at work: comparable past frames found, the comparison running."
+              alt: "A draft bid attached to the estimator's question, and the draft as the app read it, line by line."
             },
             features: [
               "Draft bid or budget uploaded with the question",
@@ -3218,7 +3218,7 @@ window.SITE_CONTENT = {
             text: "Past work of the same type is found for the draft's items, with what differs. The answer shows how it was split, who delivered it, at what cost and time.",
             shot: {
               full: "assets/img/steps/project-history-insights-3.jpg",
-              alt: "Three comparable past concrete frames beside the draft: what differs, who delivered each, at what cost, time and rate."
+              alt: "One finding opened: the draft's rate beside two comparable past frames and a third set aside, each with what differs."
             },
             features: [
               "Comparable past work found, with what differs from the draft",
@@ -3231,7 +3231,7 @@ window.SITE_CONTENT = {
             text: "Each finding arrives with its records, a confidence level, the gaps in the data and the checks to make first. Experts rate each one; the decision stays with the team.",
             shot: {
               full: "assets/img/steps/project-history-insights-4.jpg",
-              alt: "A finding with its source record open at the cited row, the checks to make first, and the expert's rating."
+              alt: "The review screen: each finding with its amount and the expert's rating, above the checks to make before pricing."
             },
             features: [
               "Findings with source records, confidence, gaps and checks before deciding",

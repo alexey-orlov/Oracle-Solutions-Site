@@ -46,8 +46,8 @@
       "onePager": "",
       "salesDeck": "",
       "featureList": "",
-      "interactiveDemo": "",
-      "interactiveDemoArtifact": "",
+      "interactiveDemo": "demo/project-history-insights/index.html",
+      "interactiveDemoArtifact": "https://claude.ai/artifact/7eNapRy3ET5pJmAtxGByxp",
       "video": ""
     },
     "case-evidence-collection": {
