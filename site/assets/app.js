@@ -104,6 +104,12 @@
     "oracle-database": '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"></ellipse><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"></path><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"></path>',
     "oracle-field-service": '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"></path>',
     "oracle-cx": '<rect x="3" y="4.5" width="18" height="15" rx="1.8"></rect><circle cx="9" cy="10.8" r="2.3"></circle><path d="M5.6 16.5a3.5 3.5 0 0 1 6.8 0M14.5 10h4M14.5 13.5h3"></path>',
+    /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — the accelerator
+       kind's chip, and the two Oracle services its widget adds. */
+    "kind-accelerator": '<path d="M3.5 6.5v11l7.5-5.5z"></path><path d="M12 6.5v11l7.5-5.5z"></path><path d="M21 6v12"></path>',
+    "oracle-generative-ai": '<path d="M4 5h16v11H10.5l-4.5 3.5V16H4z"></path><path d="M12 7.3c.35 1.6 1.05 2.3 2.7 2.7-1.65.4-2.35 1.1-2.7 2.7-.35-1.6-1.05-2.3-2.7-2.7 1.65-.4 2.35-1.1 2.7-2.7z"></path>',
+    "oracle-object-storage": '<ellipse cx="12" cy="6.5" rx="8" ry="2.5"></ellipse><path d="M4 6.5 5.7 19c.2 1 2.9 1.8 6.3 1.8s6.1-.8 6.3-1.8L20 6.5"></path><path d="M9 12.5h6"></path>',
+    /* ai-data-platform-accelerator:END */
 
     "industry-manufacturing": '<path d="M3.5 20V11l5 3V11l5 3V7l5.5 4v9Z"></path><path d="M2.5 20h19"></path>',
     "industry-logistics": '<rect x="2.5" y="7" width="10.5" height="9" rx="1.5"></rect><path d="M13 10h4l4 3.5V16h-8z"></path><circle cx="7" cy="18.3" r="1.7"></circle><circle cx="17" cy="18.3" r="1.7"></circle>',
@@ -195,6 +201,25 @@
       (glyph ? icon(glyph, "chip-icon") : "") +
       "<span>" + esc(label) + "</span></span>";
   }
+
+  /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — a product's kind.
+     A solution's first chip is its job group; an accelerator has none, so
+     the kind's own chip (shared.productKinds) stands there, in the same
+     outlined shape, so the row reads the same on every tile and hero. */
+  function productKind(product) {
+    var kinds = (C.shared && C.shared.productKinds) || {};
+    return (product && product.kind && kinds[product.kind]) || null;
+  }
+
+  function kindChip(product) {
+    var kind = productKind(product);
+    if (!kind) return tagChip("pattern", product.category);
+    return '<span class="chip chip--outline chip--tag chip--kind"' +
+      attrs({ title: kind.tooltip || null, "aria-label": kind.tooltip ? kind.chip + " — " + kind.tooltip : null }) + ">" +
+      (kind.icon ? icon(kind.icon, "chip-icon") : "") +
+      "<span>" + esc(kind.chip) + "</span></span>";
+  }
+  /* ai-data-platform-accelerator:END */
 
   /* A badge is an action, not a label — which is why it is read off the config
      flag that decides whether the thing it claims exists at all. */
@@ -612,7 +637,7 @@
     var image = product.hero && product.hero.image;
     var href = "#/products/" + product.slug;
 
-    var chips = [tagChip("pattern", product.category)];
+    var chips = [kindChip(product)];
 
     var outcomes = ((product.tile && product.tile.outcomes) || []).map(function (line) {
       return "<li>" + icon("check") + "<span>" + esc(line) + "</span></li>";
@@ -800,6 +825,8 @@
     icon: icon,
     chip: chip,
     tagChip: tagChip,
+    productKind: productKind,
+    kindChip: kindChip,
     availabilityBadges: availabilityBadges,
     demoHref: demoHref,
     hasDemo: hasDemo,

@@ -23,7 +23,7 @@
      reported as legacy, so the page renders the right content on the first
      paint and the address bar is corrected afterwards rather than bouncing. */
   function resolveTab(params) {
-    var tabs = C().shared.productTabs;
+    var tabs = tabsFor(findProduct((params || {}).slug));
     var wanted = (params && params.tab) || "overview";
     var i;
     for (i = 0; i < tabs.length; i += 1) {
@@ -34,6 +34,29 @@
     }
     return { id: "overview", legacy: wanted !== "overview" };
   }
+
+  /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — a product's kind
+     (shared.productKinds). A solution has every tab; an accelerator lists
+     its own, so it has no Use cases tab, and its /use-cases address lands
+     on the Overview like any unknown segment. */
+  function kindOf(product) {
+    return window.UI && window.UI.productKind ? window.UI.productKind(product) : null;
+  }
+
+  function isAccelerator(product) { return !!product && product.kind === "accelerator" && !!kindOf(product); }
+
+  function tabsFor(product) {
+    var all = C().shared.productTabs;
+    var kind = kindOf(product);
+    if (!kind || !kind.tabs) return all;
+    return all.filter(function (tab) { return kind.tabs.indexOf(tab.id) !== -1; });
+  }
+
+  function kindLabel(product, key) {
+    var kind = kindOf(product) || {};
+    return (kind.labels || {})[key] || "";
+  }
+  /* ai-data-platform-accelerator:END */
 
   function tabId(params) { return resolveTab(params).id; }
 
@@ -168,7 +191,7 @@
   function heroChips(product) {
     var UI = window.UI;
     var facets = UI.productFacets(product);
-    var chips = [UI.tagChip("pattern", product.category)].concat(facets.map(function (id) {
+    var chips = [UI.kindChip(product)].concat(facets.map(function (id) {
       return UI.tagChip("tech", id);
     }));
     (product.tags || []).slice(1 + facets.length).forEach(function (tag) {
@@ -221,7 +244,7 @@
 
   function tabbar(product, active) {
     var UI = window.UI;
-    var tabs = C().shared.productTabs.map(function (tab) {
+    var tabs = tabsFor(product).map(function (tab) {
       return '<a class="tab' + (tab.id === active ? " is-active" : "") +
         '" href="' + UI.esc(tabRoute(product.slug, tab.id)) + '"' +
         (tab.id === active ? ' aria-current="page"' : "") + ">" +
