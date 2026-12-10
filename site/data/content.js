@@ -248,11 +248,12 @@ window.SITE_CONTENT = {
         tooltip: "Builds a ready Oracle platform in the customer's own tenancy",
         icon: "kind-accelerator",
         tabs: ["overview", "technology", "delivery", "contacts"],
-        /* The kind chips keep their word; the tooltip says what stands
-           behind an accelerator's figure, since no proof of value runs. */
+        /* The tooltip says what stands behind an accelerator's figure, since
+           no proof of value runs; a forecast is SoftServe's plan, so its
+           chip says Planned. */
         metricKinds: {
-          estimated: { tooltip: "SoftServe's estimate, from its own test deployments." },
-          forecast: { tooltip: "Planned by SoftServe; not yet run with a customer." }
+          estimated: { tooltip: "SoftServe's estimate; the run itself was timed in SoftServe's test deployments." },
+          forecast: { chip: "Planned", tooltip: "Planned by SoftServe; not yet run with a customer." }
         },
         labels: {
           deployAria: "How the accelerator builds the platform",
@@ -266,7 +267,7 @@ window.SITE_CONTENT = {
           prerequisites: "The customer provides",
           notIncluded: "Stays with the project"
         },
-        kitNext: "Have an account in mind? {link} — SoftServe builds a ready platform in the customer’s own tenancy and walks the team through it within a day."
+        kitNext: "Have an account in mind? {link} — SoftServe builds a ready platform in the customer’s own tenancy in under an hour, for a live demo planned within a day."
       }
     },
     /* ai-data-platform-accelerator:END */
@@ -3637,7 +3638,7 @@ window.SITE_CONTENT = {
             ],
             guardrailsTitle: "Built-in guardrails",
             guardrails: [
-              { name: "Team access", sub: "least privilege, one compartment" },
+              { name: "Team access", sub: "scoped to one compartment" },
               { name: "Secrets in a vault", sub: "no passwords in code or logs" },
               { name: "Budget alert", sub: "spend watched from day one" },
               { name: "Auto-stop", sub: "idle notebooks; optional database schedule" },
@@ -3658,16 +3659,16 @@ window.SITE_CONTENT = {
             area: "Check and deploy",
             items: [
               "Tenancy checked first, read-only: home region, administrator rights, quotas, name clashes",
+              "Check and day-2 scripts run from OCI Cloud Shell, with nothing to install",
               "One form in OCI Resource Manager: 37 inputs, smallest sizes by default",
-              "One run builds and sets up everything; any error fails the run",
-              "Runs from OCI Cloud Shell, with nothing to install"
+              "One run builds and sets up everything; any error fails the run"
             ]
           },
           {
             area: "Build the platform",
             items: [
               "One isolated compartment, every resource tagged",
-              "Team group, new or existing, with least-privilege policies",
+              "Team group, new with its members or existing, with access scoped to one compartment",
               "Oracle AI Data Platform with its workspace, AI features on",
               "Oracle Autonomous AI Lakehouse, with Oracle APEX and SQL Developer Web",
               "OCI Generative AI chat and embedding models, nothing to deploy",
@@ -3689,7 +3690,7 @@ window.SITE_CONTENT = {
             items: [
               "Database password kept only in OCI Vault, never in logs or outputs",
               "Monthly budget with an email alert from day one",
-              "Notebook cluster stops when idle; optional database schedule",
+              { text: "Notebook cluster stops when idle; optional database schedule", note: "The platform's own catalog compute stays on, and is billed, until the teardown." },
               "Tags from one input; a re-run changes nothing unless an input does"
             ]
           },
@@ -3700,7 +3701,7 @@ window.SITE_CONTENT = {
               "Smoke test, run as a team member, proves the team's rights",
               "Start and stop the notebook cluster and the database",
               "Read-only inventory of the environment, secrets masked",
-              "Teardown removes everything, including what the platform creates itself"
+              "Teardown removes everything the run created, including what the platform creates itself"
             ]
           }
         ]
@@ -3709,17 +3710,16 @@ window.SITE_CONTENT = {
         ways: [
           {
             name: "A live demo in the customer's tenancy",
-            when: "1 day",
-            text: "The environment in about 40 minutes, sample data loaded and the customer walked through the Workbench the same day."
+            when: "1 day, planned",
+            text: "The environment ready in under an hour, sample data loaded and the customer walked through the Workbench the same day."
           },
           {
             name: "The first environment of a project",
-            when: "Same day",
-            text: "A proof of value or a project starts on an environment that is already isolated, secured and budget-capped, and grows into the project without a rebuild."
+            text: "A proof of value or a project starts on an environment that is already isolated, with secrets in a vault and a budget alert from day one, and grows into the project without a rebuild."
           }
         ],
         prerequisites: [
-          "An OCI tenancy with its home region subscribed",
+          "An OCI tenancy subscribed to the region where the platform will run",
           "Administrator rights for the engineer who runs it",
           "Quotas for the database and the platform, checked before the run"
         ],
