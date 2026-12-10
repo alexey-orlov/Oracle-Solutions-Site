@@ -3531,7 +3531,7 @@ window.SITE_CONTENT = {
           "Read-only tenancy check answers GO or NO-GO before anything is built",
           "One form in OCI Resource Manager, smallest sizes by default",
           "One run builds and sets up everything; any error fails it",
-          "Isolated compartment, team access scoped to it, every resource tagged",
+          "Isolated compartment, team access limited to it, every resource tagged",
           "Workbench ready: team role, database catalog, notebooks that stop when idle",
           "Database password only in OCI Vault; budget alert from day one",
           "Handover from the run's outputs; smoke test run as a team member",
@@ -3586,7 +3586,7 @@ window.SITE_CONTENT = {
         ],
         scope: {
           in: [
-            "One isolated compartment, team access scoped to it",
+            "Isolated compartment, team access limited to it",
             "Oracle AI Data Platform with its workspace and AI features on",
             "Oracle Autonomous AI Lakehouse connected to the Workbench as a catalog",
             "OCI Generative AI models and an optional landing bucket",
@@ -3638,7 +3638,7 @@ window.SITE_CONTENT = {
             ],
             guardrailsTitle: "Built-in guardrails",
             guardrails: [
-              { name: "Team access", sub: "scoped to one compartment" },
+              { name: "Team access", sub: "limited to one compartment" },
               { name: "Secrets in a vault", sub: "no passwords in code or logs" },
               { name: "Budget alert", sub: "spend watched from day one" },
               { name: "Auto-stop", sub: "idle notebooks; optional database schedule" },
@@ -3668,7 +3668,7 @@ window.SITE_CONTENT = {
             area: "Build the platform",
             items: [
               "One isolated compartment, every resource tagged",
-              "Team group, new with its members or existing, with access scoped to one compartment",
+              "Team group, new with its members or existing, with access limited to one compartment",
               "Oracle AI Data Platform with its workspace, AI features on",
               "Oracle Autonomous AI Lakehouse, with Oracle APEX and SQL Developer Web",
               "OCI Generative AI chat and embedding models, nothing to deploy",
