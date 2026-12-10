@@ -3143,7 +3143,7 @@ window.SITE_CONTENT = {
         metrics: [
           {
             key: "research-time",
-            title: "Time to research what similar work took",
+            title: "Time to research a work package",
             kind: "estimated",
             owner: "Head of tendering and estimating",
             figure: { prefix: "up to", text: "80% less" },
@@ -3159,7 +3159,7 @@ window.SITE_CONTENT = {
           },
           {
             key: "findings-with-records",
-            title: "Findings supported by their records",
+            title: "Findings supported by records",
             kind: "estimated",
             owner: "Head of project controls",
             figure: { text: "0 → 90%+" },
@@ -3171,7 +3171,7 @@ window.SITE_CONTENT = {
               before: { value: 0, label: "0%" },
               after: { value: 90, label: "90%+" }
             },
-            line: "Findings backed by their records; today's answers come by email and phone without them."
+            line: "Today's answers come by email and phone, without their records."
           }
         ],
         features: [
@@ -3214,7 +3214,7 @@ window.SITE_CONTENT = {
           },
           {
             n: 3,
-            title: "Similar work, compared",
+            title: "Compare similar work",
             text: "Past work of the same type is found for the draft's items, with what differs. The answer shows how it was split, who delivered it, at what cost and time.",
             shot: {
               full: "assets/img/steps/project-history-insights-3.jpg",
@@ -3227,7 +3227,7 @@ window.SITE_CONTENT = {
           },
           {
             n: 4,
-            title: "Findings with records",
+            title: "Findings and checks",
             text: "Each finding arrives with its records, a confidence level, the gaps in the data and the checks to make first. Experts rate each one; the decision stays with the team.",
             shot: {
               full: "assets/img/steps/project-history-insights-4.jpg",
