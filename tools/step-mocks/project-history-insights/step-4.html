@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project history · Review</title>
+<link rel="stylesheet" href="../shell-a.css">
+<style>
+  .brand-text span { white-space: normal; font-size: 12.5px; line-height: 1.3; }
+  .cols { display: grid; grid-template-columns: 1fr 420px; gap: 20px; align-items: start; }
+  .finding { padding: 18px 20px; margin-bottom: 12px; border-color: var(--primary-line); box-shadow: 0 0 0 3px #eff6ff, var(--shadow); }
+  .finding .top { display: flex; align-items: center; gap: 10px; }
+  .no { width: 26px; height: 26px; border-radius: 7px; background: var(--primary); color: #fff; font-size: 12.5px; font-weight: 700; display: grid; place-items: center; flex: none; }
+  .finding .top .t { font-size: 17px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; line-height: 1.25; }
+  .finding .top .conf { margin-left: auto; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .score-tile span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .score-tile.is-key { background: #fff7ed; border-color: #fed7aa; }
+  .score-tile.is-key b { color: #9a3412; }
+  .finding .body { margin-top: 13px; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+  .finding .body .cite { margin: 0 1px; }
+  .limits { display: flex; gap: 8px; align-items: flex-start; margin-top: 11px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .limits svg.i { width: 15px; height: 15px; margin-top: 1px; }
+  .checks { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .checks .eyebrow { margin-bottom: 6px; }
+  .checks li { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 13.5px; color: var(--ink); }
+  .checks li .bx { width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid var(--line-2); flex: none; background: #fff; }
+  .checks li .chip { margin-left: auto; }
+  .rating { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .rating .lab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .rating .lab b { font-size: 13.5px; font-weight: 600; }
+  .rating .lab span { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+  .rating .segs { display: flex; gap: 10px; }
+  .seg > span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 12.5px; }
+  .seg > span svg.i { width: 14px; height: 14px; stroke-width: 2; }
+  .seg > .is-ok { background: var(--green-bg); color: var(--green-fg); font-weight: 600; }
+  .mini { padding: 13px 20px; display: flex; align-items: center; gap: 10px; }
+  .mini .no { background: var(--grey-bg); color: var(--grey-fg); }
+  .mini .t { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .mini .conf { margin-left: auto; }
+  .viewer { height: 626px; display: flex; flex-direction: column; }
+  .viewer .card-head { padding: 11px 16px; }
+  .viewer .fname { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .viewer .fname b { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .viewer .fname span { font-size: 12.5px; color: var(--muted); }
+  .viewer .fname .file-ico { width: 30px; height: 30px; border-radius: 7px; background: #dcfce7; color: #15803d; }
+  .fx { display: flex; align-items: center; height: 34px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .fx .ref { width: 60px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--ink); border-right: 1px solid var(--line); line-height: 34px; }
+  .fx .f { padding: 0 10px; color: var(--muted); font-style: italic; font-family: Georgia, serif; border-right: 1px solid var(--line); line-height: 34px; }
+  .fx .v { padding: 0 10px; font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .sheet { flex: 1; background: #fff; overflow: hidden; }
+  .grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+  .grid th, .grid td { border: 1px solid #e5e9ef; padding: 0 5px; height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid th { background: #f3f5f8; color: var(--text-2); font-weight: 600; font-size: 11.5px; text-align: left; }
+  .grid tr > :first-child { background: #f3f5f8; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; font-size: 11.5px; border-left: 0; }
+  .grid tr > :last-child { border-right: 0; }
+  .grid .n { text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; }
+  .grid tr.mark td:nth-child(2) { font-weight: 500; }
+  .grid tr.sec td { font-weight: 600; color: var(--ink); background: #fafbfc; }
+  .grid tr.sec td:first-child { background: #f3f5f8; }
+  .grid tr.mark td { background: #fef9c3; color: var(--ink); font-weight: 600; border-top: 2px solid #facc15; border-bottom: 2px solid #facc15; }
+  .grid tr.mark td:first-child { background: #fde047; color: var(--ink); }
+  .grid tr.tot td { font-weight: 600; color: var(--ink); border-top: 1.5px solid var(--line-2); }
+  .tabsheet { display: flex; gap: 2px; padding: 0 10px; background: #f3f5f8; border-top: 1px solid var(--line); height: 30px; align-items: flex-end; }
+  .tabsheet span { font-size: 12px; color: var(--text-2); padding: 5px 12px; border-radius: 6px 6px 0 0; }
+  .tabsheet span.on { background: #fff; color: #15803d; font-weight: 600; box-shadow: inset 0 -2px 0 #16a34a; }
+  .srcrec { border-top: 1px solid var(--line); padding: 10px 14px 12px; }
+  .srcrec .eyebrow { margin-bottom: 6px; }
+  .sr { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 7px; font-size: 13px; color: var(--text); }
+  .sr.is-selected { background: var(--primary-soft); box-shadow: inset 3px 0 0 var(--primary); color: var(--ink); font-weight: 500; }
+  .sr .k { width: 20px; height: 20px; border-radius: 5px; background: var(--grey-bg); color: var(--grey-fg); font-size: 11px; font-weight: 700; display: grid; place-items: center; flex: none; }
+  .sr.is-selected .k { background: var(--primary); color: #fff; }
+  .sr .muted { margin-left: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <span class="brand-mark"><svg class="i" viewBox="0 0 24 24"><path d="m3.5 13.5 8.5 4.5 8.5-4.5"/><path d="m3.5 17.5 8.5 4.5 8.5-4.5"/><circle cx="12" cy="8" r="5"/><path d="M12 5.5V8l1.8 1.3"/></svg></span>
+      <div class="brand-text"><strong>Project history</strong><span>insights for bids and budgets</span></div>
+    </div>
+    <nav class="nav">
+      <a class="nav-item"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-10"/><path d="M10 12.5h4"/></svg>History<span class="nav-count">3</span></a>
+      <a class="nav-item"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5v-3.5H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 12h5"/></svg>Ask</a>
+      <a class="nav-item"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="5.5" y="10" width="4.5" height="10"/><rect x="14" y="5" width="4.5" height="15"/></svg>Comparable work<span class="nav-count">3</span></a>
+      <a class="nav-item is-active"><svg class="i" viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.8 6.5 1.4 1.4L7.8 5.3"/><path d="m3.8 12 1.4 1.4 2.6-2.6"/><path d="m3.8 17.5 1.4 1.4 2.6-2.6"/></svg>Review<span class="nav-count">2</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="user"><span class="avatar avatar--nb">NB</span><div><strong>Nadia Brandt</strong><span>Estimating lead</span></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs">Alder Wharf, Block C <span class="sep">›</span> Review <span class="sep">›</span> <b>Finding 1 of 2</b></div>
+      <div class="topbar-right">
+        <span class="topbar-note"><svg class="i" viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.8 6.5 1.4 1.4L7.8 5.3"/><path d="m3.8 12 1.4 1.4 2.6-2.6"/></svg>2 findings to rate</span>
+        <span class="chip chip--grey chip--synth">Synthetic data</span>
+      </div>
+    </header>
+
+    <section class="screen">
+      <div class="page-head">
+        <div>
+          <h1>Review</h1>
+          <p>Concrete frame · rate each finding against its records before the answer is used.</p>
+        </div>
+        <div class="actions">
+          <span class="btn btn--ghost"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Previous</span>
+          <span class="btn btn--ghost">Next finding<svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <section class="card finding">
+            <span class="eyebrow">Finding 1</span>
+            <div class="top" style="margin-top:4px"><span class="no">1</span><span class="t">Check the formwork rate</span><span class="conf conf--mid"><i><b style="width:62%"></b></i>Medium</span></div>
+            <div class="tiles">
+              <div class="score-tile"><b>38.00 <small>/ m²</small></b><span>In the draft</span></div>
+              <div class="score-tile is-key"><b>61.40 <small>/ m²</small></b><span>Recorded, 2024</span></div>
+            </div>
+            <p class="body">Cedar Quay, Building B recorded 14,200 m² of formwork at the higher rate <span class="cite is-open">1</span>; Harlow Yard paid 57.00 <span class="cite">2</span>. Confirm the formwork system and the hire period, and get a current quote before pricing.</p>
+            <div class="limits"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg><span>What the records cannot prove: why the rate was higher. No hire agreement is linked.</span></div>
+            <div class="checks">
+              <span class="eyebrow">Checks before deciding</span>
+              <ul>
+                <li><span class="bx"></span>Confirm the formwork system in the tender documents</li>
+                <li><span class="bx"></span>Get a current hire quote for 12,600 m²</li>
+                <li><span class="bx"></span>Ask the client whether floor heights are fixed<span class="chip chip--blue">Draft question ready</span></li>
+              </ul>
+            </div>
+            <div class="rating">
+              <div class="lab"><b>Your rating</b><span><span class="avatar avatar--nb avatar--sm">NB</span>Rated by you · 9 Dec 2026</span></div>
+              <div class="segs">
+                <div class="seg"><span class="is-ok"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Useful</span><span>Not useful</span></div>
+                <div class="seg"><span class="is-ok"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Supported by its records</span><span>Not supported</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card mini">
+            <span class="no">2</span><span class="t">Own crews ran three weeks late on the frame</span><span class="conf conf--mid"><i><b style="width:58%"></b></i>Medium</span><span class="chip chip--grey">To rate</span>
+          </section>
+        </div>
+
+        <div class="card card--flush viewer">
+          <div class="card-head">
+            <div class="fname"><span class="file-ico"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 15.5h7M12.5 12v7"/></svg></span><div><b>Cedar Quay B cost report.xlsx</b><br><span>Sheet WP-07 · row 212</span></div></div>
+            <span class="chip chip--grey">Source record 1</span>
+          </div>
+          <div class="fx"><span class="ref">D212</span><span class="f">fx</span><span class="v">61.40</span></div>
+          <div class="sheet">
+            <table class="grid">
+              <colgroup><col style="width:38px"><col><col style="width:84px"><col style="width:66px"><col style="width:76px"></colgroup>
+              <thead><tr><th>Row</th><th>Cost line</th><th class="n">Quantity</th><th class="n">Rate</th><th class="n">Amount, €</th></tr></thead>
+              <tbody>
+                <tr class="sec"><td>207</td><td colspan="4">WP-07 Frame · levels 0-8</td></tr>
+                <tr><td>208</td><td>Reinforcement, supply</td><td class="n">1,610 t</td><td class="n">1,180.00</td><td class="n">1,899,800</td></tr>
+                <tr><td>209</td><td>Reinforcement, fixing</td><td class="n">1,610 t</td><td class="n">215.00</td><td class="n">346,150</td></tr>
+                <tr><td>210</td><td>Concrete C32/40</td><td class="n">10,480 m³</td><td class="n">142.00</td><td class="n">1,488,160</td></tr>
+                <tr><td>211</td><td>Concrete pumping</td><td class="n">10,480 m³</td><td class="n">11.50</td><td class="n">120,520</td></tr>
+                <tr class="mark"><td>212</td><td>Formwork hire, labour</td><td class="n">14,200 m²</td><td class="n">61.40</td><td class="n">871,880</td></tr>
+                <tr><td>213</td><td>Tower crane, hire</td><td class="n">33 weeks</td><td class="n">9,400.00</td><td class="n">310,200</td></tr>
+                <tr><td>214</td><td>Edge protection</td><td class="n">3,150 m</td><td class="n">19.80</td><td class="n">62,370</td></tr>
+                <tr><td>215</td><td>Curing and finishing</td><td class="n">14,200 m²</td><td class="n">3.90</td><td class="n">55,380</td></tr>
+                <tr><td>216</td><td>Surveying</td><td class="n">33 weeks</td><td class="n">2,150.00</td><td class="n">70,950</td></tr>
+                <tr class="tot"><td>217</td><td>Subtotal, rows 208-216</td><td></td><td></td><td class="n">5,225,410</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tabsheet"><span>Summary</span><span>WP-06</span><span class="on">WP-07</span><span>WP-08</span><span>WP-09</span></div>
+          <div class="srcrec">
+            <span class="eyebrow">Source records</span>
+            <div class="sr is-selected"><span class="k">1</span>Cedar Quay B cost report<span class="muted">sheet WP-07, row 212</span></div>
+            <div class="sr"><span class="k">2</span>Harlow Yard final account<span class="muted">page 14</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

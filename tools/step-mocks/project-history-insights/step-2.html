@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project history · Ask</title>
+<link rel="stylesheet" href="../shell-a.css">
+<style>
+  .brand-text span { white-space: normal; font-size: 12.5px; line-height: 1.3; }
+  .cols { display: grid; grid-template-columns: 1fr 396px; gap: 20px; height: 664px; }
+  .convo { display: flex; flex-direction: column; min-width: 0; }
+  .convo-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .seg > span { padding: 7px 14px; }
+  .day { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .day::before, .day::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .msg-user { display: flex; justify-content: flex-end; gap: 10px; align-items: flex-end; margin-bottom: 16px; }
+  .bubble { max-width: 440px; background: var(--primary); color: #fff; border-radius: 14px 14px 4px 14px; padding: 12px 14px; box-shadow: var(--shadow); }
+  .bubble p { font-size: 14px; line-height: 1.45; }
+  .att { display: inline-flex; align-items: center; gap: 9px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); border-radius: 8px; padding: 6px 10px 6px 6px; margin-bottom: 9px; font-size: 13px; font-weight: 500; }
+  .att .x { font: 700 10px/1 var(--font); letter-spacing: .04em; background: #fff; color: #15803d; border-radius: 5px; padding: 5px 6px; }
+  .att span.s { opacity: .75; font-weight: 400; }
+  .msg-app { display: flex; gap: 10px; align-items: flex-start; }
+  .msg-app .avatar { background: var(--primary); color: #fff; }
+  .work { flex: 1; padding: 14px 16px 14px; border-color: var(--primary-line); box-shadow: 0 0 0 3px #eff6ff, var(--shadow); }
+  .work .hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .work .hd .card-h { display: flex; align-items: center; gap: 8px; }
+  .stages li { padding: 5px 0; }
+  .found { display: flex; flex-direction: column; gap: 4px; margin: 0 0 4px 28px; }
+  .found span { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-2); }
+  .found span b { font-weight: 600; color: var(--ink); }
+  .run { margin: 0 0 6px 28px; }
+  .run .bar { margin-bottom: 4px; }
+  .run small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .read { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .sugg { display: flex; gap: 8px; margin: auto 0 10px; }
+  .composer { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line-2); border-radius: 12px; padding: 8px 8px 8px 12px; box-shadow: var(--shadow); }
+  .composer .ph { flex: 1; color: var(--faint); font-size: 14px; }
+  .composer .icon-btn { border: 0; }
+  .send { width: 36px; height: 36px; border-radius: 9px; background: var(--primary); color: #fff; display: grid; place-items: center; }
+  .pane { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .draft .card-head { padding: 12px 16px; }
+  .draft .card-head > div { display: flex; flex-direction: column; gap: 1px; }
+  .kvs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+  .kvs div { padding: 9px 16px; border-left: 1px solid var(--line); }
+  .kvs div:first-child { border-left: 0; }
+  .kvs dt { font-size: 11.5px; color: var(--muted); }
+  .kvs dd { margin: 1px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .draft .tbl--dense td { padding: 10px 7px; }
+  .draft .tbl--dense td:first-child, .draft .tbl--dense th:first-child { padding-left: 16px; }
+  .draft .tbl--dense td:last-child, .draft .tbl--dense th:last-child { padding-right: 16px; }
+  .draft .tbl--dense th { padding: 7px 7px; }
+  .draft .tbl td:first-child { color: var(--ink); white-space: nowrap; }
+  .draft .foot { padding: 9px 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; }
+  .qs .card-head { padding: 11px 16px; }
+  .qs .li { padding: 12px 16px; align-items: center; gap: 10px; font-size: 13px; color: var(--text); }
+  .qs .li svg.i { width: 15px; height: 15px; color: var(--muted); }
+  .qs .li.is-selected { color: var(--ink); font-weight: 500; }
+  .qs .li.is-selected svg.i { color: var(--primary); }
+  .qs .li .chip { margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <span class="brand-mark"><svg class="i" viewBox="0 0 24 24"><path d="m3.5 13.5 8.5 4.5 8.5-4.5"/><path d="m3.5 17.5 8.5 4.5 8.5-4.5"/><circle cx="12" cy="8" r="5"/><path d="M12 5.5V8l1.8 1.3"/></svg></span>
+      <div class="brand-text"><strong>Project history</strong><span>insights for bids and budgets</span></div>
+    </div>
+    <nav class="nav">
+      <a class="nav-item"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-10"/><path d="M10 12.5h4"/></svg>History<span class="nav-count">3</span></a>
+      <a class="nav-item is-active"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5v-3.5H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 12h5"/></svg>Ask</a>
+      <a class="nav-item"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="5.5" y="10" width="4.5" height="10"/><rect x="14" y="5" width="4.5" height="15"/></svg>Comparable work<span class="nav-count">3</span></a>
+      <a class="nav-item"><svg class="i" viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.8 6.5 1.4 1.4L7.8 5.3"/><path d="m3.8 12 1.4 1.4 2.6-2.6"/><path d="m3.8 17.5 1.4 1.4 2.6-2.6"/></svg>Review<span class="nav-count">2</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="user"><span class="avatar avatar--rh">RH</span><div><strong>Robin Hale</strong><span>Estimator</span></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs">Alder Wharf, Block C <span class="sep">›</span> <b>Ask</b></div>
+      <div class="topbar-right">
+        <span class="topbar-note"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Bid due 18 Dec 2026</span>
+        <span class="chip chip--grey chip--synth">Synthetic data</span>
+      </div>
+    </header>
+
+    <section class="screen">
+      <div class="cols">
+        <div class="convo">
+          <div class="convo-top">
+            <div class="seg"><span class="is-active">Tendering and estimating</span><span>Planning</span><span>Cost control</span></div>
+            <span class="small muted">Answers from 3 past projects</span>
+          </div>
+
+          <div class="day">Today, 9 Dec · 10:42</div>
+
+          <div class="msg-user">
+            <div class="bubble">
+              <div class="att"><span class="x">XLSX</span>Alder Wharf frame bid draft.xlsx <span class="s">· 84 KB</span></div>
+              <p>What should we check before pricing this concrete frame?</p>
+            </div>
+            <span class="avatar avatar--rh">RH</span>
+          </div>
+
+          <div class="msg-app">
+            <span class="avatar"><svg class="i" viewBox="0 0 24 24"><path d="m3.5 13.5 8.5 4.5 8.5-4.5"/><circle cx="12" cy="8" r="5"/><path d="M12 5.5V8l1.8 1.3"/></svg></span>
+            <div class="card work">
+              <div class="hd"><span class="card-h">Working on it</span><span class="small muted tnum">18 s</span></div>
+              <ul class="stages">
+                <li class="is-done"><i></i>Read the draft: 38 lines<em>concrete frame · levels 0-9</em></li>
+                <li class="is-done"><i></i>Find comparable work: 3 frames in the history</li>
+              </ul>
+              <div class="found">
+                <span><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M4 20h16"/><rect x="5.5" y="10" width="4.5" height="10"/><rect x="14" y="5" width="4.5" height="15"/></svg><b>WP-07 Frame</b>Cedar Quay, Building B · 2024</span>
+                <span><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M4 20h16"/><rect x="5.5" y="10" width="4.5" height="10"/><rect x="14" y="5" width="4.5" height="15"/></svg><b>WP-04 Frame</b>Harlow Yard · 2023</span>
+                <span><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M4 20h16"/><rect x="5.5" y="10" width="4.5" height="10"/><rect x="14" y="5" width="4.5" height="15"/></svg><b>WP-09 Frame</b>Linden Park offices · 2025</span>
+              </div>
+              <ul class="stages">
+                <li class="is-running"><i></i>Compare how they were split and delivered</li>
+              </ul>
+              <div class="run"><div class="bar"><span style="width:62%"></span></div><small>Cost reports and contracts · 212 of 340 records</small></div>
+              <ul class="stages">
+                <li><i></i>Write the findings and the checks</li>
+              </ul>
+              <div class="read"><span class="eyebrow" style="margin-right:2px">Read so far</span><span class="src src--azure">Cost reports · 3</span><span class="src src--violet">Schedules · 3</span><span class="src src--teal">Contracts · 18</span><span class="src src--slate">Estimates · 2</span></div>
+            </div>
+          </div>
+
+          <div class="sugg"><span class="chip chip--outline">Only subcontracted frames</span><span class="chip chip--outline">What overran on WP-07?</span><span class="chip chip--outline">Compare the crane hire</span></div>
+          <div class="composer">
+            <span class="icon-btn"><svg class="i" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.1-8.1a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></svg></span>
+            <span class="ph">Ask a follow-up…</span>
+            <span class="send"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="card card--flush draft">
+            <div class="card-head">
+              <div><span class="card-h">The draft, as read</span><span class="card-sub">38 lines · concrete frame · levels 0-9</span></div>
+              <span class="chip chip--green"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Read</span>
+            </div>
+            <dl class="kvs">
+              <div><dt>Lines</dt><dd>38</dd></div>
+              <div><dt>Draft total</dt><dd>6,940 EUR k</dd></div>
+              <div><dt>Frame period</dt><dd>34 weeks</dd></div>
+            </dl>
+            <table class="tbl tbl--light tbl--dense">
+              <thead><tr><th>Item</th><th class="num">Qty</th><th>Unit</th><th class="num">Rate, EUR</th></tr></thead>
+              <tbody>
+                <tr class="is-selected"><td class="strong">Formwork, slabs and walls</td><td class="num">12,600</td><td>m²</td><td class="num strong">38.00</td></tr>
+                <tr><td>Reinforcement, fixed</td><td class="num">1,480</td><td>t</td><td class="num">1,240.00</td></tr>
+                <tr><td>Concrete C32/40</td><td class="num">9,350</td><td>m³</td><td class="num">148.00</td></tr>
+                <tr><td>Tower crane, hire</td><td class="num">34</td><td>weeks</td><td class="num">9,800.00</td></tr>
+                <tr><td>Edge protection</td><td class="num">2,900</td><td>m</td><td class="num">21.50</td></tr>
+                <tr><td>Curing and finishing</td><td class="num">12,600</td><td>m²</td><td class="num">4.20</td></tr>
+              </tbody>
+            </table>
+            <div class="foot"><span>32 more lines</span><span class="blue strong">Open the draft</span></div>
+          </div>
+
+          <div class="card card--flush qs">
+            <div class="card-head"><span class="card-h">Questions this team asks</span><span class="small muted">Tendering and estimating</span></div>
+            <div class="list">
+              <div class="li is-selected"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5v-3.5H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg>What should we check before pricing this work?<span class="chip chip--blue">Asked</span></div>
+              <div class="li"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5v-3.5H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg>How was similar work split and delivered?</div>
+              <div class="li"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5v-3.5H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/></svg>Which risks and overruns were recorded?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

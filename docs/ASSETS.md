@@ -27,7 +27,7 @@ are committed in `tools/step-mocks/`.
 |---|---|---|
 | `<slug>-<n>.jpg` | **The whole screen**, 1744 × 1090 (16:10), JPEG q82, nothing drawn on it | the How it works frame, 800 × 500 at 1440 in the main column; a phone card at the column's width; the full-size view on click |
 
-`overview.steps[n-1].shot` in `content.js` names the file (`full`) and carries the `alt` (what the screen shows, about 12 words). How the page draws them is `VISUAL-GRAMMAR.md` §2.2. Nine products, 36 frames. The zooms (`<slug>-<n>-zoom.jpg`) and the `region` and `anchor` that placed them were deleted in round 21, as were the crops and the 16 SVG illustrations of rounds 1–19 (1.7).
+`overview.steps[n-1].shot` in `content.js` names the file (`full`) and carries the `alt` (what the screen shows, about 12 words). How the page draws them is `VISUAL-GRAMMAR.md` §2.2. Ten products, 40 frames. The zooms (`<slug>-<n>-zoom.jpg`) and the `region` and `anchor` that placed them were deleted in round 21, as were the crops and the 16 SVG illustrations of rounds 1–19 (1.7).
 
 ### 1.1 Leading the eye, natively and only where needed
 
@@ -79,9 +79,9 @@ Six products have a walkthrough, and their frames are its own screens on its syn
 
 ### 1.4 The HTML mocks — the three products with no walkthrough
 
-Case evidence collection, Plan vs actual investigation and Business metrics Q&A have no walkthrough under `site/demo/`, so their frames are captured from **one static HTML page per step**, 1280 × 800, self-contained, system fonts, no external request. The sources are committed at **`tools/step-mocks/`**, outside `site/`, so nothing there ships; its `README.md` says how to regenerate a frame. Two shells, in the walkthroughs' own two visual languages:
+Case evidence collection, Business metrics Q&A and Project history insights have no walkthrough under `site/demo/`, so their frames are captured from **one static HTML page per step**, 1280 × 800, self-contained, system fonts, no external request. The sources are committed at **`tools/step-mocks/`**, outside `site/`, so nothing there ships; its `README.md` says how to regenerate a frame. Two shells, in the walkthroughs' own two visual languages:
 
-- **Shell A** (`shell-a.css`, the Large docs and Workforce look): a dark sidebar with the product's mark, three nav rows and a user at its foot, a white top bar with a breadcrumb and a *Synthetic data* chip, a light ground, white cards with a hairline, pill chips in blue, green, amber, red and grey, a blue primary button. **Case evidence collection and Plan vs actual investigation**; the Account insights walkthrough is built in the same shell.
+- **Shell A** (`shell-a.css`, the Large docs and Workforce look): a dark sidebar with the product's mark, three nav rows and a user at its foot, a white top bar with a breadcrumb and a *Synthetic data* chip, a light ground, white cards with a hairline, pill chips in blue, green, amber, red and grey, a blue primary button. **Case evidence collection and Project history insights** (and Plan vs actual investigation until its walkthrough replaced its mocks, §65); the Account insights walkthrough is built in the same shell.
 - **Shell B** (`shell-b.css`, the Cross-system ERP Q&A look): a dark workspace bar with the workspace name and platform tabs, an *Ask* bar card, results on a light grey ground, Shell A's cards and chips; its red is an identity mark only, never a button. **Business metrics Q&A.**
 
 **Synthetic names only.** Two invented users per shell — Robin Hale and Nadia Brandt in Shell A (named in its header comment), Elena Marsh and Tomas Reyes in Shell B, so the two can never be confused — and invented companies; no customer, real company or person, ever. Each step's screen:
@@ -89,7 +89,7 @@ Case evidence collection, Plan vs actual investigation and Business metrics Q&A 
 | Product | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | Case evidence collection | the case list: a complaint on day 3 of its 56-day clock, four sources connected | the timeline being assembled: twelve dated events from four systems | the case file: a cited summary, one citation opened to its billing row, the draft response | the review: amend, approve or flag, and a five-entry audit log |
-| Plan vs actual investigation | the imports: four sources loaded, 96% of records resolved and 4% listed as gaps | the packages table: plan against actual, the façade package 38% over cost and nine weeks late | that package's causes: a change order cited to page 31 of the contract, weather days, rework | the expert review: confirm or reject per cause, a pattern recurring in 7 of 32 packages |
+| Project history insights | the history: three past projects' estimate, cost, schedule and contract exports loaded and linked, the records that link to nothing listed | the question: a draft bid attached, the estimator's question, and the draft as the product read it | the comparable work: two past concrete frames, each with what it was estimated at and what it took, by delivery route, and a third excluded with its reason | the review: one finding beside its source spreadsheet row, what the records cannot prove, three checks and the estimator's rating |
 | Business metrics Q&A | the Ask bar with a revenue question and three connected sources, no data moved | the net revenue definition, version 3, signed off by group FP&A | the answer as a table and a chart, two columns masked for this role | the audit entry: who asked, the sources read, the query, 4 s |
 
 The figures in a mock are the mock's own synthetic records, never an Overview metric. **When a product gets its own walkthrough, its frames are re-captured from the walkthrough and its folder in `tools/step-mocks/` is deleted**, as Account insights' was on 2026-09-29 (§49).
