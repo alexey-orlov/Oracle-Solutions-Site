@@ -3449,7 +3449,7 @@ window.SITE_CONTENT = {
       headline: { accent: "AI Data Platform", rest: "accelerator" },
       categoryChip: "Accelerator",
       facet: "oracle-ai-data-platform",
-      oneLiner: "A ready Oracle AI Data Platform in the customer's own OCI tenancy in about 40 minutes: one form and one run instead of a working day of console setup.",
+      oneLiner: "A ready Oracle AI Data Platform in the customer's own OCI tenancy in under an hour: one form and one unattended run instead of about a working day of console setup.",
       tags: ["Accelerator", "AI Data Platform"],
       hero: {
         image: {
@@ -3461,7 +3461,7 @@ window.SITE_CONTENT = {
       heroCaption: "How soon can the team start building?",
       tile: {
         outcomes: [
-          "A ready platform in about 40 minutes, from one form and one run",
+          "A ready platform in under an hour, from one form and one run",
           "Workbench set up for the team: role, database catalog, notebooks",
           "Secrets in a vault, a budget alert and auto-stop from day one"
         ]
@@ -3470,11 +3470,11 @@ window.SITE_CONTENT = {
         problemSolution: {
           problem: {
             headline: "A day of setup before day one",
-            text: "An engineer spends a working day of console setup before the team can start, and every demo and project pays it again. Missed steps return as access errors and bills."
+            text: "An engineer spends about a working day of console setup before the team can start; every demo and project pays it again. Missed steps return as access errors and bills."
           },
           solution: {
-            headline: "One form, one run: ready in about 40 minutes",
-            text: "An engineer fills in one form and starts one run. About 40 minutes later the team opens a secured, budget-capped environment: about 15 minutes of work instead of a day."
+            headline: "One form, one run: ready in under an hour",
+            text: "An engineer fills in one form and starts one unattended run. The engineer's part takes about 15 minutes, the whole setup under an hour; the team starts that day."
           }
         },
         metrics: [
@@ -3483,16 +3483,16 @@ window.SITE_CONTENT = {
             title: "Time to a ready platform",
             kind: "estimated",
             owner: "Head of data platform",
-            figure: { prefix: "about", text: "40 min" },
+            figure: { prefix: "under", text: "1 hour" },
             visual: {
               form: "compression",
               unit: "minutes to a ready platform",
               direction: "down",
               scale: { min: 0, max: 480 },
               before: { value: 420, label: "6–8 h" },
-              after: { value: 40, label: "40 min" }
+              after: { value: 55, label: "1 hour" }
             },
-            line: "From starting the run to a ready Workbench, against building it by hand."
+            line: "From the tenancy check to a ready Workbench, against building it by hand."
           },
           {
             key: "hands-on-time",
@@ -3511,8 +3511,8 @@ window.SITE_CONTENT = {
             line: "The check, the form and the start, before the run goes on unattended."
           },
           {
-            key: "request-to-demo",
-            title: "From request to a live demo",
+            key: "time-to-demo",
+            title: "Time to a live demo",
             kind: "forecast",
             owner: "Head of data platform",
             figure: { text: "1 day" },
@@ -3530,11 +3530,11 @@ window.SITE_CONTENT = {
           "Read-only tenancy check answers GO or NO-GO before anything is built",
           "One form in OCI Resource Manager, smallest sizes by default",
           "One run builds and sets up everything; any error fails it",
-          "Isolated compartment, team group and least-privilege policies, every resource tagged",
+          "Isolated compartment, team access scoped to it, every resource tagged",
           "Workbench ready: team role, database catalog, notebooks that stop when idle",
           "Database password only in OCI Vault; budget alert from day one",
           "Handover from the run's outputs; smoke test run as a team member",
-          "Start, stop, inventory and one teardown that removes everything"
+          "Start, stop, inventory and a teardown of everything the run created"
         ],
         steps: [
           {
@@ -3549,16 +3549,16 @@ window.SITE_CONTENT = {
           {
             n: 2,
             title: "Fill in one form",
-            text: "Project name, region, team, budget and sizes go into one form in OCI Resource Manager, the cloud's service that builds resources from a script. Sizes start at the smallest.",
+            text: "Project name, region, the team and its members, budget and sizes go into one form in OCI Resource Manager, the cloud's service that builds resources from a script.",
             shot: {
               full: "assets/img/steps/ai-data-platform-accelerator-2.jpg",
-              alt: "The OCI Resource Manager form: project name, region, team and budget, with sizes at their smallest."
+              alt: "The OCI Resource Manager form: project name, region, the team and its members and the budget, with sizes at their smallest."
             }
           },
           {
             n: 3,
             title: "One run builds everything",
-            text: "About 40 minutes, unattended: an isolated compartment, team access, a vault, a budget alert, the database, a landing bucket, AI models and the platform. Any error fails it.",
+            text: "The run, about 40 minutes and unattended, builds an isolated compartment, team access, a vault, a budget alert, the database, a landing bucket, AI models and the platform.",
             shot: {
               full: "assets/img/steps/ai-data-platform-accelerator-3.jpg",
               alt: "The run in OCI Resource Manager: the compartment, access, vault, database, bucket and platform created in turn."
@@ -3576,7 +3576,7 @@ window.SITE_CONTENT = {
           {
             n: 5,
             title: "Hand over, run and exit",
-            text: "Links and next steps come back as a handover, and a test sign-in as a team member proves the team's rights. Scripts stop and start compute; one teardown removes everything.",
+            text: "Links and next steps arrive as a handover; a test sign-in as a team member proves the team's rights. Scripts stop and start compute; teardown removes all the run created.",
             shot: {
               full: "assets/img/steps/ai-data-platform-accelerator-5.jpg",
               alt: "The handover for the team: links, next steps and the smoke test's result, beside the start, stop and teardown scripts."
@@ -3585,7 +3585,7 @@ window.SITE_CONTENT = {
         ],
         scope: {
           in: [
-            "One isolated compartment with team access and least-privilege policies",
+            "One isolated compartment, team access scoped to it",
             "Oracle AI Data Platform with its workspace and AI features on",
             "Oracle Autonomous AI Lakehouse connected to the Workbench as a catalog",
             "OCI Generative AI models and an optional landing bucket",
