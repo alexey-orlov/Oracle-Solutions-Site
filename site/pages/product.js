@@ -786,9 +786,144 @@
       "</aside>";
   }
 
+  /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — an accelerator's
+     Technology tab. An accelerator moves no data from a source to a
+     destination, so the strip has nothing to draw; its picture is the pack's
+     deployment diagram (pack spec `accelerator.deploy_diagram`, the same
+     model as the deck's and the one-pager's "What it builds"): Deploy → Built
+     in the customer's own tenancy → Use, in the strip's shapes and colours.
+     Three columns from 1024px; below, one column, the arrows turned down.
+     Under it, the Oracle products widget with what is required and what is
+     optional, beside what it sets up, by the spec's capability areas. */
+  function dpBox(box, className) {
+    var UI = window.UI;
+    if (!box || !box.name) return "";
+    return '<div class="' + className + '">' +
+      '<span class="dp-name">' + flowText(box.name) + "</span>" +
+      (box.sub ? '<span class="dp-sub">' + flowText(box.sub) + "</span>" : "") +
+      "</div>";
+  }
+
+  var DP_ARROW = '<svg class="dp-arrow-glyph" viewBox="0 0 24 12" aria-hidden="true" focusable="false">' +
+    '<path d="M1 6h21M17 1.5 22 6l-5 4.5"></path></svg>';
+
+  function deployDiagram(product) {
+    var UI = window.UI;
+    var d = (product.technology || {}).deploy || {};
+    var dep = d.deploy || {};
+    var built = d.built || {};
+    var use = d.use || {};
+    if (!dep.steps || !built.platform || !use.team) return "";
+    var steps = dep.steps.map(function (step) {
+      return '<li class="dp-step' + (step.strong ? " is-strong" : "") + '">' +
+        '<span class="dp-name">' + flowText(step.name) + "</span>" +
+        (step.sub ? '<span class="dp-sub">' + flowText(step.sub) + "</span>" : "") +
+        "</li>";
+    }).join("");
+    var services = (built.services || []).map(function (svc) {
+      return '<li class="dp-service">' +
+        '<span class="dp-name">' + flowText(svc.name) + "</span>" +
+        (svc.sub ? '<span class="dp-sub">' + flowText(svc.sub) + "</span>" : "") +
+        (svc.optional ? '<span class="dp-optional">' + UI.esc(kindLabel(product, "optional")) + "</span>" : "") +
+        "</li>";
+    }).join("");
+    var guards = (built.guardrails || []).map(function (g) {
+      return '<li class="dp-guard">' +
+        '<span class="dp-name">' + flowText(g.name) + "</span>" +
+        (g.sub ? '<span class="dp-sub">' + flowText(g.sub) + "</span>" : "") +
+        "</li>";
+    }).join("");
+    var p = built.platform;
+    var outside = use.outside;
+    return '<figure class="dp" aria-label="' + UI.esc(kindLabel(product, "deployAria")) + '">' +
+      '<div class="dp-col dp-col--deploy">' +
+        '<p class="dp-head">' + UI.esc(dep.title) + "</p>" +
+        (dep.who ? '<p class="dp-who">' + UI.esc(dep.who) + "</p>" : "") +
+        '<ol class="dp-steps">' + steps + "</ol>" +
+      "</div>" +
+      '<div class="dp-link" aria-hidden="true">' + DP_ARROW + "</div>" +
+      '<div class="dp-col dp-col--built">' +
+        '<div class="dp-tenancy">' +
+          '<p class="dp-tenancy-label">' +
+            '<span class="dp-tenancy-name">' + flowText(built.title) + "</span>" +
+            (built.sub ? '<span class="dp-tenancy-sub">' + flowText(built.sub) + "</span>" : "") +
+          "</p>" +
+          '<div class="dp-platform">' +
+            '<span class="dp-name">' + flowText(p.name) + "</span>" +
+            (p.sub ? '<span class="dp-sub">' + flowText(p.sub) + "</span>" : "") +
+            (p.ready ? '<span class="dp-ready">' + UI.esc(p.ready) + "</span>" : "") +
+          "</div>" +
+          '<ul class="dp-services">' + services + "</ul>" +
+          (guards
+            ? '<div class="dp-guards">' +
+                (built.guardrailsTitle ? '<p class="dp-guards-title">' + UI.esc(built.guardrailsTitle) + "</p>" : "") +
+                '<ul class="dp-guard-list">' + guards + "</ul>" +
+              "</div>"
+            : "") +
+        "</div>" +
+      "</div>" +
+      '<div class="dp-link" aria-hidden="true">' + DP_ARROW + "</div>" +
+      '<div class="dp-col dp-col--use">' +
+        '<p class="dp-head">' + UI.esc(use.title) + "</p>" +
+        dpBox(use.team, "dp-box") +
+        '<span class="dp-down" aria-hidden="true">' + DP_ARROW + "</span>" +
+        dpBox(use.outcome, "dp-box dp-box--outcome") +
+        (outside && outside.name
+          ? '<div class="dp-outside">' +
+              '<span class="dp-in" aria-hidden="true"><span class="dp-in-line"></span>' +
+                '<span class="dp-in-label">' + UI.esc(outside.arrow || kindLabel(product, "dataIn")) + "</span></span>" +
+              dpBox(outside, "dp-box dp-box--outside") +
+            "</div>"
+          : "") +
+      "</div>" +
+      "</figure>";
+  }
+
+  /* What it sets up: the spec's capability areas, each its own lines, a
+     roadmap line tagged as the next version. */
+  function accelFeatures(product) {
+    var UI = window.UI;
+    var areas = (product.technology || {}).capabilities || [];
+    if (!areas.length) return "";
+    var id = "ax-title-" + product.slug;
+    return '<section class="ax-areas" aria-labelledby="' + id + '">' +
+      '<h2 class="op-title ax-title" id="' + id + '">' + UI.esc(kindLabel(product, "featuresTitle")) + "</h2>" +
+      '<div class="ax-grid">' + areas.map(function (area) {
+        return '<div class="ax-area">' +
+          '<h3 class="ax-area-name">' + UI.esc(area.area) + "</h3>" +
+          '<ul class="tick-list ax-list">' + (area.items || []).map(function (item) {
+            var text = typeof item === "string" ? item : item.text;
+            var later = typeof item === "object" && item.state === "roadmap";
+            return '<li' + (later ? ' class="is-later"' : "") + ">" + UI.icon(later ? "clock" : "check") +
+              "<span>" + UI.esc(text) +
+              (later ? ' <span class="ax-later">' + UI.esc(kindLabel(product, "roadmap")) + "</span>" : "") +
+              "</span></li>";
+          }).join("") + "</ul>" +
+          "</div>";
+      }).join("") + "</div>" +
+      "</section>";
+  }
+
+  function acceleratorTechnology(product) {
+    var UI = window.UI;
+    var tech = product.technology || {};
+    return '<section class="panel reveal tech tech--accelerator">' +
+      '<div class="dp-wrap">' +
+        deployDiagram(product) +
+        (tech.line ? '<p class="flow-line">' + UI.esc(tech.line) + "</p>" : "") +
+      "</div>" +
+      '<div class="tech-grid ax-grid-outer">' +
+        accelFeatures(product) +
+        oracleWidget(product) +
+      "</div>" +
+      "</section>";
+  }
+  /* ai-data-platform-accelerator:END */
+
   function technologyTab(product) {
     var UI = window.UI;
     var tech = product.technology || {};
+    if (isAccelerator(product)) return acceleratorTechnology(product);
     return '<section class="panel reveal tech">' +
       '<div class="tech-grid">' +
         '<figure class="flow">' +
