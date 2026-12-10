@@ -1,5 +1,5 @@
 /* AI Data Platform accelerator · walkthrough styles. The mini-site walkthroughs'
-   dark look with green accents. Every rule is scoped under a class or id. */
+   dark look with green accents. Every rule sits under a class or id. */
 
 .ad-body {
   --bg: #0d0d0d; --panel: #161616; --raised: #1e1e1e; --line: #2c2c2c;
