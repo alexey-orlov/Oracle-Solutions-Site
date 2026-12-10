@@ -832,7 +832,14 @@ if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
   var dl = p.delivery;
   var tierCount = DELIVERY_TIERS.length;
   if (!dl) fail(w, "delivery missing — the Delivery tab's packages table");
-  else {
+  /* An accelerator is not sold in tiers and runs no proof of value of its
+     own: no scope lines, rows, marks or durations; its Delivery tab is
+     checked in checkAccelerator (§74). */
+  else if (isAccelerator(p)) {
+    ["scope", "rows", "advanced", "povDuration", "durations"].forEach(function (k) {
+      if (dl[k] !== undefined) fail(w, "delivery." + k + " belongs to the service packages — an accelerator has none (§74)");
+    });
+  } else {
     if (!arr(dl.scope) || dl.scope.length !== tierCount) fail(w, "delivery.scope must hold one line per tier (" + tierCount + ")");
     else dl.scope.forEach(function (line, i) {
       if (!str(line)) fail(w, "delivery.scope[" + i + "] missing");
