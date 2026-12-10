@@ -3556,7 +3556,7 @@ window.SITE_CONTENT = {
             text: "Project name, region, the team and its members, budget and sizes go into one form in OCI Resource Manager, the cloud's service that builds resources from a script.",
             shot: {
               full: "assets/img/steps/ai-data-platform-accelerator-2.jpg",
-              alt: "The OCI Resource Manager form: project name, region, the team and its members and the budget, with sizes at their smallest."
+              alt: "The one form in OCI Resource Manager: project, region, the team and its members, beside what the run will build."
             }
           },
           {
@@ -3583,7 +3583,7 @@ window.SITE_CONTENT = {
             text: "Links and next steps arrive as a handover; a test run as a team member proves the team's rights. Scripts stop and start compute; teardown removes all the run created.",
             shot: {
               full: "assets/img/steps/ai-data-platform-accelerator-5.jpg",
-              alt: "The handover for the team: links, next steps and the smoke test's result, beside the start, stop and teardown scripts."
+              alt: "The day-2 scripts beside the team-member test, passed, and the handover: sign-in, access and data."
             }
           }
         ],

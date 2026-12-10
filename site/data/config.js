@@ -114,11 +114,12 @@ window.SITE_CONFIG = {
       videoPoster: "assets/img/posters/repair-or-replace-decisions.jpg",
       successStoryUrl: ""
     },
-    /* ai-data-platform-accelerator:BEGIN — the poster comes with the walkthrough. */
+    /* ai-data-platform-accelerator:BEGIN — the poster is the walkthrough's
+       Before and after screen with the time tile opened (docs/ASSETS.md 1.6). */
     "ai-data-platform-accelerator": {
       marketplace: false,
       marketplaceUrl: "",
-      videoPoster: "",
+      videoPoster: "assets/img/posters/ai-data-platform-accelerator.jpg",
       successStoryUrl: ""
     }
     /* ai-data-platform-accelerator:END */
