@@ -41,7 +41,7 @@ Nothing is drawn over a frame: no ring, no inset, no arrow, no dimming or blur. 
 4. **Record the step** in `content.js`: `shot.full` and `shot.alt`, what the screen now shows.
 5. **Check before shipping**, reading every final JPG: one complete, settled screen that looks like a real product, not a wireframe; the step's element easy to find at 800 px wide; no two steps on one screen; **no uncleared figure and no real name** (1.5).
 
-The capture tool is `tools/step-mocks/cap.mjs` (Node 22, no dependencies; its header lists the step types). **`tools/step-captures/<slug>.json`** holds the steps of every frame round 21 recaptured, one file per product (Large docs, Workforce optimization, Cross-system ERP Q&A, Fleet route optimization, Repair-or-replace decisions), each opening on an absolute `goto`; change the port in its URLs to the server's. The frames round 21 kept were made with the round-20 step files (`tools/capture-*-frames.json`, `tools/step-mocks/<slug>/cap-*.json`), whose zoom and region steps are now unused.
+The capture tool is `tools/step-mocks/cap.mjs` (Node 22, no dependencies; its header lists the step types). **`tools/step-captures/<slug>.json`** holds the steps of every frame round 21 recaptured, one file per product (Large docs, Workforce optimization, Cross-system ERP Q&A, Fleet route optimization, Repair-or-replace decisions), and since §72 Project history insights' four frames and its poster, each opening on an absolute `goto`; change the port in its URLs to the server's. The frames round 21 kept were made with the round-20 step files (`tools/capture-*-frames.json`, `tools/step-mocks/<slug>/cap-*.json`), whose zoom and region steps are now unused.
 
 ### 1.3 The walkthrough products — which state each step shows
 
