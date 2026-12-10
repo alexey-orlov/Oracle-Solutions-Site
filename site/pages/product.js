@@ -545,7 +545,7 @@
     /* An accelerator's figures come from SoftServe's own test runs and plan,
        never a proof of value: the same chip word, its kind's own tooltip. */
     var own = ((kindOf(product) || {}).metricKinds || {})[metric.kind];
-    if (own) kind = { chip: kind.chip, tooltip: own.tooltip || kind.tooltip };
+    if (own) kind = { chip: own.chip || kind.chip, tooltip: own.tooltip || kind.tooltip };
     var viz = metric.visual || {};
     var figure = metric.figure || {};
     var chart = KPI_FORMS[viz.form] ? kpiChart(viz, figure) : '<div class="kpi-chart"></div>';
@@ -895,9 +895,11 @@
           '<ul class="tick-list ax-list">' + (area.items || []).map(function (item) {
             var text = typeof item === "string" ? item : item.text;
             var later = typeof item === "object" && item.state === "roadmap";
+            var note = typeof item === "object" && item.note;
             return '<li' + (later ? ' class="is-later"' : "") + ">" + UI.icon(later ? "clock" : "check") +
               "<span>" + UI.esc(text) +
               (later ? ' <span class="ax-later">' + UI.esc(kindLabel(product, "roadmap")) + "</span>" : "") +
+              (note ? '<span class="ax-note">' + UI.esc(note) + "</span>" : "") +
               "</span></li>";
           }).join("") + "</ul>" +
           "</div>";
@@ -1002,7 +1004,7 @@
     var d = product.delivery || {};
     var ways = (d.ways || []).map(function (way) {
       return '<li class="aw-way">' +
-        '<span class="aw-when nums">' + UI.esc(way.when) + "</span>" +
+        (way.when ? '<span class="aw-when nums">' + UI.esc(way.when) + "</span>" : "") +
         '<h3 class="aw-name">' + UI.esc(way.name) + "</h3>" +
         '<p class="aw-text">' + UI.esc(way.text) + "</p>" +
         "</li>";

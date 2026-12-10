@@ -252,7 +252,7 @@ window.SITE_CONTENT = {
            no proof of value runs; a forecast is SoftServe's plan, so its
            chip says Planned. */
         metricKinds: {
-          estimated: { tooltip: "SoftServe's estimate; the run itself was timed in SoftServe's test deployments." },
+          estimated: { tooltip: "SoftServe's estimate, set against building the same by hand." },
           forecast: { chip: "Planned", tooltip: "Planned by SoftServe; not yet run with a customer." }
         },
         labels: {

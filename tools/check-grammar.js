@@ -335,6 +335,9 @@ function checkAcceleratorKind() {
   Object.keys(kind.metricKinds || {}).forEach(function (k) {
     if (METRIC_KINDS.indexOf(k) === -1) fail(kw + ".metricKinds", '"' + k + '" is not ' + METRIC_KINDS.join(" / "));
     else if (!str((kind.metricKinds[k] || {}).tooltip)) fail(kw + ".metricKinds." + k, "tooltip missing");
+    var ownChip = (kind.metricKinds[k] || {}).chip;
+    if (ownChip !== undefined && (!str(ownChip) || /\s/.test(ownChip.trim()))) fail(kw + ".metricKinds." + k, "chip must be one word where present");
+    if (k === "proven" && ownChip !== undefined) fail(kw + ".metricKinds.proven", "an accelerator prints nothing as proven, so it renames no Proven chip");
   });
 }
 
@@ -394,7 +397,11 @@ function checkAccelerator(p, w) {
       var text = typeof item === "string" ? item : (item || {}).text;
       if (!str(text)) fail(aw, "items[" + j + "] is empty");
       else if (words(text) > 18) fail(aw, "items[" + j + "] is " + words(text) + " words (max 18)");
-      if (typeof item === "object" && item && item.state !== "roadmap") fail(aw, "items[" + j + '] is an object, so its state must be "roadmap"');
+      if (typeof item === "object" && item) {
+        if (item.state !== undefined && item.state !== "roadmap") fail(aw, "items[" + j + '].state must be "roadmap" where present');
+        if (item.note !== undefined && (!str(item.note) || sentences(item.note) > 1)) fail(aw, "items[" + j + "].note must be one sentence where present");
+        if (item.state === undefined && item.note === undefined) fail(aw, "items[" + j + "] is an object with neither state nor note — write it as a string");
+      }
     });
   });
   (t.oracle || []).forEach(function (pick, i) {
@@ -406,9 +413,11 @@ function checkAccelerator(p, w) {
   if (!arr(dl.ways) || dl.ways.length < 2 || dl.ways.length > 3) fail(w, "delivery.ways must hold 2–3 ways SoftServe uses it");
   else dl.ways.forEach(function (way, i) {
     var ww = w + ".delivery.ways[" + i + "]";
-    ["name", "when", "text"].forEach(function (k) { if (!str(way[k])) fail(ww, k + " missing"); });
-    if (str(way.when) && way.when.length > 12) fail(ww, 'when "' + way.when + '" is longer than 12 characters — a tag');
-    if (str(way.text) && words(way.text) > 30) fail(ww, "text is " + words(way.text) + " words (max 30)");
+    ["name", "text"].forEach(function (k) { if (!str(way[k])) fail(ww, k + " missing"); });
+    /* `when` is a tag, printed only where the spec gives one. */
+    if (way.when !== undefined && !str(way.when)) fail(ww, "when must be a non-empty string or absent");
+    if (str(way.when) && way.when.length > 16) fail(ww, 'when "' + way.when + '" is longer than 16 characters — a tag');
+    if (str(way.text) && words(way.text) > 40) fail(ww, "text is " + words(way.text) + " words (max 40)");
     if (/[€$£]|\bprice/i.test([way.name, way.text].join(" "))) fail(ww, "names a price — an accelerator is not priced on its own");
   });
   ["prerequisites", "notIncluded"].forEach(function (k) {

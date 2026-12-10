@@ -3041,6 +3041,7 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 .ax-area { display: flex; flex-direction: column; gap: .625rem; padding-top: .875rem; border-top: 1px solid var(--border-hairline); }
 .ax-area-name { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; line-height: 1.3; letter-spacing: 0; color: var(--text); }
 .ax-list li.is-later { color: var(--text-muted); }
+.ax-note { display: block; margin-top: .125rem; font-size: .8125rem; line-height: 1.45; color: var(--text-muted); }
 .ax-later {
   display: inline-block;
   margin-left: .25rem;
