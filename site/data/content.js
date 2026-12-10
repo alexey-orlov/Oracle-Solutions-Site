@@ -146,12 +146,12 @@ window.SITE_CONTENT = {
         title: "Distinguished Product Advisor, SoftServe",
         photo: "assets/img/people/oleksii-orlov.jpg"
       },
-      /* ai-data-platform-accelerator:BEGIN — no headshot yet: the card
-         shows his initials. */
+      /* ai-data-platform-accelerator:BEGIN — his directory photo, from
+         Outlook's local cache, identified by Teams' cache (ASSETS §3.3). */
       "pawel-domal": {
         name: "Pawel Domal",
         title: "Associate Cloud Architect, SoftServe",
-        photo: ""
+        photo: "assets/img/people/pawel-domal.jpg"
       }
       /* ai-data-platform-accelerator:END */
     },
