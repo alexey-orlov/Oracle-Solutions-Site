@@ -3384,7 +3384,7 @@ window.SITE_CONTENT = {
           { id: "primavera-unifier", role: "Contracts and change records" }
         ],
         diagram: {
-          source: { name: "Oracle Primavera P6", note: "with Oracle Fusion Cloud ERP, Oracle Primavera Unifier and the estimating tool" },
+          source: { name: "Oracle Primavera P6", note: "with Oracle Fusion Cloud ERP, Oracle Primavera Unifier and estimating tool" },
           destinations: [
             { name: "Project teams", note: "tendering, planning and cost control, in the app" }
           ],
