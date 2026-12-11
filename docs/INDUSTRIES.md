@@ -8,7 +8,7 @@ Current as of 2026-12-11. The decisions behind it, and the source of every filin
 
 An **industry** names the kind of company the client is. It is never a use case, a department or a technology.
 
-Two SoftServe mini-sites for sellers use this list. They sell to different companies, so each shows its own part of it:
+Two SoftServe mini-sites use this list. They sell to different companies, so each shows its own part of it:
 
 | Site | Its clients | How it groups them | Where its part is stored |
 |---|---|---|---|
