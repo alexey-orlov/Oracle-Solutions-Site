@@ -3764,7 +3764,7 @@ window.SITE_CONTENT = {
           focal: "50% 45%"
         }
       },
-      heroCaption: "What if staff saw only the visits that don't add up?",
+      heroCaption: "What if staff saw only the visits worth a second look?",
       tile: {
         outcomes: [
           "Every vehicle visit checked against its till payment, fleet card, wash plan or dock appointment",
@@ -3797,7 +3797,7 @@ window.SITE_CONTENT = {
               scale: { min: 0, max: 150 },
               before: { value: 100, label: "£100m+" }
             },
-            line: "Drive-offs and fills drivers can't pay for across UK forecourts, about £60 each."
+            line: "Drive-offs and fills drivers can't pay for across UK forecourts, about £60 a fill."
           },
           {
             key: "time-to-find",
@@ -3813,7 +3813,7 @@ window.SITE_CONTENT = {
               before: { value: 1440, label: "a day" },
               after: { value: 10, label: "minutes" }
             },
-            line: "Flagged once the site's payment window closes, not when the day's takings are counted."
+            line: "Flagged within minutes of an unpaid visit, not when the day's takings are counted."
           }
         ],
         features: [
@@ -3831,7 +3831,7 @@ window.SITE_CONTENT = {
           {
             n: 1,
             title: "Recognize each vehicle",
-            text: "The site device reads each vehicle's plate at the entrance and follows it to the pump, charger, wash bay or dock and out. Watch-listed plates alert staff on arrival.",
+            text: "Cameras on site read each vehicle's plate at the entrance and follow it to the pump, charger, wash bay or dock and out. Watch-listed plates alert staff on arrival.",
             shot: {
               full: "assets/img/steps/vehicle-exception-review-1.jpg",
               alt: "The site view: the followed car boxed at the entrance with its plate read, and the cameras along its path."
@@ -3857,7 +3857,7 @@ window.SITE_CONTENT = {
           {
             n: 3,
             title: "Flag the exceptions",
-            text: "A visit with no match within the site's payment window becomes an alert with its frames and session, or clears itself when a late payment arrives.",
+            text: "A visit with no match a few minutes after its session ends becomes an alert with its frames and session, or clears itself when a late payment arrives.",
             shot: {
               full: "assets/img/steps/vehicle-exception-review-3.jpg",
               alt: "The alert queue: unmatched visits by kind, each with its plate, place and amount, the ones that wait for a person marked."
@@ -3937,7 +3937,7 @@ window.SITE_CONTENT = {
         caseStudy: null
       },
       technology: {
-        line: "Video stays on the site device; only events, chosen frames and outcomes reach OCI, in the customer's data region.",
+        line: "Video stays on site; only events, chosen frames and outcomes reach OCI, in the customer's data region.",
         oracle: [
           { id: "oci", role: "Review app, model retraining" },
           { id: "ai-lakehouse", role: "Visits, alerts and outcomes" }
@@ -3971,7 +3971,7 @@ window.SITE_CONTENT = {
         scope: [
           "One pilot site on file exports: alerts, the review screen and an evidence pack per case.",
           "One network of sites live in one country: connectors, staff alerts, network view and model upkeep.",
-          "Across countries and site types: a plate reader, rules and data region per country; telemetry across sites."
+          "Across countries and site types: a plate reader, rules and data region per country; health checks across sites."
         ],
         rows: [
           {
@@ -4002,7 +4002,7 @@ window.SITE_CONTENT = {
             area: "Safety alerts",
             cells: [
               { mark: "partial", text: "Blocked pumps, chargers and bays" },
-              { mark: "included", text: "Spills and smoke where a model is trained" },
+              { mark: "included", text: "Spills and smoke, once a model is trained for the site" },
               { mark: "advanced", text: "Response steps per region" }
             ]
           },
@@ -4018,8 +4018,8 @@ window.SITE_CONTENT = {
             area: "Network view and model upkeep",
             cells: [
               { mark: "partial", text: "One store for the pilot site; one retraining run" },
-              { mark: "included", text: "The network view; retraining, versions, staged release" },
-              { mark: "advanced", text: "Telemetry across countries: drift, device and camera health" }
+              { mark: "included", text: "The network view; retraining, versions, rollout site by site" },
+              { mark: "advanced", text: "Health checks across countries: model accuracy, devices and cameras" }
             ]
           }
         ],
