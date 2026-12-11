@@ -1266,7 +1266,8 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 /* Round 33 (PROVENANCE §78): the rail stays in view beside the grid, as it
    always has. With the Industry group it is taller than most windows, so it
    is no taller than the window and scrolls inside itself; a fade at its foot
-   says it goes on (pages/products.js sets .has-more while it does). The
+   says it goes on, and one at its head that part of it is above
+   (pages/products.js sets .has-more and .has-less while they hold). The
    quarter-rem of padding, taken back by the margin, keeps the focus rings of
    its options inside the scrolling box. */
 .rail {
@@ -1279,6 +1280,14 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 .rail.has-more {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+}
+.rail.has-less {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.5rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 1.5rem);
+}
+.rail.has-less.has-more {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent);
 }
 .rail-group { display: flex; flex-direction: column; gap: .75rem; }
 .rail-label { font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: var(--text-dim); }

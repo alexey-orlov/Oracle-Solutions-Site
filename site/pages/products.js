@@ -450,8 +450,9 @@
 
   /* Beside the grid the rail stays in view and is no taller than the window
      (site.css), so with sixteen industries it scrolls inside itself. The fade
-     at its foot is drawn only while more of it lies below, as on the product
-     page's row of industry tabs. Where the window crosses 720 px the Industry
+     at its foot is drawn only while more of it lies below, and the one at its
+     head only while part of it lies above, as on the product page's row of
+     industry tabs. Where the window crosses 720 px the Industry
      group changes between a list and a fold, so the rail is drawn again. One
      resize listener for the page's lifetime. */
   var railEl = null;
@@ -461,6 +462,7 @@
     if (!railEl || !railEl.isConnected) return;
     railEl.classList.toggle("has-more",
       railEl.scrollHeight - railEl.scrollTop - railEl.clientHeight > 1);
+    railEl.classList.toggle("has-less", railEl.scrollTop > 1);
   }
 
   window.addEventListener("resize", function () {
