@@ -180,7 +180,9 @@ while nothing is filtered. The search text is not repeated in it.
 With four groups it is taller than most windows, so it is capped to the window's
 height; a fade at its foot says more is below, and one at its head that it has
 been scrolled. Its scroll padding equals the fades' depth, so a row the keyboard
-brings into view stops clear of them. A rail that scrolled away with the page
+brings into view stops clear of them, and its box is half a rem wider on the
+right than its content: a gutter for the scrollbar, which a Mac draws over the
+content while the rail scrolls. A rail that scrolled away with the page
 left an empty column beside the lower rows of tiles and put the filters out of
 reach.
 
