@@ -136,6 +136,11 @@
     "industry-professional-services": '<rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5.2A2.2 2.2 0 0 1 11.2 3h1.6A2.2 2.2 0 0 1 15 5.2V7M3 12.5h18"></path>',
     "industry-construction": '<path d="M4 16a8 8 0 0 1 16 0"></path><path d="M9.5 16V8.5a2.5 2.5 0 0 1 5 0V16"></path><rect x="2.5" y="16" width="19" height="3.5" rx="1.5"></rect>',
     "industry-travel-transport": '<path d="M21 3 3 10.5l7 2.8L12.8 21z"></path><path d="m10 13.3 11-10.3"></path>',
+    /* Round 33 (PROVENANCE §78): the seventeenth industry, three service
+       stripes. It stands in the catalog's Industry filter, which draws no
+       icon; a Use cases tab or a case card draws this one the day it uses
+       the key. */
+    "industry-defense-security": '<path d="m5 10 7-4.5 7 4.5"></path><path d="m5 14.5 7-4.5 7 4.5"></path><path d="m5 19 7-4.5 7 4.5"></path>',
     "industry-cross-industry": '<circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.4 3.6 8.5S14.4 18 12 20.5C9.6 18 8.4 15.1 8.4 12S9.6 6 12 3.5Z"></path>'
   };
 

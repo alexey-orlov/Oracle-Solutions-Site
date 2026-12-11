@@ -64,8 +64,9 @@ var LINKS = sandbox.window.SITE_LINKS || {};
    keys of shared.industryLabels, sixteen named industries and "cross-industry".
    A Use cases tab, a case study and the catalog's Industry filter all take
    their industry from it. "defense-security" joined in round 33 for the
-   filter; it has no icon or photograph yet, and the rules below keep it off a
-   tab or a case card until it does. */
+   filter, with its icon. No tab or case card uses it yet, so it has no
+   photograph: the tab rule asks for assets/img/industries/<key>.jpg the day
+   one does. */
 var INDUSTRIES = [
   "manufacturing", "logistics", "utilities", "telecom", "healthcare",
   "financial-services", "insurance", "retail", "energy", "public-sector",
@@ -1682,24 +1683,13 @@ if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
     }
   });
 
-  /* An industry a page draws needs its icon (its photograph is checked where
-     it is used). One with neither can stand in the filter, never on a tab or
-     a case card. */
+  /* VISUAL-GRAMMAR §5: an industry joins the registry with its icon, before
+     any product names it. Its photograph is asked for where a tab or a case
+     card uses the key. */
   var appSrc = fs.readFileSync(path.join(root, "site/assets/app.js"), "utf8");
-  var drawn = {};
-  (C.products || []).forEach(function (p) {
-    var o = p.overview || {};
-    (arr(o.industryCases) ? o.industryCases : []).forEach(function (c) {
-      if (c && c.industry) drawn[c.industry] = "products[" + p.slug + "].overview.industryCases";
-    });
-    if (o.caseStudy && o.caseStudy.industry) drawn[o.caseStudy.industry] = "products[" + p.slug + "].overview.caseStudy";
-  });
-  (((C.overview || {}).caseStudies) || []).forEach(function (c) {
-    if (c && c.industry) drawn[c.industry] = "overview.caseStudies";
-  });
-  Object.keys(drawn).forEach(function (key) {
-    if (INDUSTRIES.indexOf(key) !== -1 && appSrc.indexOf('"industry-' + key + '":') === -1) {
-      fail(drawn[key], 'draws the industry "' + key + '", which has no "industry-' + key + '" icon in site/assets/app.js — add the icon and the photograph assets/img/industries/' + key + ".jpg first");
+  INDUSTRIES.forEach(function (key) {
+    if (appSrc.indexOf('"industry-' + key + '":') === -1) {
+      fail("site/assets/app.js", 'no "industry-' + key + '" icon — an industry joins the registry with its icon (VISUAL-GRAMMAR §5)');
     }
   });
 
