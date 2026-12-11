@@ -1355,7 +1355,9 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 /* Round 33 (PROVENANCE §78): the Industry group, one checkbox per industry.
    Sixteen rows sit closer than the two Artifacts rows. Beside the grid the
    group's name is a plain label over the list; where the rail stacks over
-   the grid (up to 720 px) the name is the button that opens the list. */
+   the grid (up to 720 px) the name is the button that opens the list, and
+   while the list is shut it names the ticked industries beside the chevron,
+   cut with an ellipsis where they outrun the row. */
 .rail-checks--list { gap: .125rem; }
 .rail-fold {
   display: flex;
@@ -1371,7 +1373,16 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
   text-align: left;
   cursor: pointer;
 }
-.rail-fold .rail-label { flex: 1; min-width: 0; }
+.rail-fold .rail-label { flex: none; margin-right: auto; }
+.rail-fold-picked {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  color: var(--action-pressed);
+}
 .rail-fold .icon { flex: none; width: .875rem; height: .875rem; color: var(--text-dim); transform: rotate(90deg); transition: transform var(--t-base) var(--ease); }
 .rail-fold[aria-expanded="true"] .icon { transform: rotate(-90deg); }
 .rail-fold:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }

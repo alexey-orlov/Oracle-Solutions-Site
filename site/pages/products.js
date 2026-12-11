@@ -283,17 +283,22 @@
   /* The Industry group, third in the rail: after the two groups a link from
      the home page can arrive on, and last of the three because it is the
      longest. Beside the grid its name is a plain label over the list. Where
-     the rail stacks, the name is the button that opens the list; the ticked
-     industries stand above the rail either way, in the applied row. */
+     the rail stacks, the name is the button that opens the list, and while
+     the list is shut the button names the ticked industries, the way a
+     closed select shows its value. */
   function industryGroup() {
     var UI = window.UI;
     var F = window.SITE_CONTENT.facets;
     var compact = isCompact();
+    var picked = !foldOpen && state.ind.length
+      ? '<span class="rail-fold-picked">' +
+          UI.esc(state.ind.map(function (id) { return UI.industryLabel(id); }).join(", ")) + "</span>"
+      : "";
     var head = compact
       ? '<button class="rail-fold" type="button" id="facet-ind-fold" aria-controls="facet-ind-list"' +
           ' aria-expanded="' + (foldOpen ? "true" : "false") + '">' +
           '<span class="rail-label" id="facet-ind-label">' + UI.esc(F.industryLabel) + "</span>" +
-          UI.icon("chevron") + "</button>"
+          picked + UI.icon("chevron") + "</button>"
       : '<p class="rail-label" id="facet-ind-label">' + UI.esc(F.industryLabel) + "</p>";
     return '<div class="rail-group">' + head +
         '<div class="rail-checks rail-checks--list" id="facet-ind-list" role="group" aria-labelledby="facet-ind-label"' +
