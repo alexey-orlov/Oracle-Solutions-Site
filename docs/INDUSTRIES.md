@@ -33,7 +33,7 @@ The id is the key in `shared.industryLabels`, in a product's Use cases tabs (`ov
 | `automotive` | Automotive | Businesses that service vehicles in use: glazing networks and car washes today. A company that makes vehicles is also *Manufacturing*. |
 | `construction` | Construction & engineering | Contractors that build and maintain buildings, roads and plants, and the firms that service what is in them (lifts, heating, fire systems). |
 | `defense-security` | Defense & security | Defence and security organizations, and the contractors that build for them (ships, aircraft, vehicles). |
-| `energy` | Energy | Companies that produce or carry energy and run its plants, pipelines and charging hubs. |
+| `energy` | Energy | Companies that produce energy or run its large assets: power plants, pipelines, charging hubs. |
 | `financial-services` | Financial services | Banks, lenders and investment firms, and rental and leasing companies. |
 | `healthcare` | Healthcare | Hospitals and care providers, and the service organizations that keep their equipment running. |
 | `insurance` | Insurance | Insurers: underwriting and claims. |
@@ -45,12 +45,12 @@ The id is the key in `shared.industryLabels`, in a product's Use cases tabs (`ov
 | `retail` | Retail | Retailers and consumer chains, fuel stations included. |
 | `telecom` | Telecom & cable | Operators of fixed, mobile and pay-TV networks. |
 | `travel-transport` | Travel & transport | Airlines, airports and ground handlers, truck stops, passenger and freight operators. |
-| `utilities` | Utilities | The regulated companies that supply homes and businesses over a network: electricity, gas, water. |
+| `utilities` | Utilities | The companies that supply homes and businesses with electricity, gas or water, and the networks that carry them. |
 | `cross-industry` | Every industry | Not a sector. It marks a product built for every industry, and is never offered as a filter option. |
 
 Two lines people ask about:
 
-- **Energy or Utilities?** *Utilities* supplies metered customers over a network it runs. Everything else in energy is *Energy*. An integrated company is both.
+- **Energy or Utilities?** A company that supplies homes and businesses, or runs the network that reaches them, is *Utilities*. One that produces energy or runs its large assets is *Energy*. An integrated company is both.
 - **Healthcare or Pharma & life sciences?** *Healthcare* treats patients. *Pharma & life sciences* makes the medicines and the medical technology.
 
 Every id has an icon, `industry-<id>` in `site/assets/app.js`, and every id but `defense-security` has a photograph, `site/assets/img/industries/<id>.jpg`. No Use cases tab or case study uses `defense-security` yet; the first one to use it needs the photograph first (`docs/ASSETS.md` §2 says how the others were made).

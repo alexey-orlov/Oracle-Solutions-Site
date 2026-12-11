@@ -796,7 +796,7 @@ window.SITE_CONTENT = {
       "fleet-route-optimization": ["construction", "energy", "healthcare", "logistics", "manufacturing", "public-sector", "telecom", "utilities"],
       "repair-or-replace-decisions": ["automotive", "construction", "defense-security", "energy", "financial-services", "insurance", "logistics", "manufacturing", "public-sector", "telecom", "travel-transport", "utilities"],
       "project-history-insights": ["construction", "defense-security", "energy", "manufacturing", "life-sciences", "utilities"],
-      "application-management-agents": ["energy", "financial-services", "insurance", "public-sector", "telecom", "utilities"],
+      "application-management-agents": ["financial-services", "insurance", "public-sector", "telecom", "utilities"],
       "ai-data-platform-accelerator": ["cross-industry"],
       "vehicle-exception-review": ["automotive", "energy", "logistics", "retail", "travel-transport"]
     },
