@@ -1272,14 +1272,17 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
    its options inside the scrolling box. The scroll padding is the fades'
    own depth, so a row the keyboard brings into view stops clear of them.
    The second max-height follows the window as a tablet's toolbar shows and
-   hides; a browser that does not know the unit keeps the first. */
+   hides; a browser that does not know the unit keeps the first. The wider
+   padding on the right is a gutter for the scrollbar: a Mac draws it over
+   the content while the rail scrolls, and without the gutter its thumb
+   covered the last digit of the checkboxes' counts. */
 .rail {
-  width: calc(var(--sidebar) + .5rem); flex: none; position: sticky; top: calc(var(--nav-h) + 1rem);
+  width: calc(var(--sidebar) + 1rem); flex: none; position: sticky; top: calc(var(--nav-h) + 1rem);
   display: flex; flex-direction: column; gap: 1.75rem;
   max-height: calc(100vh - var(--nav-h) - 2rem); overflow-y: auto; scrollbar-width: thin;
   max-height: calc(100dvh - var(--nav-h) - 2rem);
   scroll-padding-block: 1.5rem 3rem;
-  padding: .25rem; margin: -.25rem;
+  padding: .25rem .75rem .25rem .25rem; margin: -.25rem -.75rem -.25rem -.25rem;
 }
 .rail > * { flex: none; }
 .rail.has-more {
