@@ -182,8 +182,9 @@ window.SITE_CONTENT = {
       "automotive": "Automotive",
       "life-sciences": "Pharma & life sciences",
       "professional-services": "Professional services",
-      "construction": "Construction",
+      "construction": "Construction & engineering",
       "travel-transport": "Travel & transport",
+      "defense-security": "Defense & security",
       "cross-industry": "Every industry"
     },
     tagFamilies: {
@@ -765,6 +766,41 @@ window.SITE_CONTENT = {
         { id: "demo", label: "Interactive demo" },
         { id: "marketplace", label: "Oracle Marketplace" }
       ]
+    },
+    /* Round 33 (PROVENANCE §78): the rail's Industry group. `industries` is
+       every key of shared.industryLabels a client company can belong to, in
+       the alphabetical order of the labels; "cross-industry" is not one, it
+       marks a product built for every industry. `productIndustries` is the
+       one source of which industries a product is listed under. Each row is
+       the industries of the product's own Use cases tabs, plus those the
+       practice's solution-by-industry matrix and the Physical AI site's
+       matrix name for it, cell by cell in PROVENANCE §78; a row of
+       ["cross-industry"] answers every industry. `industryPicked` is the
+       line beside the group's name where the group folds (a phone).
+       docs/INDUSTRIES.md holds the list's rules and how it relates to the
+       Physical AI site's list. */
+    industryLabel: "Industry",
+    industryPicked: "{n} selected",
+    industries: [
+      "automotive", "construction", "defense-security", "energy",
+      "financial-services", "healthcare", "insurance", "logistics",
+      "manufacturing", "life-sciences", "professional-services",
+      "public-sector", "retail", "telecom", "travel-transport", "utilities"
+    ],
+    productIndustries: {
+      "account-insights": ["defense-security", "financial-services", "logistics", "manufacturing", "life-sciences", "public-sector", "telecom"],
+      "case-evidence-collection": ["defense-security", "financial-services", "healthcare", "insurance", "manufacturing", "professional-services", "public-sector", "telecom", "utilities"],
+      "plan-vs-actual-investigation": ["construction", "defense-security", "healthcare", "manufacturing", "professional-services", "public-sector", "telecom", "utilities"],
+      "large-document-extraction": ["cross-industry"],
+      "workforce-optimization": ["construction", "healthcare", "manufacturing", "telecom", "utilities"],
+      "cross-system-erp-qa": ["cross-industry"],
+      "business-metrics-qa": ["cross-industry"],
+      "fleet-route-optimization": ["construction", "energy", "healthcare", "logistics", "manufacturing", "public-sector", "telecom", "utilities"],
+      "repair-or-replace-decisions": ["automotive", "construction", "defense-security", "energy", "financial-services", "insurance", "logistics", "manufacturing", "public-sector", "telecom", "travel-transport", "utilities"],
+      "project-history-insights": ["construction", "defense-security", "energy", "manufacturing", "life-sciences", "utilities"],
+      "application-management-agents": ["energy", "financial-services", "insurance", "public-sector", "telecom", "utilities"],
+      "ai-data-platform-accelerator": ["cross-industry"],
+      "vehicle-exception-review": ["automotive", "energy", "logistics", "retail", "travel-transport"]
     },
     allLabel: "All",
     clearLabel: "Clear filters",
@@ -1410,7 +1446,7 @@ window.SITE_CONTENT = {
         industryCases: [
           {
             industry: "construction",
-            label: "Construction",
+            label: "Construction & engineering",
             image: "assets/img/industries/construction.jpg",
             problem: "A contractor picks its own crews or a subcontractor for every work package, but after an overrun nobody can say which choice caused it. Schedule updates, monthly cost reports and the variations log link only by package name, so the next bid repeats the losing choice.",
             solution: "Each package's overrun comes back with its likely causes (a variation, a design delay, a contractor change), each cited to the record. Own crews are compared with subcontracted ones, so the next bid prices each package on evidence and keeps its margin."
@@ -2734,7 +2770,7 @@ window.SITE_CONTENT = {
           },
           {
             industry: "construction",
-            label: "Construction",
+            label: "Construction & engineering",
             image: "assets/img/industries/construction.jpg",
             problem: "Technicians covering lifts, heating and fire systems across many sites juggle contract response times with planned maintenance. A missed response time can cost a penalty under the contract.",
             solution: "Call-outs and planned visits are routed together, weighted by each contract’s response time. Urgent work is reached in time, so no penalty is paid."
@@ -3313,7 +3349,7 @@ window.SITE_CONTENT = {
         industryCases: [
           {
             industry: "construction",
-            label: "Construction",
+            label: "Construction & engineering",
             image: "assets/img/industries/construction.jpg",
             problem: "A contractor prices every work package of a bid (each part of the job priced on its own) and picks its own crews or a subcontractor for each, going by the estimator's memory of the last similar job. A work package priced too low loses its margin; one priced too high loses the bid.",
             solution: "Estimators upload the draft bill of quantities (the bid's priced work list) and see what similar work packages cost, how long they took and who delivered them, each figure linked to its record. Fewer work packages lose money, and bids are priced to win."
