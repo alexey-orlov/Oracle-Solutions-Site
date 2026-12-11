@@ -3945,11 +3945,10 @@ window.SITE_CONTENT = {
         diagram: {
           source: {
             name: "Site device and cameras",
-            note: "with tills, site controllers and booking systems: sessions, payments, cards, bookings and flagged plates"
+            note: "with tills, site controllers and booking systems"
           },
           destinations: [
-            { name: "Review screen, staff devices and the till" },
-            { name: "Debt-recovery partner or police", note: "evidence pack sent for each case pursued" }
+            { name: "Review screen and staff devices", note: "the till, and the debt-recovery partner or police" }
           ],
           toPlatform: "vehicle events and selected frames",
           fromPlatform: "alerts with their frames and records",
