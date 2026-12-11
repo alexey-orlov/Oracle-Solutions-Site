@@ -775,12 +775,10 @@ window.SITE_CONTENT = {
        the industries of the product's own Use cases tabs, plus those the
        practice's solution-by-industry matrix and the Physical AI site's
        matrix name for it, cell by cell in PROVENANCE §78; a row of
-       ["cross-industry"] answers every industry. `industryPicked` is the
-       line beside the group's name where the group folds (a phone).
+       ["cross-industry"] answers every industry.
        docs/INDUSTRIES.md holds the list's rules and how it relates to the
        Physical AI site's list. */
     industryLabel: "Industry",
-    industryPicked: "{n} selected",
     industries: [
       "automotive", "construction", "defense-security", "energy",
       "financial-services", "healthcare", "insurance", "logistics",

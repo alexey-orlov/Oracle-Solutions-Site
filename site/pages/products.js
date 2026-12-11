@@ -281,22 +281,19 @@
   }
 
   /* The Industry group, third in the rail: after the two groups a link from
-     the home page can arrive on, so the option such a link selected still
-     shows in the first screen. Beside the grid its name is a plain label over
-     the list. Where the rail stacks, the name is the button that opens the
-     list, and it says how many industries are ticked while the list is shut. */
+     the home page can arrive on, and last of the three because it is the
+     longest. Beside the grid its name is a plain label over the list. Where
+     the rail stacks, the name is the button that opens the list; the ticked
+     industries stand above the rail either way, in the applied row. */
   function industryGroup() {
     var UI = window.UI;
     var F = window.SITE_CONTENT.facets;
     var compact = isCompact();
-    var name = '<span class="rail-label" id="facet-ind-label">' + UI.esc(F.industryLabel) + "</span>";
-    var picked = state.ind.length
-      ? '<span class="rail-fold-picked">' +
-          UI.esc(String(F.industryPicked || "").replace("{n}", String(state.ind.length))) + "</span>"
-      : "";
     var head = compact
       ? '<button class="rail-fold" type="button" id="facet-ind-fold" aria-controls="facet-ind-list"' +
-          ' aria-expanded="' + (foldOpen ? "true" : "false") + '">' + name + picked + UI.icon("chevron") + "</button>"
+          ' aria-expanded="' + (foldOpen ? "true" : "false") + '">' +
+          '<span class="rail-label" id="facet-ind-label">' + UI.esc(F.industryLabel) + "</span>" +
+          UI.icon("chevron") + "</button>"
       : '<p class="rail-label" id="facet-ind-label">' + UI.esc(F.industryLabel) + "</p>";
     return '<div class="rail-group">' + head +
         '<div class="rail-checks rail-checks--list" id="facet-ind-list" role="group" aria-labelledby="facet-ind-label"' +
@@ -358,6 +355,34 @@
         '<button class="btn btn--quiet btn--sm rail-clear" type="button" id="facet-clear">' +
           UI.icon("close") + "<span>" + UI.esc(C.facets.clearLabel) + "</span></button>" +
       "</div>";
+  }
+
+  /* Round 33 (PROVENANCE §78): what is applied, beside the search box. The
+     rail is taller than most windows now, so a filter a link arrived on can
+     sit below its fold; every filter that is on shows here as the site's
+     selected filter chip, in the rail's order, and a click takes it off. The
+     search text is not repeated: it is in the box beside the row. */
+  function appliedHtml() {
+    var UI = window.UI;
+    var C = window.SITE_CONTENT;
+    var chips = [];
+    function add(group, value, label) {
+      chips.push('<button class="chip chip--filter" type="button" aria-pressed="true" data-drop="' +
+        UI.esc(group) + '" data-value="' + UI.esc(value) + '"><span>' + UI.esc(label) + "</span>" +
+        UI.icon("close") + "</button>");
+    }
+    if (state.tech) add("tech", state.tech, UI.facetLabel(state.tech).label);
+    if (state.cat) {
+      C.facets.categories.forEach(function (category) {
+        if (category.id === state.cat) add("cat", category.id, category.chip);
+      });
+    }
+    state.ind.forEach(function (id) { add("ind", id, UI.industryLabel(id)); });
+    availabilityOptions().forEach(function (option) {
+      var key = option.id === "marketplace" ? "mp" : option.id;
+      if (state[key]) add(key, "1", option.label);
+    });
+    return chips.join("");
   }
 
   function isFiltered() {
@@ -431,6 +456,7 @@
                   '<input class="input" type="search" id="product-search" placeholder="' +
                     UI.esc(page.searchPlaceholder) + '" value="' + UI.esc(state.q) + '">' +
                 "</div>" +
+                '<div class="chip-row results-applied" id="results-applied">' + appliedHtml() + "</div>" +
                 '<p class="results-count" id="results-count" role="status" aria-live="polite">' +
                   UI.esc(countLine()) + "</p>" +
               "</div>" +
@@ -479,6 +505,7 @@
     var results = root.querySelector("#product-results");
     var count = root.querySelector("#results-count");
     var search = root.querySelector("#product-search");
+    var applied = root.querySelector("#results-applied");
     if (!rail || !results) return;
 
     railEl = rail;
@@ -494,6 +521,7 @@
       rail.innerHTML = railHtml();
       results.innerHTML = resultsHtml();
       count.textContent = countLine();
+      if (applied) applied.innerHTML = appliedHtml();
       if (activeKey && activeKey !== ":") {
         var next = rail.querySelector('[data-group="' + activeKey.split(":")[0] +
           '"][data-value="' + activeKey.split(":")[1] + '"]');
@@ -551,6 +579,21 @@
       var next = rail.querySelector('[data-avail="' + key + '"]');
       if (next && !next.disabled) next.focus();
     });
+
+    if (applied) {
+      applied.addEventListener("click", function (event) {
+        var chip = event.target.closest("[data-drop]");
+        if (!chip) return;
+        var group = chip.getAttribute("data-drop");
+        var value = chip.getAttribute("data-value");
+        if (group === "ind") state.ind = state.ind.filter(function (id) { return id !== value; });
+        else if (group === "tech" || group === "cat") state[group] = "";
+        else state[group] = false;
+        sync(false);
+        var next = applied.querySelector("[data-drop]") || search;
+        if (next) next.focus();
+      });
+    }
 
     rail.addEventListener("keydown", function (event) {
       var option = event.target.closest(".rail-option");
