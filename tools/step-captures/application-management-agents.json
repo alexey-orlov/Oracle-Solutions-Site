@@ -1,0 +1,20 @@
+[
+ {"_run": "The four How it works frames and the poster of Application management agents, from its walkthrough (2026-12-10, PROVENANCE 76). Serve site/ (python3 tools/serve.py <port> site; the URLs below use 8765, change the port to yours), then: PORT=95xx W=1280 H=800 DPR=2 STEPS=tools/step-captures/application-management-agents.json node tools/step-mocks/cap.mjs about:blank <outdir>; then each frame resampled to 1744 wide, JPEG q82, into site/assets/img/steps/ (docs/ASSETS.md 1.2), and the poster (shot at 1280 x 720) resampled to 1600 x 900, JPEG q78 (q80 comes to just over 300 KB, the ceiling), into site/assets/img/posters/. Every frame has the numbers band folded (band=min), so the step frames show the work and only the poster shows the band. States: 1 queue (the stuck request selected, its question in the composer); 2 answer (the cause first, the evidence per app with its source, similar past tickets); 3 drafts (the build tasks open beside the proposed changes); 4 approval (the retry awaiting its approver, the merge before it approved); poster done (every decision made, the band open)."},
+ {"size": {"w": 1280, "h": 800}},
+ {"goto": "http://127.0.0.1:8765/demo/application-management-agents/index.html?tour=off&ui=clean&band=min&state=queue"},
+ {"sleep": 900},
+ {"shot": "application-management-agents-1"},
+ {"goto": "http://127.0.0.1:8765/demo/application-management-agents/index.html?tour=off&ui=clean&band=min&state=answer"},
+ {"sleep": 900},
+ {"shot": "application-management-agents-2"},
+ {"goto": "http://127.0.0.1:8765/demo/application-management-agents/index.html?tour=off&ui=clean&band=min&state=drafts"},
+ {"sleep": 900},
+ {"shot": "application-management-agents-3"},
+ {"goto": "http://127.0.0.1:8765/demo/application-management-agents/index.html?tour=off&ui=clean&band=min&state=approval"},
+ {"sleep": 900},
+ {"shot": "application-management-agents-4"},
+ {"size": {"w": 1280, "h": 720}},
+ {"goto": "http://127.0.0.1:8765/demo/application-management-agents/index.html?tour=off&ui=clean&state=done"},
+ {"sleep": 900},
+ {"shot": "poster"}
+]

@@ -724,13 +724,19 @@
   var FLOW_LINK = '<svg class="flow-link" viewBox="0 0 28 12" aria-hidden="true" focusable="false">' +
     '<path d="M2 6h24M6.5 1.5 2 6l4.5 4.5M21.5 1.5 26 6l-4.5 4.5"></path></svg>';
 
+  /* application-management-agents:BEGIN engine-out (PROVENANCE §76) — an
+     engine the company brings (its own AI tool, `engine.outside: true`) is
+     drawn under the cloud, outside it, linked to the app: the one-pager's
+     .arch.engine-out. Every other strip renders as before. */
   function flowStrip(diagram) {
     var d = diagram || {};
     if (!d.source || !d.platform || !d.app || !d.engine) return "";
+    var outside = d.engine.outside === true;
     var systems = [flowBox(d.source, "flow-sys")].concat((d.destinations || []).map(function (box) {
       return flowBox(box, "flow-sys flow-sys--dest");
     })).join("");
-    return '<div class="flow-strip' + ((d.destinations || []).length ? "" : " flow-strip--loop") + '">' +
+    return '<div class="flow-strip' + ((d.destinations || []).length ? "" : " flow-strip--loop") +
+        (outside ? " flow-strip--engine-out" : "") + '">' +
         '<div class="flow-systems">' + systems + "</div>" +
         '<div class="flow-pipes">' + flowPipe(d.toPlatform, "in") + flowPipe(d.fromPlatform, "out") + "</div>" +
         '<div class="flow-cloud">' +
@@ -739,11 +745,13 @@
             (d.platform.services ? '<span class="flow-cloud-services">' + flowText(d.platform.services) + "</span>" : "") +
           "</p>" +
           '<div class="flow-cloud-inner">' +
-            flowBox(d.app, "flow-node") + FLOW_LINK + flowBox(d.engine, "flow-node") +
+            flowBox(d.app, "flow-node") + (outside ? "" : FLOW_LINK + flowBox(d.engine, "flow-node")) +
           "</div>" +
         "</div>" +
+        (outside ? '<div class="flow-engine-out">' + FLOW_LINK + flowBox(d.engine, "flow-node") + "</div>" : "") +
       "</div>";
   }
+  /* application-management-agents:END engine-out */
 
   /* The widget names the Oracle products in play, one registry for all nine
      products (`shared.oracleProducts`), so a system carries the same name and

@@ -104,6 +104,16 @@
     "oracle-database": '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"></ellipse><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"></path><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"></path>',
     "oracle-field-service": '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"></path>',
     "oracle-cx": '<rect x="3" y="4.5" width="18" height="15" rx="1.8"></rect><circle cx="9" cy="10.8" r="2.3"></circle><path d="M5.6 16.5a3.5 3.5 0 0 1 6.8 0M14.5 10h4M14.5 13.5h3"></path>',
+    /* application-management-agents:BEGIN icons (PROVENANCE §76) — four rows
+       of the Oracle products widget: Oracle Integration (two apps, an
+       exchange between them), CPQ (a price tag), Intelligent Advisor (a
+       decision with two outcomes) and Customer Data Management (a data
+       store and a customer). */
+    "oracle-integration": '<rect x="2.5" y="5" width="6" height="14" rx="1.5"></rect><rect x="15.5" y="5" width="6" height="14" rx="1.5"></rect><path d="M9.7 9.5h4.6M12.7 7.9l1.6 1.6-1.6 1.6M14.3 14.5H9.7M11.3 12.9l-1.6 1.6 1.6 1.6"></path>',
+    "oracle-cpq": '<path d="M12.6 3.6a2 2 0 0 0-1.4-.6H5a2 2 0 0 0-2 2v6.2a2 2 0 0 0 .6 1.4l8.2 8.2a2.4 2.4 0 0 0 3.4 0l5.6-5.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.8" cy="7.8" r="1.4"></circle>',
+    "oracle-rules": '<path d="M12 2.8 17.2 8 12 13.2 6.8 8z"></path><path d="M12 13.2v3.3M12 16.5H6.5v4.2M12 16.5h5.5v4.2"></path>',
+    "oracle-customer-data": '<ellipse cx="10" cy="5.5" rx="6.5" ry="2.5"></ellipse><path d="M3.5 5.5v11c0 1.4 2.9 2.5 6.5 2.5M16.5 5.5v4.3M3.5 11c0 1.4 2.9 2.5 6.5 2.5"></path><circle cx="17.5" cy="14" r="2.3"></circle><path d="M13.5 21a4 4 0 0 1 8 0"></path>',
+    /* application-management-agents:END icons */
     /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — the accelerator
        kind's chip, and the two Oracle services its widget adds. */
     "kind-accelerator": '<path d="M3.5 6.5v11l7.5-5.5z"></path><path d="M12 6.5v11l7.5-5.5z"></path><path d="M21 6v12"></path>',

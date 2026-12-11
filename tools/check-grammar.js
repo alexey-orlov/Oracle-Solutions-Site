@@ -42,10 +42,10 @@ var CFG = sandbox.window.SITE_CONFIG;
 
 /* How many solution-kind products the catalog holds; accelerators
    (`kind: "accelerator"`, PROVENANCE §74) are not counted. The exact count
-   (7 → 8 → 9 → 10 → 11 as products were added) only catches a product lost or
+   (7 → 8 → 9 → 10 → 11 → 12 as products were added) only catches a product lost or
    duplicated by an edit: no other rule reads it, and no layout or job group
    depends on it. Adding a solution raises this one number in the same change. */
-var EXPECTED_SOLUTION_PRODUCTS = 11;
+var EXPECTED_SOLUTION_PRODUCTS = 12;
 /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — a product's kind. A
    product with no `kind` is a solution and every rule below applies to it as
    before. An accelerator builds an Oracle platform in the customer's tenancy:
@@ -158,7 +158,8 @@ function productFacets(p) {
    Demo badge and the Artifacts filter read the walkthrough link (links.json
    `interactiveDemo` since round 12), not the video flag. */
 var DEMO_SLUGS = ["large-document-extraction", "workforce-optimization", "cross-system-erp-qa", "fleet-route-optimization", "repair-or-replace-decisions", "account-insights", "plan-vs-actual-investigation", "project-history-insights", "vehicle-exception-review",
-  /* ai-data-platform-accelerator (PROVENANCE §74) */ "ai-data-platform-accelerator"];
+  /* ai-data-platform-accelerator (PROVENANCE §74) */ "ai-data-platform-accelerator",
+  /* application-management-agents (PROVENANCE §76) */ "application-management-agents"];
 /* Round 4, T1: only these two carry the muted "in preparation" status line;
    every other product's state is told by its availability badges. */
 var UNPACKAGED = ["case-evidence-collection", "plan-vs-actual-investigation"];

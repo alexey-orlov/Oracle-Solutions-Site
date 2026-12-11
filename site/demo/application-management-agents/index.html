@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pack-spec" content="pack-spec sha256:dfcbe2f98b4a commit:19b805a">
+<title>Application management agents · Interactive walkthrough</title>
+<meta name="claude:search" content="A guided walkthrough on synthetic data: an apps team's morning at an invented car-subscription company. Agents read Oracle B2C Service, Oracle CPQ, Oracle Intelligent Advisor, Oracle Fusion Customer Data Management, Oracle Integration and the work board, trace a stuck request to its cause, draft the fixes with tests, and each change waits for its owner's approval. A light, clickable interface with a guided tour and a band of figures that follows every decision.">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="am-body">
+
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="Connected apps and approvers">
+    <div class="brand">
+      <span class="by">Brindle Drive · apps team</span>
+      <span class="name">Application management agents</span>
+    </div>
+    <div id="rail-apps">
+      <h2>Connected apps</h2>
+      <ul class="apps" id="apps"></ul>
+      <div class="guard" id="guard"></div>
+    </div>
+    <div id="rail-seats">
+      <h2>Who approves what</h2>
+      <div class="seats" id="seats"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <button type="button" class="tbtn menu-btn" id="rail-btn" data-act="rail" aria-controls="rail">Apps</button>
+      <span class="title">Application management agents</span>
+      <span class="pill">Simulated data</span>
+      <span class="spacer"></span>
+      <span class="tour-pill" id="tour-pill" hidden>Guided walkthrough</span>
+      <button type="button" class="tbtn tour-toggle" id="tour-toggle">Restart walkthrough</button>
+      <button type="button" class="tbtn" id="audit-btn" data-act="audit">Audit log <span class="count" id="audit-count">0</span></button>
+      <button type="button" class="tbtn" id="new-chat" data-act="new-chat">New chat</button>
+    </div>
+    <div id="band-slot"></div>
+    <div class="work">
+      <div class="thread" id="thread"><div class="thread-inner" id="thread-inner"></div></div>
+      <aside class="panel" id="panel" hidden></aside>
+    </div>
+    <div class="composer">
+      <form id="composer" autocomplete="off">
+        <textarea id="q" rows="1" placeholder="Ask about a ticket in the queue"></textarea>
+        <button type="submit" class="send" id="send" aria-label="Send">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+        </button>
+      </form>
+      <p class="hint" id="composer-hint"></p>
+    </div>
+  </main>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- welcome / end card -->
+<div class="modal gate" id="gate" hidden>
+  <div class="modal-card">
+    <h2 class="gate-title" id="gate-title">Application management agents</h2>
+    <p class="gate-body" id="gate-body">An apps team's morning queue at an invented car-subscription company. Ask the agents why a request is stuck, see the cause and the drafted fix, and decide each change as its owner.</p>
+    <p class="gate-steps" id="gate-steps">6 steps · about 2 minutes</p>
+    <div class="gate-actions">
+      <button class="btn primary" id="gate-start" type="button">Start the walkthrough</button>
+      <button class="btn ghost" id="gate-free" type="button">Explore on my own</button>
+    </div>
+    <div id="gate-try" hidden></div>
+    <p class="gate-note">Simulated data. No real company, customer or system.</p>
+  </div>
+</div>
+
+<!-- tour callout -->
+<div class="tour" id="tour" hidden>
+  <div class="tour-card">
+    <div class="tour-top">
+      <span class="tour-step" id="tour-step"></span>
+      <button class="tour-close" id="tour-skip" type="button" aria-label="Skip this step">Skip</button>
+    </div>
+    <strong class="tour-title" id="tour-title"></strong>
+    <p class="tour-body" id="tour-body"></p>
+    <div class="tour-progress" id="tour-progress"></div>
+    <button class="tour-next" id="tour-next" type="button" hidden>Next</button>
+  </div>
+</div>
+
+<script src="tour-engine.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

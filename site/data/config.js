@@ -43,6 +43,7 @@ window.SITE_CONFIG = {
     "fleet-route-optimization",
     "repair-or-replace-decisions",
     "vehicle-exception-review",
+    /* application-management-agents (PROVENANCE §76) */ "application-management-agents",
     /* The accelerator closes the list: it builds a platform, the solutions above run on one (PROVENANCE §74). */
     "ai-data-platform-accelerator"
   ],
@@ -121,6 +122,15 @@ window.SITE_CONFIG = {
       videoPoster: "assets/img/posters/vehicle-exception-review.jpg",
       successStoryUrl: ""
     },
+    /* application-management-agents:BEGIN — the poster is the walkthrough's
+       before → after screen (docs/ASSETS.md 1.6; PROVENANCE §76). */
+    "application-management-agents": {
+      marketplace: false,
+      marketplaceUrl: "",
+      videoPoster: "assets/img/posters/application-management-agents.jpg",
+      successStoryUrl: ""
+    },
+    /* application-management-agents:END */
     /* ai-data-platform-accelerator:BEGIN — the poster is the walkthrough's
        Before and after screen with the time tile opened (docs/ASSETS.md 1.6). */
     "ai-data-platform-accelerator": {

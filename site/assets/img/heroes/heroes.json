@@ -99,6 +99,13 @@
     "source": "SoftServe deck imagery",
     "credit": "SoftServe"
   },
+  "application-management-agents": {
+    "file": "heroes/application-management-agents.jpg",
+    "alt": "Thin folded plates standing in a row against a dark ground, light caught along each edge",
+    "focal": "65% 45%",
+    "source": "SoftServe deck imagery",
+    "credit": "SoftServe"
+  },
   "services": {
     "file": "heroes/services.jpg",
     "alt": "An engineer seen from behind at a wall of code on dark monitors in a low-lit workspace",

@@ -95,6 +95,15 @@ window.SITE_CONTENT = {
         "primavera-p6": { name: "Oracle Primavera P6 Enterprise Project Portfolio Management", group: "connected", icon: "industry-construction" },
         "aconex": { name: "Oracle Aconex", group: "connected", icon: "pattern-documents" },
         "primavera-unifier": { name: "Oracle Primavera Unifier", group: "connected", icon: "pattern-documents" },
+        /* application-management-agents:BEGIN registry (PROVENANCE §76) — the
+           gateway the agents reach the apps through, and the four apps they
+           read and change, named as the packaging catalog names them. */
+        "integration": { name: "Oracle Integration", group: "platform", icon: "oracle-integration" },
+        "b2c-service": { name: "Oracle B2C Service", group: "connected", icon: "oracle-cx" },
+        "cpq": { name: "Oracle Configure, Price, Quote (CPQ)", group: "connected", icon: "oracle-cpq" },
+        "intelligent-advisor": { name: "Oracle Intelligent Advisor", group: "connected", icon: "oracle-rules" },
+        "fusion-customer-data-management": { name: "Oracle Fusion Customer Data Management", group: "connected", icon: "oracle-customer-data" },
+        /* application-management-agents:END registry */
         /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — the spec's
            "OCI Generative AI" and "OCI Object Storage", spelled out in full
            as every registry name is. */
@@ -3446,6 +3455,277 @@ window.SITE_CONTENT = {
         advanced: "across business units / advanced"
       }
     },
+
+    /* application-management-agents:BEGIN entry (PROVENANCE §76) — words
+       and numbers from the pack spec (Oracle-Packaging-Skills packs/
+       application-management-agents/pack-spec.md); `technology.diagram`
+       as printed by the plugin's diagram_to_site.py --strip (0.2.46). */
+    {
+      slug: "application-management-agents",
+      name: "Application management agents",
+      contactPerson: "vlad-butenko",
+      headline: { accent: "Application management", rest: "agents" },
+      category: "deep-research",
+      categoryChip: "Deep research & investigation",
+      facet: "oci-nvidia",
+      oneLiner: "Business changes delivered sooner by the team that runs the customer-service and sales apps: agents trace each failure and draft the fix, tests and build tasks for approval.",
+      heroLine: "What broke, and what is the fix?",
+      badges: ["Customer-service and sales apps", "In the team's own AI tool", "A named approval per change"],
+      tags: ["Deep research & investigation", "OCI + NVIDIA NeMo"],
+      hero: {
+        image: {
+          file: "assets/img/heroes/application-management-agents.jpg",
+          alt: "Thin folded plates standing in a row against a dark ground, light caught along each edge",
+          focal: "65% 45%"
+        }
+      },
+      tile: {
+        outcomes: [
+          "Each failure comes back with its cause and the evidence behind it, source by source",
+          "Each request arrives as drafted build tasks and tests for the team to approve",
+          "Every change approved by a named person and logged against the ticket"
+        ]
+      },
+      overview: {
+        problemSolution: {
+          problem: {
+            headline: "Failures chased by hand keep business changes waiting",
+            text: "Engineers lose days checking each customer-service and sales app by hand for every failure. Vague requests come back as rework after release, and business changes arrive late and cost more."
+          },
+          solution: {
+            headline: "Approve the fix instead of hunting, deliver more changes",
+            text: "Agents in the team's own AI tool check every app and draft each fix or build task. Engineers review and approve, so the same team delivers more business changes, sooner."
+          }
+        },
+        metrics: [
+          {
+            key: "time-to-resolve",
+            title: "Time to resolve an incident",
+            kind: "estimated",
+            owner: "Head of customer applications",
+            figure: { prefix: "from", text: "days" },
+            visual: {
+              form: "baseline",
+              unit: "days",
+              direction: "down",
+              scale: { min: 0, max: 30 },
+              before: { value: 3, label: "days" }
+            },
+            line: "From an incident ticket's opening to its resolution."
+          },
+          {
+            key: "request-to-release",
+            title: "Turnaround from request to release",
+            kind: "estimated",
+            owner: "Apps delivery manager",
+            figure: { prefix: "from", text: "weeks" },
+            visual: {
+              form: "baseline",
+              unit: "weeks",
+              direction: "down",
+              scale: { min: 0, max: 26 },
+              before: { value: 4, label: "weeks" }
+            },
+            line: "From a business request accepted into the backlog to its release."
+          }
+        ],
+        features: [
+          "Work board items read and created, on Azure DevOps or Jira",
+          "Service records, quotes, rule decisions and customer records read",
+          "Failed request traced across the apps, with a source per claim",
+          "Similar past cases found, and a problem record when a cause recurs",
+          "Failed integration runs grouped by cause and marked safe to retry",
+          "Request turned into build tasks with acceptance criteria",
+          "Proposed changes, each with its reason and a test case",
+          "Named approval for every change, personal data masked, every step logged"
+        ],
+        industriesNote: "Any company where one team both runs and changes its customer-service and sales apps.",
+        steps: [
+          {
+            n: 1,
+            title: "Hand over the work",
+            text: "An engineer takes a ticket, a business change request or the overnight report of failed integration runs (transfers between the apps), sets its priority and hands it to the agents.",
+            shot: {
+              full: "assets/img/steps/application-management-agents-1.jpg",
+              alt: "The engineer's queue in the AI tool: a stuck service request selected, above a change request and the night's failed integration runs."
+            },
+            features: ["Work board items read and created, on Azure DevOps or Jira"]
+          },
+          {
+            n: 2,
+            title: "Trace it to the cause",
+            text: "The agents read the record and everything linked to it in each app, with personal data masked. They state the cause, a source for each claim and similar past cases.",
+            shot: {
+              full: "assets/img/steps/application-management-agents-2.jpg",
+              alt: "The answer for the stuck request: the cause stated first, then evidence from each app with its source, and two similar past tickets."
+            },
+            features: [
+              "Service records, quotes, rule decisions and customer records read",
+              "Failed request traced across the apps, with a source per claim",
+              "Similar past cases found, and a problem record when a cause recurs"
+            ]
+          },
+          {
+            n: 3,
+            title: "Draft the fix and tests",
+            text: "The agents draft what fixes the cause or delivers the request: proposed changes with their reasons, build tasks (user stories with acceptance criteria) and a test case for each.",
+            shot: {
+              full: "assets/img/steps/application-management-agents-3.jpg",
+              alt: "Drafted changes, each with its reason and test case, beside the build tasks for the cause: three tasks with acceptance criteria, one waiting for the product owner's answer."
+            },
+            features: [
+              "Failed integration runs grouped by cause and marked safe to retry",
+              "Request turned into build tasks with acceptance criteria",
+              "Proposed changes, each with its reason and a test case"
+            ]
+          },
+          {
+            n: 4,
+            title: "Approve, apply and record",
+            text: "Each change waits for the named person whose role owns it. Once approved, it is applied on a test site or through the team's release, and every step is logged.",
+            shot: {
+              full: "assets/img/steps/application-management-agents-4.jpg",
+              alt: "One change awaiting approval: what it does, whether it can be undone, the approver's name and its log entry."
+            },
+            features: ["Named approval for every change, personal data masked, every step logged"]
+          }
+        ],
+        industryCases: [
+          {
+            industry: "utilities",
+            label: "Utilities",
+            image: "assets/img/industries/utilities.jpg",
+            problem: "At an energy network, an energy supplier or a water company, the apps team chases each stuck customer request through the service, quoting and customer-data apps by hand, while storms and outages flood the queue. Causes get fixed after the complaints arrive.",
+            solution: "Agents trace each stuck request to its cause across the apps and draft the fix, while customers who need priority support stay hidden from the AI tool. The data steward (the person who owns customer data) approves each merge of customer records. The team approves the fix and clears the cause before the next outage peak."
+          },
+          {
+            industry: "public-sector",
+            label: "Public sector",
+            image: "assets/img/industries/public-sector.jpg",
+            problem: "A benefits, tax or local-government agency answers citizens from eligibility rules written from legislation. When an answer comes out wrong, its apps team traces it rule by rule through the service and rules apps by hand, and policy changes reach the rules late.",
+            solution: "Agents trace each wrong outcome to the rule and the record behind it, and draft the rule change with its tests for the policy owner to approve. Each change is dated to the policy start, so the rules change when the policy does."
+          },
+          {
+            industry: "telecom",
+            label: "Telecom & cable",
+            image: "assets/img/industries/telecom.jpg",
+            problem: "An operator's apps team starts each day sifting the night's failed orders by hand, while customers wait on orders that never reached billing. Frequent price changes come back as rework.",
+            solution: "The team starts on failures already sorted by cause, each with the orders waiting on it and a fix to approve. The billing system, outside these apps, is read as evidence and never changed. Every price change arrives with its tests, so less of it comes back as rework."
+          },
+          {
+            industry: "financial-services",
+            label: "Financial services",
+            image: "assets/img/industries/financial-services.jpg",
+            problem: "An insurer's or a bank's apps team must explain why a quote failed or a complaint case stalled, to the customer and to the regulator. It rebuilds the answer app by app while the complaint deadline runs.",
+            solution: "Agents explain each failed quote or stalled complaint source by source and draft the fix, with health and financial details masked before the AI tool sees them. Each change waits for the approvers the firm names, never the person who made it, and every step is logged for the regulator's questions."
+          }
+        ],
+        scope: {
+          in: [
+            "Exported data in a test environment, kept apart from live systems",
+            "Personal data masked in records and free text before it reaches the AI tool",
+            "Investigation, cause and pattern on the team's own recent cases",
+            "Drafted fixes, build tasks and test cases, each for a named person to approve",
+            "Failed integration runs marked safe to retry or not, with the reason",
+            "A baseline and a measured result on the team's own work"
+          ],
+          out: [
+            "Live connectors to the apps and approved writes, delivered at Integration",
+            "Retries of failed integration runs, after a duplicate check, delivered at Integration",
+            "Customer-record merges, as requests for the data steward, delivered at Integration",
+            "Approval routing by role, delivered at Integration",
+            "The quarterly Oracle update check and alert-started investigations, delivered at Scaling",
+            "Agents for business users, and the logging and first routing of tickets"
+          ]
+        },
+        caseStudy: null
+      },
+      technology: {
+        line: "Every change waits for a named person's approval; every read and write is logged against that person and the ticket.",
+        oracle: [
+          { id: "oci", role: "Connectors, access, audit log" },
+          { id: "integration", role: "Gateway and failed runs" },
+          { id: "b2c-service", role: "Requests read, notes written" },
+          { id: "cpq", role: "Quotes and pricing rules" },
+          { id: "intelligent-advisor", role: "Eligibility rule decisions" },
+          { id: "fusion-customer-data-management", role: "Customer records, merge requests" }
+        ],
+        diagram: {
+          "source": {
+            "name": "Azure DevOps or Jira",
+            "note": "Oracle B2C Service, Oracle Integration, Oracle CPQ, Oracle Intelligent Advisor and Customer Data Management"
+          },
+          "destinations": [],
+          "toPlatform": "tickets, past cases",
+          "fromPlatform": "tasks, notes, retries of failed runs, re-priced quotes, merge requests",
+          "platform": {
+            "label": "Oracle Cloud Infrastructure",
+            "services": "Oracle Integration, Identity and Access Management, Object Storage"
+          },
+          "app": {
+            "name": "Application management agents by SoftServe",
+            "note": "traces failures and drafts each change for approval"
+          },
+          "engine": {
+            "name": "Oracle AI Agent Studio for Fusion Applications · Microsoft Copilot · OpenAI Codex",
+            "note": "whichever one the company already licenses",
+            "outside": true
+          }
+        }
+      },
+      delivery: {
+        povDuration: "5 weeks",
+        scope: [
+          "Tested on the team's past tickets, from exported data in a test environment.",
+          "Read-only connectors to the apps through Oracle Integration, test sites first; approved changes written one at a time.",
+          "More teams and apps; each quarterly Oracle update checked on the test site; investigations started by failure alerts."
+        ],
+        rows: [
+          {
+            area: "Connectors to the apps",
+            cells: [
+              { mark: "partial", text: "Exports from the team's apps and work board (Azure DevOps or Jira), with live systems untouched" },
+              { mark: "included", text: "Read-only connectors, test sites then production, through Oracle Integration" },
+              { mark: "advanced", text: "More apps on the same connectors" }
+            ]
+          },
+          {
+            area: "Investigation",
+            cells: [
+              { mark: "included", text: "Cause, evidence and past cases on the team's own recent cases" },
+              { mark: "included", text: "The same on live reads of the apps" },
+              { mark: "advanced", text: "Investigations started by a failure alert" }
+            ]
+          },
+          {
+            area: "Change drafting",
+            cells: [
+              { mark: "partial", text: "Fixes, build tasks and test cases drafted; retries of failed integration runs (transfers between the apps) recommended only" },
+              { mark: "included", text: "Custom code and business-rule changes drafted too" },
+              { mark: "advanced", text: "The quarterly Oracle update checked on the test site" }
+            ]
+          },
+          {
+            area: "Approvals and guardrails",
+            cells: [
+              { mark: "partial", text: "A named approval per draft, personal data masked, a log of each step" },
+              { mark: "included", text: "Approval routed by role; retries checked so no record is sent twice; customer-record merges sent to the customer-data owner (data steward); every step logged" },
+              { mark: "advanced", text: "The same approval rules for every team" }
+            ]
+          },
+          {
+            area: "Agent setup and adoption",
+            cells: [
+              { mark: "included", text: "The team's own AI tool (Microsoft Copilot, OpenAI Codex or Oracle AI Agent Studio for Fusion Applications); baseline, training and measurement" },
+              { mark: "included", text: "Agent instructions and connectors handed to the team's own AI champion" },
+              { mark: "advanced", text: "More teams, each against its own baseline" }
+            ]
+          }
+        ],
+        advanced: "advanced"
+      }
+    },
+    /* application-management-agents:END entry */
 
     /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — the site's
        first accelerator (shared.productKinds.accelerator). Words and numbers

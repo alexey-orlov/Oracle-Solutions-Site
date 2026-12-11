@@ -68,6 +68,12 @@
       "group": "Video & image intelligence"
     },
     {
+      "slug": "application-management-agents",
+      "name": "Application management agents",
+      "oneLiner": "Business changes delivered sooner by the team that runs the customer-service and sales apps: agents trace each failure and draft the fix, tests and build tasks for approval.",
+      "group": "Deep research & investigation"
+    },
+    {
       "slug": "ai-data-platform-accelerator",
       "name": "AI Data Platform accelerator",
       "oneLiner": "A ready Oracle AI Data Platform in the customer's own OCI tenancy in under an hour: one form and one unattended run instead of about a working day of console setup.",

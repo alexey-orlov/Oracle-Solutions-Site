@@ -2692,6 +2692,24 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
   .flow-link { transform: rotate(90deg); }
 }
 
+/* application-management-agents:BEGIN engine-out (PROVENANCE §76) — an
+   engine the company brings sits under the cloud, outside it, its link to
+   the app turned upright; the systems, pipes and cloud keep the first row. */
+.flow-strip--engine-out .flow-systems,
+.flow-strip--engine-out .flow-pipes,
+.flow-strip--engine-out .flow-cloud { grid-row: 1; }
+.flow-engine-out { grid-column: 3; grid-row: 2; display: flex; flex-direction: column; align-items: stretch; padding-inline: 1rem; }
+.flow-engine-out .flow-link { transform: rotate(90deg); margin-block: .625rem; }
+.flow-engine-out .flow-node { flex: none; }
+@media (max-width: 719px) {
+  .flow-strip--engine-out .flow-systems,
+  .flow-strip--engine-out .flow-pipes,
+  .flow-strip--engine-out .flow-cloud,
+  .flow-engine-out { grid-row: auto; grid-column: auto; }
+  .flow-engine-out { margin-top: -.625rem; }
+}
+/* application-management-agents:END engine-out */
+
 /* The Oracle products widget: white on the Overview widget's hairline, the
    name and its role beside one glyph in the theme's icon well. */
 .op-widget {
