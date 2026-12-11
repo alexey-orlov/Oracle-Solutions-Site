@@ -548,7 +548,7 @@ Exact commands are in HANDOFF §4.
   - **a link from outside cannot carry an industry to the claude.ai page:** the artifact drops the route and opens the home page (*a public host*, above); inside the page `?ind=` works, and a link carries it once the site has a host of its own;
   - **decided by Claude, for Alex to overturn:** one industry list with each site showing its part, so nothing was added to the Physical AI site's menu; the practice's *also applies* cells counted as applicable; several ticks at once; the products with their own use case for the ticked industry listed first; the rail scrolling inside itself; the row of chips under the search box;
   - **the packaging plugin's listing skill** does not write a product's `facets.productIndustries` row yet, so the checker fails the next new listing until the row is added by hand or the skill learns it (Oracle-Packaging-Skills);
-  - **the Physical AI site's docs** do not point at `docs/INDUSTRIES.md` yet: its folder belongs to another session, which was sent a note;
+  - **the Physical AI site's `docs/START-HERE.md` points at `docs/INDUSTRIES.md`** since 2026-12-11, added by that site's own session after a note from this one; nothing in its folder was changed from here;
   - **Defense & security has no photograph,** which the first tab or case study to use it needs;
   - **the customization by industry** is on paper only: the questions for Alex are in `docs/INDUSTRY-CUSTOMIZATION.md` §6.
 - **Inputs Alex supplies (HANDOFF §7):** demo videos and posters, Marketplace URLs, success stories, kit document links (in `links.json`), hosting subdomain, customer-name approvals, image rights.
