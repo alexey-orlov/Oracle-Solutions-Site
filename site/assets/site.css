@@ -1327,6 +1327,43 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 .checkline:has(input:checked) { color: var(--text); font-weight: 500; }
 .checkline:has(input:checked) .rail-option-count { color: var(--action-pressed); }
 
+/* Round 33 (PROVENANCE §78): the Industry group, one checkbox per industry.
+   Sixteen rows sit closer than the two Artifacts rows. Beside the grid the
+   group's name is a plain label over the list; where the rail stacks over
+   the grid (up to 720 px) the name is the button that opens the list, with
+   the number of ticked industries beside it while the list is shut. */
+.rail-checks--list { gap: .125rem; }
+.rail-fold {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rail-fold .rail-label { flex: 1; min-width: 0; }
+.rail-fold-picked { font-size: var(--fs-xs); color: var(--action-pressed); }
+.rail-fold .icon { flex: none; width: .875rem; height: .875rem; color: var(--text-dim); transform: rotate(90deg); transition: transform var(--t-base) var(--ease); }
+.rail-fold[aria-expanded="true"] .icon { transform: rotate(-90deg); }
+.rail-fold:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .rail-checks--list .checkline { padding-block: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-fold .icon { transition: none; }
+}
+
+/* A rail taller than the window scrolls with the page, so its foot is never
+   cut off; pages/products.js measures it on mount, on resize and after each
+   change, as the product page measures its numbers widget. */
+.rail.is-tall { position: static; }
+
 .field { display: flex; flex-direction: column; gap: .5rem; }
 .field-label { font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: var(--text-dim); }
 .field-error { font-size: var(--fs-xs); color: var(--danger); }

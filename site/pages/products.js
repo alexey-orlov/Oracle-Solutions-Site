@@ -3,17 +3,54 @@
 
   window.PAGES = window.PAGES || {};
 
-  var EMPTY = { tech: "", cat: "", demo: false, mp: false, q: "" };
+  /* A row of facets.productIndustries that holds this key marks a product
+     built for every industry, so it answers each one. */
+  var EVERY = "cross-industry";
 
-  var state = Object.assign({}, EMPTY);
+  /* A fresh object each time: `ind` is a list, and one shared list would
+     carry a tick from one visit of the page into the next. */
+  function emptyState() {
+    return { tech: "", cat: "", ind: [], demo: false, mp: false, q: "" };
+  }
 
+  var state = emptyState();
+
+  /* Where the rail stacks over the grid (up to 720 px) the Industry group
+     folds under its own name and opens when asked: sixteen rows above the
+     first product are a screen of scrolling nobody asked for. */
+  var foldOpen = false;
+
+  function isCompact() {
+    return !!(window.matchMedia && window.matchMedia("(max-width: 720px)").matches);
+  }
+
+  function industryIds() {
+    return window.SITE_CONTENT.facets.industries || [];
+  }
+
+  /* The industries a product is listed under. facets.productIndustries is
+     the one source (PROVENANCE §78). */
+  function productIndustries(product) {
+    return (window.SITE_CONTENT.facets.productIndustries || {})[product.slug] || [];
+  }
+
+  function inIndustry(product, id) {
+    var list = productIndustries(product);
+    return list.indexOf(EVERY) >= 0 || list.indexOf(id) >= 0;
+  }
+
+  /* `ind` names one industry or several, comma-separated, in the address
+     and as a list here, always in the rail's own order; an id the site does
+     not know is dropped. */
   function readState(query) {
     var q = query || {};
+    var asked = typeof q.ind === "string" ? q.ind.split(",") : [];
     var techIds = window.SITE_CONTENT.facets.technology.map(function (f) { return f.id; });
     var catIds = window.SITE_CONTENT.facets.categories.map(function (c) { return c.id; });
     state = {
       tech: techIds.indexOf(q.tech) >= 0 ? q.tech : "",
       cat: catIds.indexOf(q.cat) >= 0 ? q.cat : "",
+      ind: industryIds().filter(function (id) { return asked.indexOf(id) >= 0; }),
       demo: q.demo === "1",
       mp: q.mp === "1",
       q: typeof q.q === "string" ? q.q : ""
@@ -24,6 +61,7 @@
     var parts = [];
     if (state.tech) parts.push("tech=" + encodeURIComponent(state.tech));
     if (state.cat) parts.push("cat=" + encodeURIComponent(state.cat));
+    if (state.ind.length) parts.push("ind=" + state.ind.map(encodeURIComponent).join(","));
     if (state.demo) parts.push("demo=1");
     if (state.mp) parts.push("mp=1");
     if (state.q) parts.push("q=" + encodeURIComponent(state.q));
@@ -65,8 +103,17 @@
       /* The one-liner sells the business value and names no engine (2026-09-29),
          so a seller who searches "cuOpt" or "AI-Q" finds it in the Technology
          tab's words: the strip's boxes, its line and the Oracle products. */
-      techWords(product)
+      techWords(product),
+      /* Typing an industry's name returns what ticking its box returns. */
+      industryWords(product)
     ].join(" ").toLowerCase();
+  }
+
+  function industryWords(product) {
+    var UI = window.UI;
+    var list = productIndustries(product);
+    return (list.indexOf(EVERY) >= 0 ? industryIds().concat(EVERY) : list)
+      .map(UI.industryLabel).join(" ");
   }
 
   function techWords(product) {
@@ -85,6 +132,10 @@
     /* A product on two platforms answers both filters. */
     if (filters.tech && window.UI.productFacets(product).indexOf(filters.tech) === -1) return false;
     if (filters.cat && product.category !== filters.cat) return false;
+    /* Ticked industries add up: a product answers if it is listed under any
+       one of them. */
+    if (filters.ind && filters.ind.length &&
+        !filters.ind.some(function (id) { return inIndustry(product, id); })) return false;
     if (filters.demo && !hasFlag(product, "demo")) return false;
     if (filters.mp && !hasFlag(product, "marketplace")) return false;
     if (filters.q) {
@@ -99,6 +150,18 @@
     return window.UI.orderedProducts().filter(function (product) {
       return matches(product, filters);
     });
+  }
+
+  /* With an industry ticked, the products whose own Use cases tab tells that
+     industry's case come first; each part keeps the catalog's order. */
+  function byFit(list) {
+    if (!state.ind.length) return list;
+    function told(product) {
+      return ((product.overview || {}).industryCases || []).some(function (item) {
+        return state.ind.indexOf(item.industry) >= 0;
+      });
+    }
+    return list.filter(told).concat(list.filter(function (product) { return !told(product); }));
   }
 
   /* Round 18 (Alex): the way out of the catalog is its last tile, not a band
@@ -134,19 +197,19 @@
   function matchesHtml() {
     var UI = window.UI;
     var C = window.SITE_CONTENT;
-    var list = filtered();
+    var list = byFit(filtered());
     if (list.length) {
       return list.map(function (product, index) {
         return UI.productTile(product, { eager: index < 2 });
       }).join("");
     }
-    if (state.tech && !state.cat && !state.demo && !state.mp && !state.q) {
+    if (state.tech && !state.cat && !state.ind.length && !state.demo && !state.mp && !state.q) {
       return UI.empty(UI.facetLabel(state.tech).emptyState);
     }
     /* Round 9: a group tile on the home page links straight here, so a group
        whose products are all still engagements has to answer for itself —
        the same branch the platform facets take, in the group's own words. */
-    if (state.cat && !state.tech && !state.demo && !state.mp && !state.q) {
+    if (state.cat && !state.tech && !state.ind.length && !state.demo && !state.mp && !state.q) {
       var category = C.facets.categories.filter(function (item) {
         return item.id === state.cat;
       })[0];
@@ -200,6 +263,49 @@
       "</label>";
   }
 
+  /* Round 33 (PROVENANCE §78): one checkbox per industry, counted the way the
+     Artifacts boxes are. The number is what this box alone would return with
+     the other groups as they stand; zero prints no number, and a box that can
+     only return nothing is disabled unless a saved link ticked it. */
+  function industryCheck(id) {
+    var UI = window.UI;
+    var on = state.ind.indexOf(id) >= 0;
+    var count = filtered({ ind: [id] }).length;
+    var dead = count === 0 && !on;
+    return '<label class="checkline' + (dead ? " is-empty" : "") + '">' +
+      '<input type="checkbox" data-ind="' + UI.esc(id) + '"' +
+        (on ? " checked" : "") + (dead ? " disabled" : "") + ">" +
+      '<span class="rail-option-label">' + UI.esc(UI.industryLabel(id)) + "</span>" +
+      (count ? '<span class="rail-option-count nums">' + UI.esc(count) + "</span>" : "") +
+      "</label>";
+  }
+
+  /* The Industry group, third in the rail: after the two groups a link from
+     the home page can arrive on, so the option such a link selected still
+     shows in the first screen. Beside the grid its name is a plain label over
+     the list. Where the rail stacks, the name is the button that opens the
+     list, and it says how many industries are ticked while the list is shut. */
+  function industryGroup() {
+    var UI = window.UI;
+    var F = window.SITE_CONTENT.facets;
+    var compact = isCompact();
+    var name = '<span class="rail-label" id="facet-ind-label">' + UI.esc(F.industryLabel) + "</span>";
+    var picked = state.ind.length
+      ? '<span class="rail-fold-picked">' +
+          UI.esc(String(F.industryPicked || "").replace("{n}", String(state.ind.length))) + "</span>"
+      : "";
+    var head = compact
+      ? '<button class="rail-fold" type="button" id="facet-ind-fold" aria-controls="facet-ind-list"' +
+          ' aria-expanded="' + (foldOpen ? "true" : "false") + '">' + name + picked + UI.icon("chevron") + "</button>"
+      : '<p class="rail-label" id="facet-ind-label">' + UI.esc(F.industryLabel) + "</p>";
+    return '<div class="rail-group">' + head +
+        '<div class="rail-checks rail-checks--list" id="facet-ind-list" role="group" aria-labelledby="facet-ind-label"' +
+          (compact && !foldOpen ? " hidden" : "") + ">" +
+          industryIds().map(industryCheck).join("") +
+        "</div>" +
+      "</div>";
+  }
+
   function railHtml() {
     var UI = window.UI;
     var C = window.SITE_CONTENT;
@@ -241,6 +347,7 @@
         '<p class="rail-label" id="facet-cat-label">' + UI.esc(C.facets.categoryLabel) + "</p>" +
         '<div class="rail-options" role="radiogroup" aria-labelledby="facet-cat-label">' + cats + "</div>" +
       "</div>" +
+      industryGroup() +
       '<div class="rail-group">' +
         '<p class="rail-label" id="facet-avail-label">' + UI.esc(C.facets.availability.label) + "</p>" +
         '<div class="rail-checks" role="group" aria-labelledby="facet-avail-label">' +
@@ -254,7 +361,7 @@
   }
 
   function isFiltered() {
-    return !!(state.tech || state.cat || state.demo || state.mp || state.q.trim());
+    return !!(state.tech || state.cat || state.ind.length || state.demo || state.mp || state.q.trim());
   }
 
   /* The line reports what a filter returned, not how big the catalog is, so
@@ -341,12 +448,43 @@
     }, 0);
   }
 
+  /* Beside the grid the rail stays in view while it fits the window; a rail
+     taller than the window scrolls with the page, so its foot is never cut
+     off (the product page's numbers widget does the same). Where the window
+     crosses 720 px the Industry group changes between a list and a fold, so
+     the rail is drawn again. One listener for the page's lifetime. */
+  var railEl = null;
+  var railCompact = false;
+
+  function measureRail() {
+    if (!railEl || !railEl.isConnected) return;
+    railEl.classList.remove("is-tall");
+    var style = window.getComputedStyle(railEl);
+    if (style.position !== "sticky") return;
+    var top = parseFloat(style.top) || 0;
+    railEl.classList.toggle("is-tall", top + railEl.offsetHeight + 16 > window.innerHeight);
+  }
+
+  window.addEventListener("resize", function () {
+    if (!railEl || !railEl.isConnected) return;
+    if (railCompact !== isCompact()) {
+      railCompact = isCompact();
+      railEl.innerHTML = railHtml();
+    }
+    measureRail();
+  });
+
   products.mount = function (params, root) {
     var rail = root.querySelector("#facet-rail");
     var results = root.querySelector("#product-results");
     var count = root.querySelector("#results-count");
     var search = root.querySelector("#product-search");
     if (!rail || !results) return;
+
+    railEl = rail;
+    railCompact = isCompact();
+    measureRail();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureRail);
 
     function sync(keepFocus) {
       var active = keepFocus ? document.activeElement : null;
@@ -364,6 +502,7 @@
         try { window.history.replaceState(null, "", hashForState()); } catch (error) { }
       }
       revealNow(results);
+      measureRail();
     }
 
     rail.addEventListener("click", function (event) {
@@ -374,14 +513,36 @@
         sync(true);
         return;
       }
+      if (event.target.closest("#facet-ind-fold")) {
+        foldOpen = !foldOpen;
+        rail.innerHTML = railHtml();
+        var fold = rail.querySelector("#facet-ind-fold");
+        if (fold) fold.focus();
+        return;
+      }
       if (event.target.closest("#facet-clear")) {
-        state = Object.assign({}, EMPTY);
+        state = emptyState();
         if (search) search.value = "";
         sync(false);
       }
     });
 
     rail.addEventListener("change", function (event) {
+      var ind = event.target.getAttribute && event.target.getAttribute("data-ind");
+      if (ind) {
+        /* The list stays in the rail's order whatever order the boxes were
+           ticked in, so one selection has one address. Exactly one ticked
+           industry is the form a visitor's own industry would take
+           (docs/INDUSTRY-CUSTOMIZATION.md); nothing reads that yet. */
+        var ticked = event.target.checked;
+        state.ind = industryIds().filter(function (id) {
+          return id === ind ? ticked : state.ind.indexOf(id) >= 0;
+        });
+        sync(false);
+        var again = rail.querySelector('[data-ind="' + ind + '"]');
+        if (again && !again.disabled) again.focus();
+        return;
+      }
       var key = event.target.getAttribute && event.target.getAttribute("data-avail");
       if (!key) return;
       state[key] = event.target.checked;
