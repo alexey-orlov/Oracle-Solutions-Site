@@ -112,9 +112,8 @@ catalog holds today, and the rules are the same for both groups:
 - **A zero-count option is disabled and prints no number.** That is what answers
   §18.9's objection to a `0` beside an Oracle product name on a page an account
   executive opens live: the option keeps the rail's shape, and the score is simply
-  not printed. Today the disabled options are *Transaction & process execution*
-  and *Video & image intelligence*; *AI Data Platform* has returned the two Q&A
-  products since 2026-09-29.
+  not printed. Today the one disabled option is *Transaction & process execution*;
+  *AI Data Platform* has returned the two Q&A products since 2026-09-29.
 - **A product on two platforms counts under both** (2026-09-29): the platform
   options are filters, not a partition, so their numbers may sum past the catalog.
 - **The exception is the option a deep link arrived on.** `#/products?tech=<id>`
@@ -131,7 +130,30 @@ catalog holds today, and the rules are the same for both groups:
   The element stays in the DOM either way, because it is the `aria-live` region
   that announces the next change. **Neither rail ever prints a total.**
 
-The third group, **Artifacts** (*Interactive demo* · *Oracle Marketplace*), keeps
+**The third group, Industry, is a list of checkboxes** (round 33, PROVENANCE §78).
+It reads `facets.industries`: the sixteen sectors of the industry registry
+(`docs/INDUSTRIES.md`) in the alphabetical order of their names, with no *All*
+option.
+
+- **Several can be ticked, and a product shows when it answers any of them.** A
+  client can sit in two sectors (a carmaker is *Automotive* and *Manufacturing*),
+  so the ticks join by *or*; the other three groups still narrow the result.
+- **A product answers an industry through `facets.productIndustries`,** the one
+  table, and through nothing else. A row of `["cross-industry"]` answers them all.
+- **A box prints what it alone would return** with the other groups as they
+  stand; one that would return nothing is disabled and prints no number, unless
+  a link ticked it.
+- **The ticks are in the address,** `#/products?ind=energy,utilities`, ids in the
+  rail's order; an id the registry does not hold is dropped. An industry's name
+  typed in the search box matches its products.
+- **With an industry ticked, the products whose own Use cases tab covers it come
+  first,** each part in the catalog's order: whoever opens one finds their
+  industry on the page.
+- **Up to 720 px,** where the rail stacks over the grid, the list folds under the
+  group's name, a button with a chevron, shut by default. Shut, it names the
+  ticked industries beside the chevron, as a closed select shows its value.
+
+The last group, **Artifacts** (*Interactive demo* · *Oracle Marketplace*), keeps
 its round-4 behaviour and is unchanged by this: both checkboxes always render with
 their faceted counts, and a zero-count box renders disabled rather than absent.
 They are two named capabilities — the group's shape is the site's answer to *"can I
@@ -144,6 +166,18 @@ rail no longer shows.
 **The search box opens the results bar** (§54): it sits over the grid it filters,
 with the results line at the bar's right. Up to 720 px, where the rail stacks over
 the grid, the bar is lifted above the rail, so the search box still comes first.
+
+**The filters that are on stand in a row under the search box** (round 33): one
+selected filter chip each (`.chip--filter`, pressed), in the rail's order, with a
+cross; a click takes that filter off. The row closes the results bar, after the
+count, so neither the box nor the count moves when a filter goes on, and it takes
+no room while nothing is filtered. The search text is not repeated in it.
+
+**The rail stays pinned beside the grid and scrolls inside itself** (round 33).
+With four groups it is taller than most windows, so it is capped to the window's
+height; a fade at its foot says more is below, and one at its head that it has
+been scrolled. A rail that scrolled away with the page left an empty column
+beside the lower rows of tiles and put the filters out of reach.
 
 ### 1.4 The Products page's head — softserveinc.com's About Us hero (§54)
 
@@ -443,7 +477,7 @@ Retired with round 22: the promise line, the three pillars (whose `.pillar` clas
 
 ## 5. The fixed industry icon set
 
-Sixteen keys. **No product may invent a seventeenth.** A new industry is added here first, with its icon, before any product references it.
+Seventeen keys: sixteen sectors and `cross-industry`. `docs/INDUSTRIES.md` is the list's home: what each name means, how the list relates to the Physical AI site's, and the steps to change it. **No product may invent another.** A new industry is added there and here first, with its icon, before any product references it; the checker fails a key with no icon.
 
 | Key | Display label |
 |---|---|
@@ -460,8 +494,9 @@ Sixteen keys. **No product may invent a seventeenth.** A new industry is added h
 | `automotive` | Automotive |
 | `life-sciences` | Pharma & life sciences |
 | `professional-services` | Professional services |
-| `construction` | Construction |
+| `construction` | Construction & engineering |
 | `travel-transport` | Travel & transport |
+| `defense-security` | Defense & security |
 | `cross-industry` | Every industry |
 
 `cross-industry` is reserved: it means "no vertical list exists because the constraint is the system landscape, not the sector", and it always ships with an `industriesNote` that says so.
@@ -482,11 +517,11 @@ Sixteen keys. **No product may invent a seventeenth.** A new industry is added h
 
 The two Lakehouse products are the one place the two columns differ, and deliberately. `cross-industry` stays their only chip because the honest claim is that the constraint is the system landscape, not the sector; the vertical tabs beside it illustrate that claim on concrete estates named in the source material, and each of them leads with the `cross-industry` tab so the framing is read first.
 
-Three keys — `energy`, `automotive`, `life-sciences` — are declared and currently unused. They exist because the source decks name adjacent verticals; do not delete them to tidy up.
+One key, `defense-security`, is declared and on no tab (round 33): it stands in the catalog's Industry filter (§1.3), which draws neither an icon nor a photograph. Do not delete it to tidy up. The table above is the record of round 10; today's tabs are in `content.js`, and every other key is on at least one.
 
 ### Industry imagery
 
-Each key used by any `industryCases[]` entry needs one treated photograph at `assets/img/industries/<key>.jpg`. The file is keyed by industry, **not** by product, so one image serves every product whose tabs include it. Thirteen are in use today: `logistics`, `financial-services`, `manufacturing`, `professional-services`, `public-sector`, `construction`, `travel-transport`, `insurance`, `utilities`, `telecom`, `healthcare`, `retail`, `cross-industry`.
+Each key used by any `industryCases[]` entry needs one treated photograph at `assets/img/industries/<key>.jpg`. The file is keyed by industry, **not** by product, so one image serves every product whose tabs include it. All sixteen keys that a tab uses have their file. `defense-security` has none, and needs one before a tab or a case study uses it.
 
 ---
 
@@ -536,6 +571,7 @@ audit: '<rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9
 "industry-professional-services": '<rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5.2A2.2 2.2 0 0 1 11.2 3h1.6A2.2 2.2 0 0 1 15 5.2V7M3 12.5h18"></path>',
 "industry-construction": '<path d="M4 16a8 8 0 0 1 16 0"></path><path d="M9.5 16V8.5a2.5 2.5 0 0 1 5 0V16"></path><rect x="2.5" y="16" width="19" height="3.5" rx="1.5"></rect>',
 "industry-travel-transport": '<path d="M21 3 3 10.5l7 2.8L12.8 21z"></path><path d="m10 13.3 11-10.3"></path>',
+"industry-defense-security": '<path d="m5 10 7-4.5 7 4.5"></path><path d="m5 14.5 7-4.5 7 4.5"></path><path d="m5 19 7-4.5 7 4.5"></path>',
 "industry-cross-industry": '<circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.4 3.6 8.5S14.4 18 12 20.5C9.6 18 8.4 15.1 8.4 12S9.6 6 12 3.5Z"></path>',
 ```
 
@@ -592,7 +628,7 @@ Every product object must satisfy all of the following. `tools/check-grammar.js`
 | `overview.metricsNote`, `overview.roi` | **absent** — retired in round 20 (Alex: no footnotes, no method notes); the checker fails either if it returns |
 | `overview.features` | 6–8 strings, each ≤ 12 words; kept in the data, not rendered since round 20 |
 | `overview.steps` | 3–5 `{ n, title ≤ 26 chars, text ≤ 30 words, shot { full, alt }, features }`; `n === index + 1`; `shot.full` is `assets/img/steps/<slug>-<n>.jpg`, present; `image`, and since round 21 `shot.zoom`, `shot.region` and `shot.anchor`, are retired and fail by name |
-| `overview.industryCases` | 3–6 `{ industry, label, image, problem, solution }`; `industry` in the set of 16 and unique; `label` matches `shared.industryLabels[industry]`; `image` is `assets/img/industries/<key>.<ext>`; `problem` and `solution` are 2–3 sentences each |
+| `overview.industryCases` | 3–6 `{ industry, label, image, problem, solution }`; `industry` in the industry registry and unique; `label` matches `shared.industryLabels[industry]`; `image` is `assets/img/industries/<key>.<ext>`; `problem` and `solution` are 2–3 sentences each |
 | `overview.sideFacts` | **absent** — the At-a-glance card was removed; the checker fails if it returns |
 | `overview.featuresDetail`, `overview.featuresNote`, `overview.moreDetail` | **absent** — the More detail block was removed in round 20; the checker fails each if it returns |
 | `overview.industries` | **absent** — superseded by `industryCases` |

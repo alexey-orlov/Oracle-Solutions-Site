@@ -178,8 +178,10 @@ A walkthrough frame shows the whole screen, so everything on it must be syntheti
 
 ## 2. Industry images — `assets/img/industries/`
 
-One file per key in the fixed set of sixteen (VISUAL-GRAMMAR §5), 1200 × 750
-JPEG, q86, ≤ 180 KB. Each renders on the product pages' Use cases tab and, since
+One file per industry key that a Use cases tab or a case study uses (VISUAL-GRAMMAR
+§5), sixteen today, 1200 × 750 JPEG, q86, ≤ 180 KB. `defense-security`, which only
+the catalog's Industry filter uses, has none yet; the first tab or case study to
+use it needs one. Each renders on the product pages' Use cases tab and, since
 round 11, as the 16:9 photo band of the home page's case cards: the card derives the
 file from its `industry` — `manufacturing`, `travel-transport`, `logistics` and
 `construction` today — under a bottom-up veil that carries the descriptor and area in
