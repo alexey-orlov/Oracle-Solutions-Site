@@ -1481,7 +1481,7 @@ window.SITE_CONTENT = {
           { id: "aconex", role: "Contracts and correspondence" }
         ],
         diagram: {
-          source: { name: "Oracle Primavera P6", note: "with cost reports, contracts and changes" },
+          source: { name: "Oracle Primavera P6", note: "with Oracle Fusion Cloud ERP, Oracle Aconex and Oracle Primavera Unifier" },
           destinations: [
             { name: "Report and evidence pack", note: "for experts to confirm" }
           ],
@@ -1489,7 +1489,7 @@ window.SITE_CONTENT = {
           fromPlatform: "confirmed causes and coverage gaps",
           platform: { label: "Oracle Cloud Infrastructure", services: "GPU compute, Kubernetes, Oracle AI Database, OCI Search with OpenSearch" },
           app: { name: "Plan vs actual investigation by SoftServe", note: "each variance traced to its cause" },
-          engine: { name: "NVIDIA AI-Q Blueprint", note: "cited search and reasoning" }
+          engine: { name: "NVIDIA AI-Q Blueprint · NVIDIA NIM", note: "cited search and reasoning" }
         }
       },
       delivery: {
@@ -3384,7 +3384,7 @@ window.SITE_CONTENT = {
           { id: "primavera-unifier", role: "Contracts and change records" }
         ],
         diagram: {
-          source: { name: "Oracle Primavera P6", note: "with cost records, contracts, past estimates and the draft bid or budget" },
+          source: { name: "Oracle Primavera P6", note: "with Oracle Fusion Cloud ERP, Oracle Primavera Unifier and the estimating tool" },
           destinations: [
             { name: "Project teams", note: "tendering, planning and cost control, in the app" }
           ],
@@ -3392,7 +3392,7 @@ window.SITE_CONTENT = {
           fromPlatform: "comparable work, findings, checks and clarification questions",
           platform: { label: "Oracle Cloud Infrastructure", services: "Object Storage, Document Understanding, Oracle AI Database, OCI Search with OpenSearch" },
           app: { name: "Project history insights by SoftServe", note: "each bid or budget checked against past projects" },
-          engine: { name: "NVIDIA AI-Q Blueprint", note: "cited search and reasoning" }
+          engine: { name: "NVIDIA AI-Q Blueprint · NVIDIA NIM", note: "cited search and reasoning" }
         }
       },
       delivery: {
@@ -4225,10 +4225,11 @@ window.SITE_CONTENT = {
         diagram: {
           source: {
             name: "Site device and cameras",
-            note: "with tills, site controllers and booking systems"
+            note: "with tills, site controllers and booking systems: sessions, payments, cards, bookings and flagged plates"
           },
           destinations: [
-            { name: "Review screen and staff devices", note: "the till, and the debt-recovery partner or police" }
+            { name: "Debt-recovery partner or police", note: "evidence pack sent for each case pursued" },
+            { name: "Review screen, staff devices and the till" }
           ],
           toPlatform: "vehicle events and selected frames",
           fromPlatform: "alerts with their frames and records",
