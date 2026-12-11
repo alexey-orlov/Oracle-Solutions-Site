@@ -1,0 +1,20 @@
+[
+ {"_run": "The four How it works frames and the poster of Vehicle exception review, from its walkthrough (2026-12-10, PROVENANCE 75). Serve site/ (python3 tools/serve.py <port> site; the URLs below use 8765, change the port to yours), then: PORT=95xx W=1280 H=800 DPR=2 STEPS=tools/step-captures/vehicle-exception-review.json node tools/step-mocks/cap.mjs about:blank <outdir>; then each frame resampled to 1744 wide, JPEG q82, into site/assets/img/steps/ (docs/ASSETS.md 1.2), and the poster (shot at 1280 x 720) resampled to 1600 x 900, JPEG q84, into site/assets/img/posters/. States: 1 overview (one ordinary visit followed from the entrance to the exit, its arrival at the entrance selected); 2 matched (the visit's details: session and payment matched); 3 queue (the week's exceptions after the run, the ones that wait for a person marked); 4 review (the held plate's review, the exit frame selected); poster decided (the before and after band once a person has decided the held plate)."},
+ {"size": {"w": 1280, "h": 800}},
+ {"goto": "http://127.0.0.1:8765/demo/vehicle-exception-review/index.html?tour=off&ui=clean&state=overview"},
+ {"sleep": 900},
+ {"shot": "vehicle-exception-review-1"},
+ {"goto": "http://127.0.0.1:8765/demo/vehicle-exception-review/index.html?tour=off&ui=clean&state=matched"},
+ {"sleep": 900},
+ {"shot": "vehicle-exception-review-2"},
+ {"goto": "http://127.0.0.1:8765/demo/vehicle-exception-review/index.html?tour=off&ui=clean&state=queue"},
+ {"sleep": 900},
+ {"shot": "vehicle-exception-review-3"},
+ {"goto": "http://127.0.0.1:8765/demo/vehicle-exception-review/index.html?tour=off&ui=clean&state=review"},
+ {"sleep": 900},
+ {"shot": "vehicle-exception-review-4"},
+ {"size": {"w": 1280, "h": 720}},
+ {"goto": "http://127.0.0.1:8765/demo/vehicle-exception-review/index.html?tour=off&ui=clean&state=decided"},
+ {"sleep": 900},
+ {"shot": "poster"}
+]

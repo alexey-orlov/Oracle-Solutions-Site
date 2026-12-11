@@ -45,7 +45,7 @@ var CFG = sandbox.window.SITE_CONFIG;
    (7 → 8 → 9 → 10 as products were added) only catches a product lost or
    duplicated by an edit: no other rule reads it, and no layout or job group
    depends on it. Adding a solution raises this one number in the same change. */
-var EXPECTED_SOLUTION_PRODUCTS = 10;
+var EXPECTED_SOLUTION_PRODUCTS = 11;
 /* ai-data-platform-accelerator:BEGIN (PROVENANCE §74) — a product's kind. A
    product with no `kind` is a solution and every rule below applies to it as
    before. An accelerator builds an Oracle platform in the customer's tenancy:
@@ -157,7 +157,7 @@ function productFacets(p) {
 /* The products with an interactive walkthrough under site/demo/. The
    Demo badge and the Artifacts filter read the walkthrough link (links.json
    `interactiveDemo` since round 12), not the video flag. */
-var DEMO_SLUGS = ["large-document-extraction", "workforce-optimization", "cross-system-erp-qa", "fleet-route-optimization", "repair-or-replace-decisions", "account-insights", "plan-vs-actual-investigation", "project-history-insights",
+var DEMO_SLUGS = ["large-document-extraction", "workforce-optimization", "cross-system-erp-qa", "fleet-route-optimization", "repair-or-replace-decisions", "account-insights", "plan-vs-actual-investigation", "project-history-insights", "vehicle-exception-review",
   /* ai-data-platform-accelerator (PROVENANCE §74) */ "ai-data-platform-accelerator"];
 /* Round 4, T1: only these two carry the muted "in preparation" status line;
    every other product's state is told by its availability badges. */

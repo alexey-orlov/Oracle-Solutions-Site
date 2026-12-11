@@ -3741,6 +3741,294 @@ window.SITE_CONTENT = {
     }
     /* ai-data-platform-accelerator:END */
 
+    /* vehicle-exception-review:BEGIN (PROVENANCE §75) — the eleventh
+       solution. Words from the pack spec (Oracle-Packaging-Skills packs/
+       vehicle-exception-review/pack-spec.md); the two figures from published
+       industry rates (§75). Appended after the accelerator so no older index
+       moves (content-case.js); the leading comma leaves the accelerator's
+       region as it was. */
+    , {
+      slug: "vehicle-exception-review",
+      name: "Vehicle exception review",
+      contactPerson: "dmytro-dudchenko",
+      headline: { accent: "Vehicle exception", rest: "review" },
+      category: "video-image",
+      categoryChip: "Video & image intelligence",
+      facet: "oci-nvidia",
+      oneLiner: "Less revenue written off: staff review only the visits that don't match a payment, card or booking.",
+      tags: ["Video & image intelligence", "OCI + NVIDIA NeMo"],
+      hero: {
+        image: {
+          file: "assets/img/heroes/vehicle-exception-review.jpg",
+          alt: "A tall oval of light standing open in a dark wall, its reflection running out across still water",
+          focal: "50% 45%"
+        }
+      },
+      heroCaption: "What if staff saw only the visits that don't add up?",
+      tile: {
+        outcomes: [
+          "Every vehicle visit checked against its till payment, fleet card, wash plan or dock appointment",
+          "Only the exceptions reach staff, with frames and records, and a person decides",
+          "Drive-offs, idle fees, damage claims and waiting-time bills settled on evidence"
+        ]
+      },
+      overview: {
+        problemSolution: {
+          problem: {
+            headline: "Unpaid visits found only when the takings don't add up",
+            text: "Fuel station, charging hub, car wash and truck yard managers can't check each vehicle visit against its payment, card or booking, so unpaid visits and disputed charges are written off."
+          },
+          solution: {
+            headline: "Review the exceptions, not the cameras",
+            text: "Staff review one short list of unmatched visits, each with its frames, and decide before anyone is charged: less revenue written off, disputes closed on evidence."
+          }
+        },
+        metrics: [
+          {
+            key: "unpaid-fuel",
+            title: "Unpaid fuel written off a year",
+            kind: "estimated",
+            owner: "Head of loss prevention",
+            figure: { prefix: "from", text: "£100m+" },
+            visual: {
+              form: "baseline",
+              unit: "pounds of fuel written off a year across UK forecourts",
+              direction: "down",
+              scale: { min: 0, max: 150 },
+              before: { value: 100, label: "£100m+" }
+            },
+            line: "Drive-offs and fills drivers can't pay for across UK forecourts, about £60 each."
+          },
+          {
+            key: "time-to-find",
+            title: "Time to find an unpaid visit",
+            kind: "estimated",
+            owner: "Director of site operations",
+            figure: { prefix: "from", text: "a day" },
+            visual: {
+              form: "compression",
+              unit: "time from the visit to staff knowing it went unpaid",
+              direction: "down",
+              scale: { min: 0, max: 1440 },
+              before: { value: 1440, label: "a day" },
+              after: { value: 10, label: "minutes" }
+            },
+            line: "Flagged once the site's payment window closes, not when the day's takings are counted."
+          }
+        ],
+        features: [
+          "Each vehicle detected, its plate read and tracked, entry to exit",
+          "Watch-listed plates alert staff on arrival",
+          "Pump, charger, wash and gate sessions tied to each vehicle",
+          "Payments, fleet cards, wash plans and dock appointments matched",
+          "Late payments clear their alert; false alerts measured and tuned",
+          "Review screen with frames, payment re-check and outcome",
+          "Drivers unable to pay kept apart from drive-offs",
+          "An evidence pack per case for recovery or a dispute"
+        ],
+        industriesNote: "For any network of sites where each vehicle visit should be paid, carded or booked; pay-on-exit car parks too, as a check before a charge.",
+        steps: [
+          {
+            n: 1,
+            title: "Recognize each vehicle",
+            text: "The site device reads each vehicle's plate at the entrance and follows it to the pump, charger, wash bay or dock and out. Watch-listed plates alert staff on arrival.",
+            shot: {
+              full: "assets/img/steps/vehicle-exception-review-1.jpg",
+              alt: "The site view: the followed car boxed at the entrance with its plate read, and the cameras along its path."
+            },
+            features: [
+              "Each vehicle detected, its plate read and tracked, entry to exit",
+              "Watch-listed plates alert staff on arrival"
+            ]
+          },
+          {
+            n: 2,
+            title: "Match the visit",
+            text: "Each vehicle is tied to the session it used, then checked against the record that session should produce: the till payment, fleet card, wash plan or dock appointment.",
+            shot: {
+              full: "assets/img/steps/vehicle-exception-review-2.jpg",
+              alt: "One visit's record: the shop till's camera at payment, the pump session and litres, and the till payment matched to it."
+            },
+            features: [
+              "Pump, charger, wash and gate sessions tied to each vehicle",
+              "Payments, fleet cards, wash plans and dock appointments matched"
+            ]
+          },
+          {
+            n: 3,
+            title: "Flag the exceptions",
+            text: "A visit with no match within the site's payment window becomes an alert with its frames and session, or clears itself when a late payment arrives.",
+            shot: {
+              full: "assets/img/steps/vehicle-exception-review-3.jpg",
+              alt: "The alert queue: unmatched visits by kind, each with its plate, place and amount, the ones that wait for a person marked."
+            },
+            features: [
+              "Late payments clear their alert; false alerts measured and tuned"
+            ]
+          },
+          {
+            n: 4,
+            title: "Review and decide",
+            text: "Staff open the alert, re-check the payment and record the outcome: paid late, unable to pay, drive-off or dismissed. Nobody is charged before a person decides.",
+            shot: {
+              full: "assets/img/steps/vehicle-exception-review-4.jpg",
+              alt: "The review screen: the visit's frames beside the payment re-check, and the outcomes to choose from."
+            },
+            features: [
+              "Review screen with frames, payment re-check and outcome",
+              "Drivers unable to pay kept apart from drive-offs",
+              "An evidence pack per case for recovery or a dispute"
+            ]
+          }
+        ],
+        industryCases: [
+          {
+            industry: "retail",
+            label: "Retail",
+            image: "assets/img/industries/retail.jpg",
+            problem: "At fuel stations, managers learn of a drive-off only when staff see it happen or the day's takings don't add up, and the fuel is written off. Drivers who can't pay are counted with the drive-offs, and fleet cards are used on cars they don't cover.",
+            solution: "Each car is tied to its pump session and its till payment, and only the cars with no matching payment reach staff, with their frames. Drivers unable to pay are kept apart from drive-offs, so fewer litres are written off and each debt is pursued with its evidence."
+          },
+          {
+            industry: "energy",
+            label: "Energy",
+            image: "assets/img/industries/energy.jpg",
+            problem: "Charging-hub operators lose charger time to cars left in the bay after charging and to petrol cars parked at chargers. Idle fees go unbilled without proof, and a charging card can start a session for another car.",
+            solution: "Each car is tied to its charging session and to the card or app account that started it. Idle minutes are billed with the frames and blocked bays are flagged to staff, so each charger serves more sessions."
+          },
+          {
+            industry: "automotive",
+            label: "Automotive",
+            image: "assets/img/industries/automotive.jpg",
+            problem: "Car-wash operators sell unlimited-wash plans tied to one plate, and can't see when one plan washes several cars. Damage claims arrive with no frames, so they are settled on the driver's word.",
+            solution: "Each plate is checked against its plan at the wash gate, and a second car following through on one session is flagged. Entry and exit frames are kept, so plan sharing stops and damage claims settle on evidence."
+          },
+          {
+            industry: "logistics",
+            label: "Logistics & supply chain",
+            image: "assets/img/industries/logistics.jpg",
+            problem: "Yard managers at distribution centres pay carriers' waiting-time bills and damage claims they can't contest, because gate times and trailer condition live in a clerk's notes. A truck with no appointment or the wrong trailer is found at the dock, not the gate.",
+            solution: "Each truck and trailer is read at the gate and checked against its dock appointment in the yard or warehouse software, Oracle's included, with timestamped frames from gate to dock. Waiting-time bills and damage claims are settled on evidence."
+          },
+          {
+            industry: "travel-transport",
+            label: "Travel & transport",
+            image: "assets/img/industries/travel-transport.jpg",
+            problem: "Truck-stop fuel desks approve a fleet card before the pump starts, but can't see whether the truck that fuels is the one the card was issued to. A misused card is caught only if someone sees it happen.",
+            solution: "Each truck's plate and trailer number are read together and tied to the fleet card and the diesel dispensed. Card misuse surfaces early, and fleets get a record of each fill for their audit."
+          }
+        ],
+        scope: {
+          in: [
+            "One site type at one pilot site, in a test environment",
+            "Sessions, payments and appointments from file exports",
+            "Payment modes, wrong-pump payments and late payments handled",
+            "Blocked pumps, chargers and bays flagged for staff",
+            "Plate-data retention, redaction and an access log"
+          ],
+          out: [
+            "Live connectors and any write into the site's systems",
+            "Alerts pushed to staff devices and the till",
+            "The network view, retraining and staged model release",
+            "Debt collection, handed to the network's recovery partner",
+            "Damage detection; video as a certified fire or spill detector"
+          ]
+        },
+        caseStudy: null
+      },
+      technology: {
+        line: "Video stays on the site device; only events, chosen frames and outcomes reach OCI, in the customer's data region.",
+        oracle: [
+          { id: "oci", role: "Review app, model retraining" },
+          { id: "ai-lakehouse", role: "Visits, alerts and outcomes" }
+        ],
+        diagram: {
+          source: {
+            name: "Site device and cameras",
+            note: "with tills, site controllers and booking systems: sessions, payments, cards, bookings and flagged plates"
+          },
+          destinations: [
+            { name: "Review screen, staff devices and the till" },
+            { name: "Debt-recovery partner or police", note: "evidence pack sent for each case pursued" }
+          ],
+          toPlatform: "vehicle events and selected frames",
+          fromPlatform: "alerts with their frames and records",
+          platform: {
+            label: "Oracle Cloud Infrastructure",
+            services: "OCI Compute, OCI GPU Instances, OCI Object Storage, Oracle Autonomous AI Lakehouse, OCI Data Science"
+          },
+          app: {
+            name: "Vehicle exception review by SoftServe",
+            note: "checks each visit against its records; flags exceptions"
+          },
+          engine: {
+            name: "NVIDIA AI Enterprise",
+            note: "runs on site devices; models trained in OCI"
+          }
+        }
+      },
+      delivery: {
+        povDuration: "6 weeks",
+        scope: [
+          "One pilot site on file exports: alerts, the review screen and an evidence pack per case.",
+          "One network of sites live in one country: connectors, staff alerts, network view and model upkeep.",
+          "Across countries and site types: a plate reader, rules and data region per country; telemetry across sites."
+        ],
+        rows: [
+          {
+            area: "Seeing the site",
+            cells: [
+              { mark: "partial", text: "One pilot site; the pilot country's plates; watch-list alerts" },
+              { mark: "included", text: "Every site of one network in one country" },
+              { mark: "advanced", text: "A plate reader per country" }
+            ]
+          },
+          {
+            area: "Visits and records",
+            cells: [
+              { mark: "partial", text: "Sessions, payments and appointments from file exports" },
+              { mark: "included", text: "Live connectors; payments split across cards or billed to an account" },
+              { mark: "advanced", text: "Rules per region; new site types" }
+            ]
+          },
+          {
+            area: "Exceptions and review",
+            cells: [
+              { mark: "partial", text: "Alerts, the review screen and outcomes; false alerts tuned" },
+              { mark: "included", text: "Alerts pushed to staff and the till; review deadlines" },
+              { mark: "advanced", text: "Roles and escalation per region" }
+            ]
+          },
+          {
+            area: "Safety alerts",
+            cells: [
+              { mark: "partial", text: "Blocked pumps, chargers and bays" },
+              { mark: "included", text: "Spills and smoke where a model is trained" },
+              { mark: "advanced", text: "Response steps per region" }
+            ]
+          },
+          {
+            area: "Evidence and recovery",
+            cells: [
+              { mark: "partial", text: "An evidence pack per case" },
+              { mark: "included", text: "Hand-off to the debt-recovery partner" },
+              { mark: "advanced", text: "Recovery routes per country" }
+            ]
+          },
+          {
+            area: "Network view and model upkeep",
+            cells: [
+              { mark: "partial", text: "One store for the pilot site; one retraining run" },
+              { mark: "included", text: "The network view; retraining, versions, staged release" },
+              { mark: "advanced", text: "Telemetry across countries: drift, device and camera health" }
+            ]
+          }
+        ],
+        advanced: "across countries"
+      }
+    }
+    /* vehicle-exception-review:END */
+
   ],
 
   forms: {

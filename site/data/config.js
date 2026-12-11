@@ -42,6 +42,7 @@ window.SITE_CONFIG = {
     "business-metrics-qa",
     "fleet-route-optimization",
     "repair-or-replace-decisions",
+    "vehicle-exception-review",
     /* The accelerator closes the list: it builds a platform, the solutions above run on one (PROVENANCE §74). */
     "ai-data-platform-accelerator"
   ],
@@ -112,6 +113,12 @@ window.SITE_CONFIG = {
       marketplace: false,
       marketplaceUrl: "",
       videoPoster: "assets/img/posters/repair-or-replace-decisions.jpg",
+      successStoryUrl: ""
+    },
+    "vehicle-exception-review": {
+      marketplace: false,
+      marketplaceUrl: "",
+      videoPoster: "assets/img/posters/vehicle-exception-review.jpg",
       successStoryUrl: ""
     },
     /* ai-data-platform-accelerator:BEGIN — the poster is the walkthrough's

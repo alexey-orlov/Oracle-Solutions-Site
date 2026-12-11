@@ -92,6 +92,13 @@
     "source": "SoftServe deck imagery",
     "credit": "SoftServe"
   },
+  "vehicle-exception-review": {
+    "file": "heroes/vehicle-exception-review.jpg",
+    "alt": "A tall oval of light standing open in a dark wall, its reflection running out across still water",
+    "focal": "50% 45%",
+    "source": "SoftServe deck imagery",
+    "credit": "SoftServe"
+  },
   "services": {
     "file": "heroes/services.jpg",
     "alt": "An engineer seen from behind at a wall of code on dark monitors in a low-lit workspace",

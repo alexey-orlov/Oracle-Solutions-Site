@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="pack-spec" content="pack-spec sha256:8d2a2b1664af commit:7912e18">
+<meta name="robots" content="noindex">
+<title>Vehicle exception review · interactive demo</title>
+<meta name="claude:search" content="A guided walkthrough of a product demo on invented data: a service area's cameras check every vehicle visit against its payment, fleet card, wash plan or charging account, and staff review only the exceptions. The page shows the site's camera views, a week's run, a before and after band on written-off revenue, disputes lost and staff time, the review screen with the frames, and the outcomes staff choose. It looks like an operations console with a dark sidebar.">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <div class="side-brand"><span class="mark" aria-hidden="true"></span><b>Vehicle exception review</b></div>
+    <div class="operator">
+      <span class="avatar" aria-hidden="true">SO</span>
+      <div><b>Site operator</b><span><i class="dot" aria-hidden="true"></i><span id="operator-site"></span></span></div>
+    </div>
+    <nav class="nav" aria-label="Screens">
+      <button type="button" class="nav-item" data-nav="overview" id="nav-overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h3l2-2.5h8L18 8h3v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>
+        <span>Site overview</span></button>
+      <button type="button" class="nav-item" data-nav="exceptions" id="nav-exceptions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>
+        <span>Exceptions</span><em class="badge" id="nav-badge" hidden></em></button>
+      <button type="button" class="nav-item" data-nav="history" id="nav-history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M12 8v4.5l3 2"/></svg>
+        <span>History</span></button>
+    </nav>
+    <div class="side-foot">
+      <button type="button" class="nav-item" data-nav="settings" id="nav-settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+        <span>Settings</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <h1 id="page-title">Site overview</h1>
+      <div class="head-right">
+        <span class="pill tour-pill" id="tour-pill" hidden>Guided walkthrough</span>
+        <button id="tour-toggle" type="button" class="ghost small">Exit guide</button>
+        <span class="status-pill" id="status-pill">Site clear</span>
+      </div>
+    </header>
+
+    <!-- ============ SITE OVERVIEW ============ -->
+    <section id="view-overview" class="view">
+      <div class="weekbar" id="weekbar">
+        <div class="weekbar-text">
+          <b id="week-title"></b>
+          <span class="helper" id="week-helper"></span>
+        </div>
+        <button id="btn-run" type="button" class="primary">Check the week</button>
+        <ol class="stages" id="stages" hidden></ol>
+      </div>
+
+      <div class="ov-grid" id="ov-grid">
+        <div class="panel cams" id="site-cams">
+          <div class="panel-head">
+            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h3l2-2.5h8L18 8h3v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>Site cameras</h2>
+            <button type="button" class="icon-btn" id="btn-expand" aria-label="Expand the camera view">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+          </div>
+          <div class="cam-main" id="cam-main"></div>
+          <div class="cam-strip" id="cam-strip"></div>
+          <p class="cam-caption" id="cam-caption"></p>
+        </div>
+        <div class="panel details" id="event-details">
+          <div class="panel-head">
+            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Event details</h2>
+          </div>
+          <div id="details-body"></div>
+        </div>
+      </div>
+
+      <div class="panel timeline" id="ov-timeline">
+        <div class="panel-head"><h2>Event timeline</h2><span class="helper" id="ov-frames"></span></div>
+        <ol class="events" id="ov-events"></ol>
+      </div>
+    </section>
+
+    <!-- ============ EXCEPTIONS ============ -->
+    <section id="view-exceptions" class="view" hidden>
+      <div class="panel empty-state" id="ex-empty">
+        <b>The week's exceptions show here</b>
+        <span class="helper" id="ex-empty-helper"></span>
+      </div>
+      <div class="band" id="band" hidden></div>
+      <div class="panel drill" id="drill" hidden></div>
+      <div class="panel" id="queue-panel" hidden></div>
+      <div id="review" hidden></div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section id="view-history" class="view" hidden></section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="view-settings" class="view" hidden></section>
+
+    <footer class="foot">Demo data only: every site, plate, payment and figure is invented.</footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" hidden><span id="toast-text"></span><button type="button" id="toast-undo" hidden>Undo</button></div>
+
+<!-- welcome / end card -->
+<div class="modal" id="gate" hidden>
+  <div class="modal-card">
+    <p class="eyebrow">Interactive demo</p>
+    <h2 id="gate-title">A pilot week at a service area</h2>
+    <p id="gate-body">Every vehicle visit is checked against its payment, card, plan or charging account. See what staff review, what they decide, and what it changes.</p>
+    <p class="gate-steps" id="gate-steps">6 steps · about 3 minutes</p>
+    <div class="gate-actions">
+      <button class="primary" id="gate-start" type="button">Start the walkthrough</button>
+      <button id="gate-free" type="button">Explore freely</button>
+    </div>
+    <div id="gate-try" hidden></div>
+    <p class="gate-note">Demo data only. Figures are modelled, not a customer result.</p>
+  </div>
+</div>
+
+<!-- tour callout -->
+<div class="tour" id="tour" hidden>
+  <div class="tour-card">
+    <div class="tour-top">
+      <span class="tour-step" id="tour-step"></span>
+      <button class="tour-close" id="tour-skip" type="button" aria-label="Do this step for me">Skip</button>
+    </div>
+    <strong id="tour-title"></strong>
+    <p id="tour-body"></p>
+    <div class="tour-progress" id="tour-progress"></div>
+    <button class="primary tour-next" id="tour-next" type="button" hidden>Next</button>
+  </div>
+</div>
+
+<script src="tour-engine.js"></script>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
