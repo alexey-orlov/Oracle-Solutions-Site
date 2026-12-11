@@ -1269,11 +1269,16 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
    says it goes on, and one at its head that part of it is above
    (pages/products.js sets .has-more and .has-less while they hold). The
    quarter-rem of padding, taken back by the margin, keeps the focus rings of
-   its options inside the scrolling box. */
+   its options inside the scrolling box. The scroll padding is the fades'
+   own depth, so a row the keyboard brings into view stops clear of them.
+   The second max-height follows the window as a tablet's toolbar shows and
+   hides; a browser that does not know the unit keeps the first. */
 .rail {
   width: calc(var(--sidebar) + .5rem); flex: none; position: sticky; top: calc(var(--nav-h) + 1rem);
   display: flex; flex-direction: column; gap: 1.75rem;
   max-height: calc(100vh - var(--nav-h) - 2rem); overflow-y: auto; scrollbar-width: thin;
+  max-height: calc(100dvh - var(--nav-h) - 2rem);
+  scroll-padding-block: 1.5rem 3rem;
   padding: .25rem; margin: -.25rem;
 }
 .rail > * { flex: none; }
@@ -1744,9 +1749,12 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 /* Round 33 (PROVENANCE §78): the filters that are on, as selected filter
    chips in a row of their own under the search box and the count, so neither
    moves when a filter goes on; each chip carries the cross that takes it
-   off. The row holds nothing, and takes no room, while no filter is on. */
+   off. The row holds nothing, and takes no room, while no filter is on. A
+   chip here is a button that removes its filter, not a toggle, so the
+   selected look comes from the row and not from aria-pressed. */
 .results-applied { flex: 1 0 100%; }
 .results-applied:empty { display: none; }
+.results-applied .chip--filter { --fill: var(--surface-select); --ring: inset 0 0 0 1px var(--action); color: var(--text); }
 .results-applied .icon { width: .625rem; height: .625rem; flex: none; }
 
 /* Where the rail stacks over the grid, the search box leads it, as it did

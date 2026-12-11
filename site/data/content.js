@@ -802,6 +802,10 @@ window.SITE_CONTENT = {
     },
     allLabel: "All",
     clearLabel: "Clear filters",
+    /* What a screen reader calls a chip of the applied row (round 33): the
+       chip shows the filter's name and a cross, and this says what a click
+       does. {name} is the filter's name. */
+    removeLabel: "Remove filter: {name}",
     noResults: "No product matches these filters. Clear one and try again, or tell us the workflow you need fixed."
   },
 

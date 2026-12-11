@@ -1769,10 +1769,31 @@ if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
   if (!/results-bar[\s\S]{0,900}id="results-count"[\s\S]{0,300}id="results-applied"/.test(src)) {
     fail("site/pages/products.js", "the applied row closes the results bar, after the search box and the count, so neither moves when a filter goes on");
   }
+  /* A chip of the applied row removes its filter. It is named for that, from
+     the data, and is not a toggle: a pressed button that vanishes when it is
+     pressed tells a screen reader the opposite of what happens. */
+  if (!str(f.removeLabel) || f.removeLabel.indexOf("{name}") === -1) {
+    fail("facets.removeLabel", "missing, or without {name} — what a screen reader calls a chip of the applied row, with the filter's name in it");
+  }
+  var chip = (src.match(/chips\.push\([\s\S]{0,420}?"<\/button>"\)/) || [""])[0];
+  if (chip.indexOf("aria-label=") === -1 || src.indexOf("facets.removeLabel") === -1) {
+    fail("site/pages/products.js", "a chip of the applied row carries an aria-label built from facets.removeLabel — its visible text is the filter's name alone, which does not say that a click removes it");
+  }
+  if (chip.indexOf("aria-pressed") !== -1) {
+    fail("site/pages/products.js", "a chip of the applied row carries no aria-pressed — it is a button that removes its filter, not a toggle");
+  }
+  /* Every redraw of the rail hands the keyboard back to the control it was
+     on, or to the nearest one that can take it. */
+  if (src.indexOf("function refocusRail(") === -1 || (src.match(/refocusRail\(/g) || []).length < 5) {
+    fail("site/pages/products.js", "refocusRail() is called after each redraw of the rail (a filter change, a ticked box of either group, the window crossing 720 px) — a redraw with no refocus drops the keyboard to the top of the page");
+  }
   var css = fs.readFileSync(path.join(root, "site/assets/site.css"), "utf8");
   var railRule = (css.match(/\n\.rail \{[^}]*\}/) || [""])[0];
   if (!/position: sticky/.test(railRule) || !/max-height:/.test(railRule) || !/overflow-y: auto/.test(railRule)) {
     fail("site/assets/site.css .rail", "the rail stays pinned beside the grid and scrolls inside itself (position: sticky, max-height, overflow-y: auto) — with the Industry group it is taller than most windows, and a pinned rail with no scroll of its own hides its foot");
+  }
+  if (!/scroll-padding-block:/.test(railRule)) {
+    fail("site/assets/site.css .rail", "no scroll-padding-block — a row the keyboard scrolls into view has to stop clear of the fades at the rail's head and foot");
   }
 })();
 

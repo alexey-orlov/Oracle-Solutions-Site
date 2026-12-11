@@ -113,7 +113,7 @@
     var UI = window.UI;
     var list = productIndustries(product);
     return (list.indexOf(EVERY) >= 0 ? industryIds().concat(EVERY) : list)
-      .map(UI.industryLabel).join(" ");
+      .map(function (id) { return UI.industryLabel(id); }).join(" ");
   }
 
   function techWords(product) {
@@ -366,15 +366,19 @@
      box. The rail is taller than most windows now, so a filter a link arrived
      on can sit below its fold; every filter that is on shows here as the
      site's selected filter chip, in the rail's order, and a click takes it
-     off. The search text is not repeated: it is in the box over the row. */
+     off. The chip is a plain button, not a toggle: it does not come back
+     unpressed, it goes, so its name for a screen reader is facets.removeLabel
+     with the filter's name in it. The search text is not repeated: it is in
+     the box over the row. */
   function appliedHtml() {
     var UI = window.UI;
     var C = window.SITE_CONTENT;
     var chips = [];
     function add(group, value, label) {
-      chips.push('<button class="chip chip--filter" type="button" aria-pressed="true" data-drop="' +
-        UI.esc(group) + '" data-value="' + UI.esc(value) + '"><span>' + UI.esc(label) + "</span>" +
-        UI.icon("close") + "</button>");
+      var name = String(C.facets.removeLabel || "{name}").replace("{name}", function () { return label; });
+      chips.push('<button class="chip chip--filter" type="button" aria-label="' + UI.esc(name) +
+        '" data-drop="' + UI.esc(group) + '" data-value="' + UI.esc(value) + '"><span>' +
+        UI.esc(label) + "</span>" + UI.icon("close") + "</button>");
     }
     if (state.tech) add("tech", state.tech, UI.facetLabel(state.tech).label);
     if (state.cat) {
@@ -496,11 +500,52 @@
     railEl.classList.toggle("has-less", railEl.scrollTop > 1);
   }
 
+  /* The rail is drawn again whole on every change, so the control that had
+     the keyboard is found again by what it is: the fold and Clear by their
+     ids, a box by its industry or flag, an option by its group and value. */
+  function railKey(node) {
+    if (!railEl || !node || !node.getAttribute || !railEl.contains(node)) return "";
+    if (node.id) return "#" + node.id;
+    if (node.getAttribute("data-ind")) return '[data-ind="' + node.getAttribute("data-ind") + '"]';
+    if (node.getAttribute("data-avail")) return '[data-avail="' + node.getAttribute("data-avail") + '"]';
+    if (node.getAttribute("data-group")) {
+      return '[data-group="' + node.getAttribute("data-group") + '"][data-value="' +
+        (node.getAttribute("data-value") || "") + '"]';
+    }
+    return "";
+  }
+
+  /* Focus goes back to that control. A box unticked while it returned nothing
+     comes back disabled, and one inside the folded list is hidden: the nearest
+     box of its group that can take focus stands in, or the fold's button, and
+     Clear when nothing else can, so the keyboard never drops to the top of
+     the page. */
+  function refocusRail(key) {
+    if (!key || !railEl) return;
+    function free(node) { return !!node && !node.disabled && !node.closest("[hidden]"); }
+    var node = railEl.querySelector(key);
+    if (!node && key === "#facet-ind-fold") node = railEl.querySelector("[data-ind]:not(:disabled)");
+    if (node && node.closest("[hidden]")) node = railEl.querySelector("#facet-ind-fold");
+    if (node && node.disabled) {
+      var group = node.closest(".rail-checks, .rail-options");
+      var peers = group ? Array.prototype.slice.call(group.querySelectorAll("input, button")) : [];
+      var at = peers.indexOf(node);
+      node = null;
+      for (var hop = 1; hop < peers.length && !node; hop += 1) {
+        node = [peers[at + hop], peers[at - hop]].filter(free)[0] || null;
+      }
+    }
+    if (!free(node)) node = railEl.querySelector("#facet-clear");
+    if (node) node.focus();
+  }
+
   window.addEventListener("resize", function () {
     if (!railEl || !railEl.isConnected) return;
     if (railCompact !== isCompact()) {
       railCompact = isCompact();
+      var held = railKey(document.activeElement);
       railEl.innerHTML = railHtml();
+      refocusRail(held);
     }
     measureRail();
   });
@@ -520,18 +565,12 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureRail);
 
     function sync(keepFocus) {
-      var active = keepFocus ? document.activeElement : null;
-      var activeKey = active && active.getAttribute ?
-        (active.getAttribute("data-group") || "") + ":" + (active.getAttribute("data-value") || "") : null;
+      var held = keepFocus ? railKey(document.activeElement) : "";
       rail.innerHTML = railHtml();
       results.innerHTML = resultsHtml();
       count.textContent = countLine();
       if (applied) applied.innerHTML = appliedHtml();
-      if (activeKey && activeKey !== ":") {
-        var next = rail.querySelector('[data-group="' + activeKey.split(":")[0] +
-          '"][data-value="' + activeKey.split(":")[1] + '"]');
-        if (next) next.focus();
-      }
+      refocusRail(held);
       if (window.history && window.history.replaceState) {
         try { window.history.replaceState(null, "", hashForState()); } catch (error) { }
       }
@@ -573,16 +612,14 @@
           return id === ind ? ticked : state.ind.indexOf(id) >= 0;
         });
         sync(false);
-        var again = rail.querySelector('[data-ind="' + ind + '"]');
-        if (again && !again.disabled) again.focus();
+        refocusRail('[data-ind="' + ind + '"]');
         return;
       }
       var key = event.target.getAttribute && event.target.getAttribute("data-avail");
       if (!key) return;
       state[key] = event.target.checked;
       sync(false);
-      var next = rail.querySelector('[data-avail="' + key + '"]');
-      if (next && !next.disabled) next.focus();
+      refocusRail('[data-avail="' + key + '"]');
     });
 
     if (applied) {
@@ -591,11 +628,16 @@
         if (!chip) return;
         var group = chip.getAttribute("data-drop");
         var value = chip.getAttribute("data-value");
+        var at = Array.prototype.indexOf.call(applied.querySelectorAll("[data-drop]"), chip);
         if (group === "ind") state.ind = state.ind.filter(function (id) { return id !== value; });
         else if (group === "tech" || group === "cat") state[group] = "";
         else state[group] = false;
         sync(false);
-        var next = applied.querySelector("[data-drop]") || search;
+        /* The chip that moved into the removed one's place takes the focus,
+           the last chip when it was the last, the search box when none is
+           left: Enter pressed again removes the next filter in the row. */
+        var left = applied.querySelectorAll("[data-drop]");
+        var next = left[Math.min(at, left.length - 1)] || search;
         if (next) next.focus();
       });
     }
