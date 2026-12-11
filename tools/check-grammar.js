@@ -60,11 +60,17 @@ var ACCELERATOR_METRIC_FORMS = ["target"];
 /* The site's view of links.json: the walkthrough, its artifact copy, the video. */
 var LINKS = sandbox.window.SITE_LINKS || {};
 
+/* The industry registry (round 33, PROVENANCE §78, docs/INDUSTRIES.md): the
+   keys of shared.industryLabels, sixteen named industries and "cross-industry".
+   A Use cases tab, a case study and the catalog's Industry filter all take
+   their industry from it. "defense-security" joined in round 33 for the
+   filter; it has no icon or photograph yet, and the rules below keep it off a
+   tab or a case card until it does. */
 var INDUSTRIES = [
   "manufacturing", "logistics", "utilities", "telecom", "healthcare",
   "financial-services", "insurance", "retail", "energy", "public-sector",
   "automotive", "life-sciences", "professional-services", "construction",
-  "travel-transport", "cross-industry"
+  "travel-transport", "defense-security", "cross-industry"
 ];
 /* Round 22 (Alex, 2026-09-29): the Delivery tab is the pack one-pager's
    service-packages table. Its tiers are the site's three, in this order and
@@ -793,7 +799,7 @@ if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
       fail(w, 'overview.caseStudy.status "' + cs.status + '" is not ' + CASE_STATUSES.join(" / "));
     }
     if (INDUSTRIES.indexOf(cs.industry) === -1) {
-      fail(w, 'overview.caseStudy.industry "' + cs.industry + '" is not in the fixed set of 16');
+      fail(w, 'overview.caseStudy.industry "' + cs.industry + '" is not an industry of the registry (shared.industryLabels, docs/INDUSTRIES.md)');
     }
     /* One or two headline figures. Two is the default; one is correct where
        only one real outcome exists, and padding the second slot with a
@@ -863,7 +869,7 @@ if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
     var seenKeys = [];
     o.industryCases.forEach(function (c, i) {
       var cw = w + ".industryCases[" + i + "]";
-      if (INDUSTRIES.indexOf(c.industry) === -1) fail(cw, 'industry "' + c.industry + '" is not in the fixed set of 16');
+      if (INDUSTRIES.indexOf(c.industry) === -1) fail(cw, 'industry "' + c.industry + '" is not an industry of the registry (shared.industryLabels, docs/INDUSTRIES.md)');
       else if (seenKeys.indexOf(c.industry) !== -1) fail(cw, 'industry "' + c.industry + '" appears twice — one tab per industry');
       else seenKeys.push(c.industry);
       ["label", "image", "problem", "solution"].forEach(function (k) {
@@ -1643,6 +1649,143 @@ if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
   });
 })();
 
+/* ---- round 33 · one industry registry, and the catalog's Industry group ----
+   (Alex, 2026-12-11; PROVENANCE §78; docs/INDUSTRIES.md.) An industry names
+   the kind of company the client is. shared.industryLabels is the one
+   registry: the Use cases tabs, the case studies and the catalog's Industry
+   filter read it, so a product is never filed under a name no page uses. The
+   Physical AI site lists the same construction industry under a longer name,
+   and its seven kinds of product maker are this site's Manufacturing in
+   detail; the two lists are kept in step by hand, through docs/INDUSTRIES.md.
+
+   facets.productIndustries is the one explicit table of which product answers
+   which industry; nothing is inferred from a page's words when the catalog
+   runs. A row holds every industry a client can be in for the product to
+   apply, the product's own Use cases tabs at the least, in the rail's order.
+   ["cross-industry"] means every industry and stands alone. */
+(function () {
+  var EVERY = "cross-industry";
+  var labels = (C.shared || {}).industryLabels || {};
+  INDUSTRIES.forEach(function (key) {
+    if (!str(labels[key])) fail("shared.industryLabels", 'no name for "' + key + '" — every industry of the registry carries one');
+  });
+  Object.keys(labels).forEach(function (key) {
+    if (INDUSTRIES.indexOf(key) === -1) {
+      fail("shared.industryLabels", '"' + key + '" is not in INDUSTRIES — an industry joins the registry here, in this checker and in docs/INDUSTRIES.md in one change');
+    }
+  });
+  [["construction", "Construction & engineering", 'the Physical AI site lists the same industry as "Construction & engineering services"; this site drops the last word to fit a tab, and the two names may not drift further apart'],
+    ["defense-security", "Defense & security", "the sector under the name the practice's solution × industry matrix gives it (PROVENANCE §78)"]
+  ].forEach(function (want) {
+    if (labels[want[0]] !== want[1]) {
+      fail("shared.industryLabels." + want[0], 'is "' + labels[want[0]] + '", expected "' + want[1] + '" — ' + want[2]);
+    }
+  });
+
+  /* An industry a page draws needs its icon (its photograph is checked where
+     it is used). One with neither can stand in the filter, never on a tab or
+     a case card. */
+  var appSrc = fs.readFileSync(path.join(root, "site/assets/app.js"), "utf8");
+  var drawn = {};
+  (C.products || []).forEach(function (p) {
+    var o = p.overview || {};
+    (arr(o.industryCases) ? o.industryCases : []).forEach(function (c) {
+      if (c && c.industry) drawn[c.industry] = "products[" + p.slug + "].overview.industryCases";
+    });
+    if (o.caseStudy && o.caseStudy.industry) drawn[o.caseStudy.industry] = "products[" + p.slug + "].overview.caseStudy";
+  });
+  (((C.overview || {}).caseStudies) || []).forEach(function (c) {
+    if (c && c.industry) drawn[c.industry] = "overview.caseStudies";
+  });
+  Object.keys(drawn).forEach(function (key) {
+    if (INDUSTRIES.indexOf(key) !== -1 && appSrc.indexOf('"industry-' + key + '":') === -1) {
+      fail(drawn[key], 'draws the industry "' + key + '", which has no "industry-' + key + '" icon in site/assets/app.js — add the icon and the photograph assets/img/industries/' + key + ".jpg first");
+    }
+  });
+
+  var f = C.facets || {};
+  if (f.industryLabel !== "Industry") {
+    fail("facets.industryLabel", 'is "' + f.industryLabel + '", expected "Industry" — the name of the rail group, and of the button that opens it where the rail stacks');
+  }
+  if (f.industryPicked !== undefined) {
+    fail("facets.industryPicked", "retired before it shipped — the closed group names the ticked industries themselves, so it needs no counter line");
+  }
+  var rail = INDUSTRIES.filter(function (key) { return key !== EVERY; }).sort(function (a, b) {
+    var x = String(labels[a] || a).toLowerCase();
+    var y = String(labels[b] || b).toLowerCase();
+    return x < y ? -1 : x > y ? 1 : 0;
+  });
+  if ((arr(f.industries) ? f.industries : []).join(" ") !== rail.join(" ")) {
+    fail("facets.industries", 'must list every industry of the registry but "' + EVERY + '", once each, in the alphabetical order of their names: ' + rail.join(", "));
+  }
+
+  var map = f.productIndustries;
+  if (!map || typeof map !== "object" || arr(map)) {
+    return fail("facets.productIndustries", "missing — the table of which product answers which industry");
+  }
+  var slugs = (C.products || []).map(function (p) { return p.slug; });
+  Object.keys(map).forEach(function (slug) {
+    if (slugs.indexOf(slug) === -1) fail("facets.productIndustries." + slug, "is no product's slug");
+  });
+  var named = {};
+  (C.products || []).forEach(function (p) {
+    var where = "facets.productIndustries." + p.slug;
+    var row = map[p.slug];
+    if (!arr(row) || !row.length) {
+      return fail(where, 'missing or empty — every product is filed under its industries, or under ["' + EVERY + '"]');
+    }
+    var tabs = (arr((p.overview || {}).industryCases) ? p.overview.industryCases : []).map(function (c) { return c.industry; });
+    if (row.indexOf(EVERY) !== -1) {
+      if (row.length !== 1) fail(where, '"' + EVERY + '" stands alone — a product for every industry is not also filed under some of them');
+      if (!isAccelerator(p) && tabs.indexOf(EVERY) === -1) {
+        fail(where, 'is ["' + EVERY + '"], but the product\'s Use cases carry no "Every industry" tab — the filter may not claim more than the page does');
+      }
+      return;
+    }
+    if (isAccelerator(p)) {
+      fail(where, 'an accelerator lists no industries on its page, so the filter cannot keep it for one industry and drop it for another: its row is ["' + EVERY + '"]');
+    }
+    var last = -1;
+    row.forEach(function (key, i) {
+      var at = rail.indexOf(key);
+      if (at === -1) return fail(where, '"' + key + '" is not an industry of the rail (facets.industries)');
+      if (row.indexOf(key) !== i) return fail(where, '"' + key + '" appears twice');
+      if (at < last) fail(where, '"' + key + '" is out of order — a row follows the rail\'s order, so two rows compare at a glance');
+      last = Math.max(last, at);
+      named[key] = true;
+    });
+    tabs.forEach(function (key) {
+      if (key === EVERY) fail(where, 'the product has an "Every industry" tab, so its row is ["' + EVERY + '"]');
+      else if (row.indexOf(key) === -1) fail(where, 'leaves out "' + key + '", an industry the product\'s own Use cases tab covers');
+    });
+  });
+  rail.forEach(function (key) {
+    if (!named[key]) {
+      fail("facets.industries", '"' + key + '" has no product filed under it by name — an industry with nothing of its own behind it is not offered (the Physical AI site\'s rule too)');
+    }
+  });
+
+  /* The catalog page: one checkbox per industry, the ticks in the address, the
+     one table read, and the filters that are on shown over the grid. */
+  var src = fs.readFileSync(path.join(root, "site/pages/products.js"), "utf8");
+  [['data-ind="', "the Industry group renders one checkbox per industry"],
+    ['"ind="', "the ticked industries are written to the address as ind=a,b, so a filtered catalog can be linked"],
+    ["facets.industries", "the rail lists facets.industries, in its order"],
+    ["facets.productIndustries", "a product is matched through facets.productIndustries, the one table"],
+    ['id="results-applied"', "the filters that are on show as chips under the search box: the rail is taller than most windows, so a ticked box can sit below its fold"]
+  ].forEach(function (want) {
+    if (src.indexOf(want[0]) === -1) fail("site/pages/products.js", "no " + want[0] + " — " + want[1]);
+  });
+  if (!/results-bar[\s\S]{0,900}id="results-count"[\s\S]{0,300}id="results-applied"/.test(src)) {
+    fail("site/pages/products.js", "the applied row closes the results bar, after the search box and the count, so neither moves when a filter goes on");
+  }
+  var css = fs.readFileSync(path.join(root, "site/assets/site.css"), "utf8");
+  var railRule = (css.match(/\n\.rail \{[^}]*\}/) || [""])[0];
+  if (!/position: sticky/.test(railRule) || !/max-height:/.test(railRule) || !/overflow-y: auto/.test(railRule)) {
+    fail("site/assets/site.css .rail", "the rail stays pinned beside the grid and scrolls inside itself (position: sticky, max-height, overflow-y: auto) — with the Industry group it is taller than most windows, and a pinned rail with no scroll of its own hides its foot");
+  }
+})();
+
 /* ---- round 9 · the interactive demo is a walkthrough, not a video ----
    Alex: "ERP Q&A has an interactive demo but no Demo tag". The badge and the
    Artifacts filter both read `demoUrl` — the walkthrough they open — where they
@@ -1890,7 +2033,7 @@ if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
     });
     checkCaseCustomer(cw, c, c.product && c.product.slug);
     if (CASE_STATUSES.indexOf(c.status) === -1) fail(cw, 'status "' + c.status + '" is not ' + CASE_STATUSES.join(" / "));
-    if (INDUSTRIES.indexOf(c.industry) === -1) fail(cw, 'industry "' + c.industry + '" is not in the fixed set of 16');
+    if (INDUSTRIES.indexOf(c.industry) === -1) fail(cw, 'industry "' + c.industry + '" is not an industry of the registry (shared.industryLabels, docs/INDUSTRIES.md)');
     else checkAsset(cw, "industry photograph", "assets/img/industries/" + c.industry + ".jpg");
     if (!c.metric || !str(c.metric.value) || !str(c.metric.label)) fail(cw, "metric needs { value, label }");
     else if (c.metric.value.length > 20) fail(cw, 'metric.value "' + c.metric.value + '" is too long to set large');
