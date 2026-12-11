@@ -30,11 +30,11 @@ The id is the key in `shared.industryLabels`, in a product's Use cases tabs (`ov
 
 | id | Name | Who it means here |
 |---|---|---|
-| `automotive` | Automotive | Businesses around vehicles in use: glazing and body-repair networks, car washes, dealers. A company that makes vehicles is also *Manufacturing*. |
+| `automotive` | Automotive | Businesses that service vehicles in use: glazing networks and car washes today. A company that makes vehicles is also *Manufacturing*. |
 | `construction` | Construction & engineering | Contractors that build and maintain buildings, roads and plants, and the firms that service what is in them (lifts, heating, fire systems). |
-| `defense-security` | Defense & security | Defence ministries, armed forces, security agencies and the contractors that build for them (ships, aircraft, vehicles). |
-| `energy` | Energy | Companies that produce, move or sell energy: oil and gas, power generation, pipelines, fuel stations and charging hubs. |
-| `financial-services` | Financial services | Banks, lenders, asset managers, and rental and leasing companies. |
+| `defense-security` | Defense & security | Defence and security organizations, and the contractors that build for them (ships, aircraft, vehicles). |
+| `energy` | Energy | Companies that produce or carry energy and run its plants, pipelines and charging hubs. |
+| `financial-services` | Financial services | Banks, lenders and investment firms, and rental and leasing companies. |
 | `healthcare` | Healthcare | Hospitals and care providers, and the service organizations that keep their equipment running. |
 | `insurance` | Insurance | Insurers: underwriting and claims. |
 | `logistics` | Logistics & supply chain | Carriers, freight forwarders, delivery fleets, container depots and distribution centres. |
@@ -42,7 +42,7 @@ The id is the key in `shared.industryLabels`, in a product's Use cases tabs (`ov
 | `life-sciences` | Pharma & life sciences | Drug makers and medical-technology companies. |
 | `professional-services` | Professional services | Firms that sell their people's time: consulting, engineering, legal and HR services. |
 | `public-sector` | Public sector | Government agencies, local government and publicly owned bodies. |
-| `retail` | Retail | Retailers and consumer chains, fuel-station shops included. |
+| `retail` | Retail | Retailers and consumer chains, fuel stations included. |
 | `telecom` | Telecom & cable | Operators of fixed, mobile and pay-TV networks. |
 | `travel-transport` | Travel & transport | Airlines, airports and ground handlers, truck stops, passenger and freight operators. |
 | `utilities` | Utilities | The regulated companies that supply homes and businesses over a network: electricity, gas, water. |
@@ -73,7 +73,7 @@ The Physical AI site shows an industry only when a solution has a real example f
 ## 3. Names
 
 - **One name per industry on both sites.** Where both list the same industry, the Physical AI site's name is the name; the Oracle site shortens it only where it is too long for a tab or a filter row. Today that is one case: *Construction & engineering services* there, *Construction & engineering* here (Alex, 2026-12-11). The checker holds the Oracle site's name.
-- **A source that groups industries differently is mapped onto these names, never added beside them.** The practice's solution-by-industry matrix (Inna Abolikhina's page *Packaged solutions built on OCI*, shared with Alex on 2026-12-11) has six columns. Each cell is read by its own words where a column covers two sectors:
+- **A source that groups industries differently is mapped onto these names, never added beside them.** The practice's solution-by-industry matrix (the first tab, *Packaged solutions on OCI*, of a page Inna Abolikhina shared with Alex on 2026-12-11) has six columns. Each cell is read by its own words where a column covers two sectors:
 
 | The matrix's column | Sectors here |
 |---|---|
