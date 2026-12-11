@@ -2596,6 +2596,13 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
   .flow-strip:has(.flow-sys--dest ~ .flow-sys--dest) .flow-pipe--in { grid-row: 1; }
   .flow-strip:has(.flow-sys--dest ~ .flow-sys--dest) .flow-pipe--out { grid-row: 3; }
 }
+/* On a phone the source takes the left column and the two destinations stack
+   on the right, so the way down sits under the source, the way back under
+   the destinations. */
+@media (max-width: 719px) {
+  .flow-strip:has(.flow-sys--dest ~ .flow-sys--dest) .flow-systems { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
+  .flow-strip:has(.flow-sys--dest ~ .flow-sys--dest) .flow-sys:first-child { grid-row: span 2; }
+}
 
 .flow-cloud {
   position: relative;
