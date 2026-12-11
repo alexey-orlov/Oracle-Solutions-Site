@@ -168,16 +168,26 @@ with the results line at the bar's right. Up to 720 px, where the rail stacks ov
 the grid, the bar is lifted above the rail, so the search box still comes first.
 
 **The filters that are on stand in a row under the search box** (round 33): one
-selected filter chip each (`.chip--filter`, pressed), in the rail's order, with a
-cross; a click takes that filter off. The row closes the results bar, after the
-count, so neither the box nor the count moves when a filter goes on, and it takes
-no room while nothing is filtered. The search text is not repeated in it.
+filter chip each (`.chip--filter`, in the selected look), in the rail's order,
+with a cross; a click takes that filter off. A chip is a plain button, not a
+pressed toggle, and a screen reader hears what it does: *Remove filter:* and the
+filter's name (`facets.removeLabel`). When one goes, the keyboard moves to the
+chip that took its place. The row closes the results bar, after the count, so
+neither the box nor the count moves when a filter goes on, and it takes no room
+while nothing is filtered. The search text is not repeated in it.
 
 **The rail stays pinned beside the grid and scrolls inside itself** (round 33).
 With four groups it is taller than most windows, so it is capped to the window's
 height; a fade at its foot says more is below, and one at its head that it has
-been scrolled. A rail that scrolled away with the page left an empty column
-beside the lower rows of tiles and put the filters out of reach.
+been scrolled. Its scroll padding equals the fades' depth, so a row the keyboard
+brings into view stops clear of them. A rail that scrolled away with the page
+left an empty column beside the lower rows of tiles and put the filters out of
+reach.
+
+**The keyboard keeps its place in the rail** (round 33). The rail is drawn again
+on every change, so focus returns to the control that was in use; where that
+control came back disabled or folded away, the nearest one that can take focus
+stands in, then *Clear filters*.
 
 ### 1.4 The Products page's head — softserveinc.com's About Us hero (§54)
 

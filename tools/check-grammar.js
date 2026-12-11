@@ -1676,7 +1676,7 @@ if (!arr(C.products) || solutionCount !== EXPECTED_SOLUTION_PRODUCTS) {
     }
   });
   [["construction", "Construction & engineering", 'the Physical AI site lists the same industry as "Construction & engineering services"; this site drops the last word to fit a tab, and the two names may not drift further apart'],
-    ["defense-security", "Defense & security", "the sector under the name the practice's solution × industry matrix gives it (PROVENANCE §78)"]
+    ["defense-security", "Defense & security", "the sector under the name the solution × industry matrix gives it (PROVENANCE §78)"]
   ].forEach(function (want) {
     if (labels[want[0]] !== want[1]) {
       fail("shared.industryLabels." + want[0], 'is "' + labels[want[0]] + '", expected "' + want[1] + '" — ' + want[2]);
