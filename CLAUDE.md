@@ -16,6 +16,7 @@ This repository is private and stays private: `docs/` holds customer names and l
 
 - **AO-Personal-OS** (`~/Documents/GitHub/AO-Personal-OS`): Alex's personal OS. The practice wiki is `context/areas/softserve/oracle*.md`, and the general client-document rules are `.claude/references/client-documents.md`. Read them from here. Wiki updates go through that repo's `context-update` skill, run in a session there.
 - **Oracle-Packaging-Skills** (`~/Documents/GitHub/Oracle-Packaging-Skills`): the `oracle-packs` plugin. `/oracle-packs:listing` and `/oracle-packs:demo` write product entries and walkthroughs into this site. They find it through `--site`, `$ORACLE_SITE_ROOT` or a session opened here, and they follow `site.manifest.json`. Changes to the plugin are made in that repo.
+- **Physical-AI-Site** (`~/Documents/GitHub/Physical-AI-Site`, a local folder, not a git repository): SoftServe R&D's Physical AI mini-site. The two sites share one industry list, kept here in `docs/INDUSTRIES.md`: read it before adding or renaming an industry on either site. That folder's files belong to its own sessions; nothing here writes there.
 
 ## Rules carried over from AO-Personal-OS
 
