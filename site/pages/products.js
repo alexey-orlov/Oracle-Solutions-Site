@@ -291,7 +291,7 @@
     var F = window.SITE_CONTENT.facets;
     var compact = isCompact();
     var picked = !foldOpen && state.ind.length
-      ? '<span class="rail-fold-picked">' +
+      ? ' <span class="rail-fold-picked">' +
           UI.esc(state.ind.map(function (id) { return UI.industryLabel(id); }).join(", ")) + "</span>"
       : "";
     var head = compact
