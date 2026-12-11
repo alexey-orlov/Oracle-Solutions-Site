@@ -4225,7 +4225,7 @@ window.SITE_CONTENT = {
         diagram: {
           source: {
             name: "Site device and cameras",
-            note: "with tills, site controllers and booking systems: sessions, payments, cards, bookings and flagged plates"
+            note: "with tills, site controllers and booking systems"
           },
           destinations: [
             { name: "Debt-recovery partner or police", note: "evidence pack sent for each case pursued" },
