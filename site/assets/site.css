@@ -2559,10 +2559,11 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
   align-items: stretch;
 }
 
-.flow-systems { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
+/* The systems column: equal rows, each as tall as the tallest box's text
+   needs, so the clip-path never cuts a line off. */
+.flow-systems { display: grid; grid-auto-rows: 1fr; gap: .75rem; min-width: 0; }
 
 .flow-sys {
-  flex: 1 1 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2675,7 +2676,7 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
    by side (in going down, back coming up), then the cloud. */
 @media (max-width: 719px) {
   .flow-strip { grid-template-columns: minmax(0, 1fr); row-gap: .625rem; }
-  .flow-systems { flex-direction: row; }
+  .flow-systems { grid-auto-flow: column; grid-auto-columns: 1fr; }
   .flow-sys { min-height: 0; padding: 1rem .75rem; }
   .flow-pipes { flex-direction: row; gap: 1rem; padding-inline: .25rem; }
   .flow-pipe { flex: 1 1 0; flex-direction: row; align-items: center; gap: .625rem; }
