@@ -1,14 +1,14 @@
 # Industries: one list for the Oracle site and the Physical AI site
 
-Read this before you add, rename or remove an industry on either site, file a product under an industry, or build anything that depends on a visitor's industry. Rewrite it to current truth when a list changes; never append a dated update.
+Read this before you add, rename or remove an industry on either site, file a product (a solution or an accelerator of the catalog) under an industry, or build anything that depends on a visitor's industry. Rewrite it to current truth when a list changes; never append a dated update.
 
-Current as of 2026-12-11 (PROVENANCE §78).
+Current as of 2026-12-11. The decisions behind it, and the source of every filing, are in the site's decision log, `docs/PROVENANCE.md` §78.
 
 ## 1. The rule
 
 An **industry** names the kind of company the client is. It is never a use case, a department or a technology.
 
-SoftServe R&D runs two seller sites, and they sell to different companies, so each shows its own part of one list:
+Two SoftServe mini-sites for sellers use this list. They sell to different companies, so each shows its own part of it:
 
 | Site | Its clients | How it groups them | Where its part is stored |
 |---|---|---|---|
@@ -18,28 +18,28 @@ SoftServe R&D runs two seller sites, and they sell to different companies, so ea
 **How the two parts join:**
 
 - **Every maker industry of the Physical AI site is the Oracle site's *Manufacturing*, seen closer.** A product the Physical AI site shows for any of the seven is filed under *Manufacturing* here.
-- **Construction is the one industry both sites list, and it has one name** (§3).
-- **No other pair is the same industry, even where the words are close.** *Medical & lab equipment* is the companies that make the scanner; *Healthcare* is the hospital that uses it. *Energy & building equipment* makes the inverter; *Energy* and *Utilities* run the plant and the grid. *Vehicles & aerospace* builds the car or the aircraft; *Automotive* and *Travel & transport* are the businesses that sell, repair and operate them.
-- **A client can be both a maker and a member of a sector** (a carmaker; a medical-equipment maker whose engineers work in hospitals). On the Oracle site the Industry filter takes several ticks for that reason: tick both.
+- **Construction is the one industry both sites list,** under one name that the Oracle site shortens (§3) and under each site's own id (§2).
+- **No other pair is the same industry, even where the words are close.** *Medical & lab equipment* is the companies that make the scanner; *Healthcare* is the hospital that uses it. *Energy & building equipment* makes the inverter; *Energy* and *Utilities* run the plant and the grid. *Vehicles & aerospace* builds the car or the aircraft; *Automotive* is the businesses that service it in use, and *Travel & transport* the ones that operate it.
+- **A maker can also sit in a sector:** a carmaker is *Manufacturing* and *Automotive*, a maker of medical equipment *Manufacturing* and *Pharma & life sciences*. On the Oracle site the Industry filter accepts several ticks, so tick both.
 
 ## 2. The list
 
 ### 2.1 Sectors (the Oracle site)
 
-The id is the key in `shared.industryLabels`, in a product's Use cases tabs (`overview.industryCases[].industry`), in a case study and in the catalog's filter table (`facets.productIndustries`). The last column says which companies the site's own use cases mean by the name.
+The id is the key in `shared.industryLabels`, in a product's Use cases tabs (`products[].overview.industryCases[].industry`), in the home page's case cards (`overview.caseStudies[].industry`) and in the product × industry table (`facets.productIndustries`, §4). The last column says which companies the site's own use cases mean by the name.
 
 | id | Name | Who it means here |
 |---|---|---|
 | `automotive` | Automotive | Businesses that service vehicles in use: glazing networks and car washes today. A company that makes vehicles is also *Manufacturing*. |
 | `construction` | Construction & engineering | Contractors that build and maintain buildings, roads and plants, and the firms that service what is in them (lifts, heating, fire systems). |
-| `defense-security` | Defense & security | Defence and security organizations, and the contractors that build for them (ships, aircraft, vehicles). |
+| `defense-security` | Defense & security | Defense and security organizations, and the contractors that build for them. A contractor that builds ships, aircraft or vehicles is also *Manufacturing*. |
 | `energy` | Energy | Companies that produce energy or run its large assets: power plants, pipelines, charging hubs. |
 | `financial-services` | Financial services | Banks, lenders and investment firms, and rental and leasing companies. |
 | `healthcare` | Healthcare | Hospitals and care providers, and the service organizations that keep their equipment running. |
 | `insurance` | Insurance | Insurers: underwriting and claims. |
-| `logistics` | Logistics & supply chain | Carriers, freight forwarders, delivery fleets, container depots and distribution centres. |
+| `logistics` | Logistics & supply chain | Carriers, freight forwarders, delivery fleets, container depots and distribution centers. |
 | `manufacturing` | Manufacturing | Companies that make physical products, from custom equipment to consumer goods. The Physical AI site splits it by product (§2.2). |
-| `life-sciences` | Pharma & life sciences | Drug makers and medical-technology companies. |
+| `life-sciences` | Pharma & life sciences | Drug makers and medical-technology companies. A company that makes medical equipment is also *Manufacturing*. |
 | `professional-services` | Professional services | Firms that sell their people's time: consulting, engineering, legal and HR services. |
 | `public-sector` | Public sector | Government agencies, local government and publicly owned bodies. |
 | `retail` | Retail | Retailers and consumer chains, fuel stations included. |
@@ -53,7 +53,7 @@ Two lines people ask about:
 - **Energy or Utilities?** A company that supplies homes and businesses, or runs the network that reaches them, is *Utilities*. One that produces energy or runs its large assets is *Energy*. An integrated company is both.
 - **Healthcare or Pharma & life sciences?** *Healthcare* treats patients. *Pharma & life sciences* makes the medicines and the medical technology.
 
-Every id has an icon, `industry-<id>` in `site/assets/app.js`, and every id but `defense-security` has a photograph, `site/assets/img/industries/<id>.jpg`. No Use cases tab or case study uses `defense-security` yet; the first one to use it needs the photograph first (`docs/ASSETS.md` §2 says how the others were made).
+Every id has an icon, `industry-<id>` in `site/assets/app.js`, and every id but `defense-security` has a photograph, `site/assets/img/industries/<id>.jpg`. No Use cases tab or case card uses `defense-security` yet; the first one to use it needs the photograph first (`docs/ASSETS.md` §2 says how the others were made).
 
 ### 2.2 Makers (the Physical AI site)
 
@@ -68,50 +68,50 @@ Every id has an icon, `industry-<id>` in `site/assets/app.js`, and every id but 
 | `consumer-electronics` | Consumer electronics & appliances | Manufacturing |
 | `construction-engineering` | Construction & engineering services | Construction & engineering |
 
-The Physical AI site shows an industry only when a solution has a real example for it, so the sixteen sectors are not offered there, and nothing in this file asks for that. A sector joins the Physical AI site's list on the day that site has an example for it, under the name it has here.
+The Physical AI site shows an industry only when a solution has a real example for it, so of the sixteen sectors it offers only Construction, and nothing here requires it to offer more. A sector joins its list on the day that site has an example for it, and the two sites then name it by the rule in §3.
 
 ## 3. Names
 
-- **One name per industry on both sites.** Where both list the same industry, the Physical AI site's name is the name; the Oracle site shortens it only where it is too long for a tab or a filter row. Today that is one case: *Construction & engineering services* there, *Construction & engineering* here (Alex, 2026-12-11). The checker holds the Oracle site's name.
-- **A source that groups industries differently is mapped onto these names, never added beside them.** The practice's solution-by-industry matrix (the first tab, *Packaged solutions on OCI*, of a page Inna Abolikhina shared with Alex on 2026-12-11) has six columns. Each cell is read by its own words where a column covers two sectors:
+- **An industry both sites list has one name: the Physical AI site's, which the Oracle site shortens only where it does not fit a tab or a filter row** (Alex, 2026-12-11). Today that is one case: *Construction & engineering services* there, *Construction & engineering* here. The site's checker, `tools/check-grammar.js`, fails any other spelling of the Oracle site's name.
+- **A source that groups industries differently is mapped onto these names, never added beside them.** The one such source so far is the solution-by-industry matrix: Inna Abolikhina's mapping of SoftServe's packaged Oracle solutions to six industries, on the first tab (*Packaged solutions on OCI*, Oracle's cloud) of a page she shared with Alex on 2026-12-11. Its link is in SoftServe SharePoint and is not stored in this repository. Where a column covers two sectors, each cell is filed under whichever of the two its text names, or both:
 
 | The matrix's column | Sectors here |
 |---|---|
 | Healthcare & research | Healthcare · Pharma & life sciences |
 | Government & public services | Public sector |
 | Energy & utilities | Energy · Utilities |
-| Defense & security | Defense & security (added for it, under its name) |
+| Defense & security | Defense & security (a sector added for this column, under the column's name) |
 | FSI | Financial services · Insurance |
 | Telco | Telecom & cable |
 
 ## 4. Which product answers which industry
 
-`site/data/content.js › facets.productIndustries` is the one table, a row per product slug, and the catalog's Industry filter reads nothing else. Nothing is inferred from a page's words when the site runs.
+`site/data/content.js › facets.productIndustries` is the product × industry table: a row per product slug, and the only thing the catalog's Industry filter reads. Nothing is inferred from a page's words when the site runs.
 
-A row lists every sector a client can be in for the product to apply, in the filter's order. It is built from four sources, each cell traced in PROVENANCE §78:
+A row lists every sector in which the product applies, in the same order as the filter. It is built from four sources, and `docs/PROVENANCE.md` §78 traces each cell to its source:
 
 1. the product's own Use cases tabs (always in the row; the checker fails a row that leaves one out);
-2. the practice's matrix, both of its marks (*named in the solution pack* and *also applies*);
+2. the matrix (§3): an industry counts whether its cell is marked *named in the solution pack* (the product's own sales materials name it) or *also applies* (the same solution fits an adjacent use case there);
 3. the Physical AI site's examples (`matrix/<solution>.json` there): a maker industry files the product under *Manufacturing*, construction under *Construction & engineering*;
-4. the page's own words, where a tab or the note over the tabs names another sector.
+4. the page's own words, where a tab or the line under the tabs (`overview.industriesNote`) names another sector.
 
-`["cross-industry"]` files a product under every industry and stands alone. A solution takes it only when its page carries an *Every industry* tab; an accelerator always does, since its page lists no industries.
+`["cross-industry"]` files a product under every industry and stands alone. A solution is filed under it only when its page has an *Every industry* tab; an accelerator is always filed under it, since its page names no industries.
 
 With an industry ticked, the catalog lists first the products whose own Use cases tab covers it: a visitor who opens one finds their industry on the page.
 
 ## 5. Changing the list
 
-**Add a sector to the Oracle site**, in one change:
+**Add a sector to the Oracle site**, in one change to every place that holds the list (the checker fails a change that misses any of the first four):
 
 1. `shared.industryLabels` in `site/data/content.js`: the id and the name.
-2. `INDUSTRIES` in `tools/check-grammar.js`.
-3. Its icon, `industry-<id>`, in `site/assets/app.js` (`VISUAL-GRAMMAR.md` §5 and §6).
-4. `facets.industries`, at its place in the alphabetical order of the names, and at least one product's row in `facets.productIndustries`: the checker fails an industry with no product filed under it by name.
-5. Its photograph, `site/assets/img/industries/<id>.jpg`, before a tab or a case study uses it.
+2. `INDUSTRIES` in `tools/check-grammar.js`: the id.
+3. Its icon, `industry-<id>`, in `site/assets/app.js` (`docs/VISUAL-GRAMMAR.md` §5 lists the industry icons, §6 says how one is added).
+4. `facets.industries`, the order the filter shows the industries in: the id at its place in the alphabetical order of the names. And at least one product's row in the product × industry table: the checker fails an industry with no product filed under it by name.
+5. Its photograph, `site/assets/img/industries/<id>.jpg`, before a tab or a case card uses it.
 6. This file, §2.1.
 
-**Rename one:** change the name in `shared.industryLabels` and in every tab that prints it (`industryCases[].label`), then here. Ids never change: they are in saved links (`?ind=`), in the packs' listings and in this table.
+**Rename one:** change the name in `shared.industryLabels` and in every tab that prints it (`industryCases[].label`), then here. Ids never change: saved links (`?ind=`), the product × industry table and the packaging plugin's own list of industries all hold them (the plugin, in the `Oracle-Packaging-Skills` repository, is the tool that writes a product's page from its spec).
 
-**Add or rename an industry on the Physical AI site:** read §1 first. If the Oracle site lists the same industry, use one name (§3). If it is a new kind of maker, it is *Manufacturing* here and nothing changes on this site. Then update §2.2.
+**Add or rename an industry on the Physical AI site:** read §1 first. If the Oracle site lists the same industry, name it by §3. If it is a new kind of maker, it is *Manufacturing* here and nothing changes on this site. Then update §2.2.
 
 **Before building anything that follows a visitor's industry** (a remembered choice, pages or files made for one industry), read `docs/INDUSTRY-CUSTOMIZATION.md`.
