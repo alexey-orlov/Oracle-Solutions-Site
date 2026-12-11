@@ -448,21 +448,19 @@
     }, 0);
   }
 
-  /* Beside the grid the rail stays in view while it fits the window; a rail
-     taller than the window scrolls with the page, so its foot is never cut
-     off (the product page's numbers widget does the same). Where the window
-     crosses 720 px the Industry group changes between a list and a fold, so
-     the rail is drawn again. One listener for the page's lifetime. */
+  /* Beside the grid the rail stays in view and is no taller than the window
+     (site.css), so with sixteen industries it scrolls inside itself. The fade
+     at its foot is drawn only while more of it lies below, as on the product
+     page's row of industry tabs. Where the window crosses 720 px the Industry
+     group changes between a list and a fold, so the rail is drawn again. One
+     resize listener for the page's lifetime. */
   var railEl = null;
   var railCompact = false;
 
   function measureRail() {
     if (!railEl || !railEl.isConnected) return;
-    railEl.classList.remove("is-tall");
-    var style = window.getComputedStyle(railEl);
-    if (style.position !== "sticky") return;
-    var top = parseFloat(style.top) || 0;
-    railEl.classList.toggle("is-tall", top + railEl.offsetHeight + 16 > window.innerHeight);
+    railEl.classList.toggle("has-more",
+      railEl.scrollHeight - railEl.scrollTop - railEl.clientHeight > 1);
   }
 
   window.addEventListener("resize", function () {
@@ -483,6 +481,7 @@
 
     railEl = rail;
     railCompact = isCompact();
+    rail.addEventListener("scroll", measureRail, { passive: true });
     measureRail();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureRail);
 

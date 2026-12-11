@@ -1263,7 +1263,23 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 /* ——— facet rail ——————————————————————————————————————— */
 
 .rail-layout { display: flex; gap: clamp(2rem, 3vw, 3rem); align-items: flex-start; }
-.rail { width: var(--sidebar); flex: none; position: sticky; top: calc(var(--nav-h) + 1.25rem); display: flex; flex-direction: column; gap: 1.75rem; }
+/* Round 33 (PROVENANCE §78): the rail stays in view beside the grid, as it
+   always has. With the Industry group it is taller than most windows, so it
+   is no taller than the window and scrolls inside itself; a fade at its foot
+   says it goes on (pages/products.js sets .has-more while it does). The
+   quarter-rem of padding, taken back by the margin, keeps the focus rings of
+   its options inside the scrolling box. */
+.rail {
+  width: calc(var(--sidebar) + .5rem); flex: none; position: sticky; top: calc(var(--nav-h) + 1rem);
+  display: flex; flex-direction: column; gap: 1.75rem;
+  max-height: calc(100vh - var(--nav-h) - 2rem); overflow-y: auto; scrollbar-width: thin;
+  padding: .25rem; margin: -.25rem;
+}
+.rail > * { flex: none; }
+.rail.has-more {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+}
 .rail-group { display: flex; flex-direction: column; gap: .75rem; }
 .rail-label { font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: var(--text-dim); }
 .rail-content { flex: 1; min-width: 0; }
@@ -1359,11 +1375,6 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
   .rail-fold .icon { transition: none; }
 }
 
-/* A rail taller than the window scrolls with the page, so its foot is never
-   cut off; pages/products.js measures it on mount, on resize and after each
-   change, as the product page measures its numbers widget. */
-.rail.is-tall { position: static; }
-
 .field { display: flex; flex-direction: column; gap: .5rem; }
 .field-label { font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: var(--text-dim); }
 .field-error { font-size: var(--fs-xs); color: var(--danger); }
@@ -1373,7 +1384,7 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 @media (max-width: 720px) {
   .form-grid { grid-template-columns: 1fr; }
   .rail-layout { flex-direction: column; }
-  .rail { width: 100%; position: static; }
+  .rail { width: 100%; position: static; max-height: none; overflow: visible; padding: 0; margin: 0; }
 }
 
 /* ——— empty state ——————————————————————————————————————— */
