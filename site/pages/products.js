@@ -357,11 +357,11 @@
       "</div>";
   }
 
-  /* Round 33 (PROVENANCE §78): what is applied, beside the search box. The
-     rail is taller than most windows now, so a filter a link arrived on can
-     sit below its fold; every filter that is on shows here as the site's
-     selected filter chip, in the rail's order, and a click takes it off. The
-     search text is not repeated: it is in the box beside the row. */
+  /* Round 33 (PROVENANCE §78): what is applied, in a row under the search
+     box. The rail is taller than most windows now, so a filter a link arrived
+     on can sit below its fold; every filter that is on shows here as the
+     site's selected filter chip, in the rail's order, and a click takes it
+     off. The search text is not repeated: it is in the box over the row. */
   function appliedHtml() {
     var UI = window.UI;
     var C = window.SITE_CONTENT;
@@ -456,9 +456,9 @@
                   '<input class="input" type="search" id="product-search" placeholder="' +
                     UI.esc(page.searchPlaceholder) + '" value="' + UI.esc(state.q) + '">' +
                 "</div>" +
-                '<div class="chip-row results-applied" id="results-applied">' + appliedHtml() + "</div>" +
                 '<p class="results-count" id="results-count" role="status" aria-live="polite">' +
                   UI.esc(countLine()) + "</p>" +
+                '<div class="chip-row results-applied" id="results-applied">' + appliedHtml() + "</div>" +
               "</div>" +
               '<div class="ptile-grid" id="product-results">' + resultsHtml() + "</div>" +
             "</div>" +

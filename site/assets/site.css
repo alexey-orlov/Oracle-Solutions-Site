@@ -1731,8 +1731,10 @@ hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 0; }
 .products-search { flex: 1 1 18rem; max-width: 32rem; }
 
 /* Round 33 (PROVENANCE §78): the filters that are on, as selected filter
-   chips beside the search box; each carries the cross that takes it off. The
-   row holds nothing, and takes no room, while no filter is on. */
+   chips in a row of their own under the search box and the count, so neither
+   moves when a filter goes on; each chip carries the cross that takes it
+   off. The row holds nothing, and takes no room, while no filter is on. */
+.results-applied { flex: 1 0 100%; }
 .results-applied:empty { display: none; }
 .results-applied .icon { width: .625rem; height: .625rem; flex: none; }
 
