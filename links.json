@@ -47,7 +47,7 @@
       "salesDeck": "https://softserveinc-my.sharepoint.com/:p:/p/olekorlov/cQoSskim0TnHQpUs1oGCMIgnEgUDbDcnFPqGCVgkEi032rjpRA",
       "featureList": "https://softserveinc-my.sharepoint.com/:w:/p/olekorlov/cQqI1kVM0qoBTJG3L9aaP6dGEgUDFxBzvOnbLHRsTadk5qRBhw",
       "interactiveDemo": "demo/project-history-insights/index.html",
-      "interactiveDemoArtifact": "https://claude.ai/artifact/7eNapRy3ET5pJmAtxGByxp",
+      "interactiveDemoArtifact": "https://softserveinc-my.sharepoint.com/:u:/p/olekorlov/IQBU3MY-A7TYR5xpHro0LzpzAUJQHBHTDwX49XtPPO9_AvM",
       "video": ""
     },
     "case-evidence-collection": {
@@ -91,12 +91,12 @@
       "video": ""
     },
     "application-management-agents": {
-      "onePager": "",
-      "salesDeck": "",
-      "featureList": "",
+      "onePager": "https://softserveinc-my.sharepoint.com/:b:/p/olekorlov/IQD-7nuqc2wVSLqkpBGqI6H1AXoUSTNJwwexst_N2nN6YOE",
+      "salesDeck": "https://softserveinc-my.sharepoint.com/:p:/p/olekorlov/IQDDA46A4HBVSZcKwHCRBbuSAa-LBvfiPocCoaB_z8hg5J0",
+      "featureList": "https://softserveinc-my.sharepoint.com/:w:/p/olekorlov/IQDZ6aSMhJHJTYVH6o5wzsjRAbOb-tTZTsqxJopXliAD87E",
       "interactiveDemo": "demo/application-management-agents/index.html",
-      "interactiveDemoArtifact": "https://claude.ai/artifact/PtaR31eXLK36KU6XHpRWxq",
-      "video": ""
+      "interactiveDemoArtifact": "https://softserveinc-my.sharepoint.com/:u:/p/olekorlov/IQC59_GOrG_HQaVsNJNLojF8AbrWuOM1fU7VA35K05gibDo",
+      "video": "https://softserveinc-my.sharepoint.com/:v:/p/olekorlov/IQBZQ-tqNLbvTbrmJruJnAN8AX-RQYnkqb-rdjLI7r-bMhE"
     },
     "ai-data-platform-accelerator": {
       "onePager": "https://softserveinc-my.sharepoint.com/:b:/r/personal/olekorlov_softserveinc_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Folekorlov%5Fsoftserveinc%5Fcom%2FDocuments%2FOracle%20AI%20%26%20Data%20Solutions%2FAI%20Data%20Platform%20accelerator%2FAI%20Data%20Platform%20accelerator%20%2D%20Sales%20one%2Dpager%20%2D%20Oracle%2Epdf&parent=%2Fpersonal%2Folekorlov%5Fsoftserveinc%5Fcom%2FDocuments%2FOracle%20AI%20%26%20Data%20Solutions%2FAI%20Data%20Platform%20accelerator&share=cQpmyLY98WNDTYKqm3l17ZInEgUDRJapIuwdogy11Ad0tLziVg",
@@ -107,11 +107,11 @@
       "video": ""
     },
     "vehicle-exception-review": {
-      "onePager": "",
-      "salesDeck": "",
-      "featureList": "",
+      "onePager": "https://softserveinc-my.sharepoint.com/:b:/p/olekorlov/IQBjjkWrXL5KQa7gOYC7pl8fAeZeWTdTe1khdN8-nswZ0GY",
+      "salesDeck": "https://softserveinc-my.sharepoint.com/:p:/p/olekorlov/IQAMJ69E7m_FTZ8gHoO-VKyIAT9b6AtgnxD50H3eJ3M2cwI",
+      "featureList": "https://softserveinc-my.sharepoint.com/:w:/p/olekorlov/IQDojPjbl5UhQ6B0_0WlR-1KAX4uyhHXUmkmRJ98xrSvBws",
       "interactiveDemo": "demo/vehicle-exception-review/index.html",
-      "interactiveDemoArtifact": "https://claude.ai/artifact/BBhQbomUdxnQyJgEiVXYoc",
+      "interactiveDemoArtifact": "https://softserveinc-my.sharepoint.com/:u:/p/olekorlov/IQB6Sc7BZqm9RLYq-CTv2bOPATy4N-dFZ68YVCmJUaptInQ",
       "video": ""
     }
   }
