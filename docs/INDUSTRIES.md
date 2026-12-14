@@ -2,7 +2,7 @@
 
 Read this before you add, rename or remove an industry on either site, file a product (a solution or an accelerator of the catalog) under an industry, or build anything that depends on a visitor's industry. Rewrite it to current truth when a list changes; never append a dated update.
 
-Current as of 2026-12-11. The decisions behind it, and the source of every filing, are in the site's decision log, `docs/PROVENANCE.md` §78.
+Current as of 2026-12-14. The decisions behind it, and the source of every filing, are in the site's decision log, `docs/PROVENANCE.md` §78.
 
 ## 1. The rule
 
@@ -66,13 +66,13 @@ Every id has an icon, `industry-<id>` in `site/assets/app.js`, and every id but 
 | `energy-building` | Energy & building equipment | Manufacturing |
 | `business-electronics` | Business electronics & chips | Manufacturing |
 | `consumer-electronics` | Consumer electronics & appliances | Manufacturing |
-| `construction-engineering` | Construction & engineering services | Construction & engineering |
+| `construction-engineering` | Construction & building services | Construction & engineering |
 
 Of the Oracle site's sixteen sectors, the Physical AI site offers only Construction, because it shows an industry only when a solution has a real example for it; nothing here requires it to offer more. A sector joins its list on the day that site has an example for it, and the two sites then name it by the rule in §3.
 
 ## 3. Names
 
-- **An industry both sites list has one name: the Physical AI site's, which the Oracle site shortens only where it does not fit a tab or a filter row** (Alex, 2026-12-11). Today that is one case: *Construction & engineering services* there, *Construction & engineering* here. The site's checker, `tools/check-grammar.js`, fails the Oracle site if it calls that industry anything but *Construction & engineering*.
+- **An industry both sites list has one name: the Physical AI site's, which the Oracle site shortens only where it does not fit a tab or a filter row** (Alex, 2026-12-11). Today that is one case, and it is mid-rename. The Physical AI site calls the industry *Construction & building services* since 2026-12-14, at Alex's word of that day, so that the name covers the firms that service what is in buildings as well as contractors (until then: *Construction & engineering services*). By this rule the Oracle site's short form becomes *Construction & building*. The Oracle site still prints *Construction & engineering*, and its checker, `tools/check-grammar.js`, still fails any other name: the rename here (`shared.industryLabels`, the three tabs that print the label, the checker's expected name, §2.1 and §2.2's last column, this paragraph) is one change by §5, for a session opened in this repository.
 - **A source that groups industries differently is mapped onto these names; a sector is added only for a column none of them covers, under that column's name.** The one such source so far is the solution-by-industry matrix: a mapping of SoftServe's packaged Oracle solutions to six industries by Inna Abolikhina (SoftServe presales and program management), on the first tab (*Packaged solutions on OCI*, Oracle's cloud) of a page she shared with Alex on 2026-12-11. Its link is in SoftServe SharePoint and is not stored in this repository. Where a column covers two sectors, each cell is filed under whichever of the two its text names, or both:
 
 | The matrix's column | Sectors here |
