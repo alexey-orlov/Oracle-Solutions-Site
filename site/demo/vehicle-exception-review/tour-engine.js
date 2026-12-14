@@ -91,6 +91,26 @@
       MAJOR_I.push(MAJOR_N[m]);
     });
 
+    /* Does a callout W wide and h tall at (top, left) overlap rect R? */
+    function overlaps(top, left, h, R) {
+      return !(left + W <= R.left || left >= R.right || top + h <= R.top || top >= R.bottom);
+    }
+
+    /* The four places beside rect R, the step's own side first, each slid
+       along R's edge so that it stays inside the window. */
+    function besides(R, first, h) {
+      var order = ["bottom", "top", "right", "left"];
+      if (first && order.indexOf(first) > 0) order = [first].concat(order.filter(function (s) { return s !== first; }));
+      return order.map(function (s) {
+        if (s === "bottom" || s === "top") {
+          return { s: s, t: s === "bottom" ? R.bottom + GAP : R.top - GAP - h,
+            l: Math.max(8, Math.min(innerWidth - W - 8, R.left)) };
+        }
+        return { s: s, l: s === "right" ? R.right + GAP : R.left - GAP - W,
+          t: Math.max(8, Math.min(innerHeight - h - 8, R.top - 8)) };
+      });
+    }
+
     var tour = {
       active: false,
       i: 0,
@@ -310,6 +330,25 @@
             else { top = Math.max(8, Math.min(innerHeight - h - 8, kr.bottom + GAP)); side = "bottom"; }
           }
         }
+
+        /* Never cover the control this step asks the viewer to click: a
+           covered control cannot be clicked, and the viewer is stuck. On a
+           tall window the place under the element to keep clear can be the
+           control's own row. When the place chosen above covers the control,
+           take the first place beside the control, then beside that element,
+           that covers neither; failing that, the first that leaves the control
+           clear. A passive step's target is read, not clicked: left as placed. */
+        var tr = !st.passive && this.target.getBoundingClientRect();
+        if (tr && tr.width && tr.height && overlaps(top, left, h, tr)) {
+          var keepR = keep && document.body.contains(keep) ? keep.getBoundingClientRect() : null;
+          if (keepR && !(keepR.width && keepR.height)) keepR = null;
+          var spots = besides(r, st.side, h).concat(keepR ? besides(keepR, st.side, h) : []).filter(function (c) {
+            return c.t >= 8 && c.t + h <= innerHeight - 8 && c.l >= 8 && c.l + W <= innerWidth - 8;
+          });
+          var spot = spots.filter(function (c) { return !overlaps(c.t, c.l, h, tr) && !(keepR && overlaps(c.t, c.l, h, keepR)); })[0] ||
+            spots.filter(function (c) { return !overlaps(c.t, c.l, h, tr); })[0];
+          if (spot) { top = spot.t; left = spot.l; side = spot.s; }
+        }
         this.el.style.top = top + "px";
         this.el.style.left = left + "px";
         this.el.dataset.side = side;
@@ -323,6 +362,15 @@
         var keep = st.avoid();
         if (!keep || !document.body.contains(keep)) return false;
         var a = this.el.getBoundingClientRect(), b = keep.getBoundingClientRect();
+        if (!b.width || !b.height) return false;
+        return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+      },
+
+      /* QA hook: is the callout covering the control this step asks for? */
+      targetHit: function () {
+        var st = STEPS[this.i];
+        if (!this.active || this.el.hidden || !st || st.passive || !this.target) return false;
+        var a = this.el.getBoundingClientRect(), b = this.target.getBoundingClientRect();
         if (!b.width || !b.height) return false;
         return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
       },
