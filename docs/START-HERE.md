@@ -30,7 +30,12 @@ Current as of 2026-12-11, after §78 (**the catalog filters by industry**: an *I
   - Shared UI and the router: `site/assets/app.js`.
   - Forms: `site/assets/forms.js`. The emails they send: `mail/` — the words, the layout, the pictures, test or live — run by an n8n workflow; `mail/README.md` is its manual.
   - Links: `links.json` at the repo root holds every link a product uses and is the only file that stores one; it never ships. Each product is keyed by its slug, which is also the listing's slug, the pack's `slug:` in Oracle-Packaging-Skills and its walkthrough's folder `site/demo/<slug>/`. The site's `data/links.js` is never a file: `tools/site_links.py` builds it from `links.json` when asked, on every request in `tools/serve.py` and once per publish.
-- **Preview:** the site is a claude.ai page, and so is the archived theme. Both URLs are also in `site.manifest.json`, which the packaging plugin reads; change them in both places.
+- **Where readers open it** (Alex, 2026-12-14): the copy SoftServe hosts at https://oracle-softservedev-practice.web.app, the address Alex gives when he announces products. Its pages ask for a one-time code sent to a @softserveinc.com or @oracle.com address; its walkthroughs, at `/demo/<slug>/`, load without one (checked 2026-12-14). Nothing in this repo deploys it:
+  1. A session changes this repo (autosync pushes it) and, where the change shows there, the claude.ai page (§6) and the walkthroughs' one-file copies in OneDrive (§4, *A session makes the share links itself*).
+  2. Alex tells Olha Hanushchak (SoftServe engineering) that it is ready.
+  3. Her team pulls this repo into a repository in SoftServe's infrastructure, adapts it there for that infrastructure, with AI tools as well, and deploys it. What it serves is not this tree: the pages are a React build, and each walkthrough's `index.html` carries an added reduced-motion block (seen 2026-12-14).
+  So a change reaches that site's readers only with her next deploy. A round's report says which files she will need to take.
+- **Preview:** the page sessions publish to is a claude.ai page, and so is the archived theme. Both URLs are also in `site.manifest.json`, which the packaging plugin reads; change them in both places.
   - **The site:** https://claude.ai/artifact/KatyxyiAdW8HRZJagjy15k. This is the one to publish to, since 2026-12-09 (§73). It belongs to the Claude account Alex works from, because a session publishes only to a page its own account owns. **It is shared with Alex's organization** (`get_artifact` reads `org`, checked 2026-12-10), so every publish is live at once for anyone at SoftServe who has the link, and a visitor outside it is asked to sign in; only Alex changes its sharing, from the page's Share menu.
   - **The earlier link:** https://claude.ai/artifact/HTEJADBQF3ZevFPuSoTHri. It belongs to another Claude account, shows §69 with nine products and is frozen: nothing publishes to it.
   - **The archive** (previous near-black theme, frozen): https://claude.ai/artifact/98wafGUphFSyGSr6ctJiiN (the same artifact as https://claude.ai/code/artifact/41e4f3b6-47d9-4ef2-af99-99c40c02b89b). Do not republish it.
@@ -246,7 +251,7 @@ Two more, from Alex's review of round 10 (2026-09-23), and they hold everywhere:
    - Update SCHEMA, CONFIG, VISUAL-GRAMMAR and README wherever the contract moved.
    - Rewrite this page wherever the brief, a rule or a procedure changed.
    - Bump `contract.round` in `site.manifest.json` when the round moved a content key, a switch, a tab, a checker rule or a publish rule; the packaging plugin compares it with its own.
-7. **Report** to Alex: what changed, what was decided differently and why, and what is still open.
+7. **Report** to Alex: what changed, what was decided differently and why, what is still open, and which files Olha Hanushchak will need to take for the web.app site (§1).
 
 ## 6. Run, QA, publish (short version)
 

@@ -7,6 +7,7 @@ This repository is private and stays private: `docs/` holds customer names and l
 ## Layout
 
 - `site/` is the publish root: a static, hash-routed site with no build step.
+- Readers open SoftServe's own build of this repo at `oracle-softservedev-practice.web.app`. Olha Hanushchak's team pulls the repo, adapts it and deploys it after Alex tells her a change is ready, so a change reaches that site only with her next deploy (START-HERE §1).
 - `links.json` holds every link a product's sales kit uses and `mail/` the emails the forms send (manual: `mail/README.md`). Neither is ever published. A live trigger URL (the n8n webhook) never enters git: it lives in `.work/n8n/` on the Mac that built the workflow.
 - `tools/check-grammar.js` is the site's checker and its gate. Every owner rule that can be checked becomes an assertion there.
 - `docs/` holds the site's own records.
