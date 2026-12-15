@@ -82,10 +82,11 @@ def clean(src, dst, p, work):
 
 
 def car_mask(clean_png, p, work, name):
-    """Car paint only: inside the car outline, not a person, window or wheel, not a coloured or bright part."""
+    """Car paint only: inside the car outline, not a person, window, grille, wheel or plate, not a coloured or bright part."""
     poly = os.path.join(work, name + "-poly.png")
     draw = ["-size", "%dx%d" % (SRC_W, SRC_H), "xc:black", "-fill", "white", "-draw", "polygon " + pts(p["car"])]
-    for cut in p.get("people", []) + p.get("glass", []):
+    cuts = p.get("people", []) + p.get("cutouts", []) + ([p["plate"]] if p.get("plate") else [])
+    for cut in cuts:
         draw += ["-fill", "black", "-draw", "polygon " + pts(cut)]
     for cx, cy, rx, ry in p.get("wheels", []):
         draw += ["-fill", "black", "-draw", "ellipse %g,%g %g,%g 0,360" % (cx, cy, rx, ry)]
