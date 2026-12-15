@@ -535,15 +535,21 @@ window.VER = (function () {
   };
 })();
 
-/* Drawn camera views. The console's photos have no known licence, so every
- * frame is a flat schematic: one small function per scene returns the scene's
- * background and where the vehicle stands; VER.frame() adds the vehicle, the
- * bounding box (coloured by the event's box state), the plate chip, the
- * camera chip and the timestamp. Added for the UI; no figure or wording above
- * is touched. */
+/* Camera views. A case whose every frame the operator console photographed (a
+ * car at the entrance, the pumps, the shop and the exit) shows those photos:
+ * cleaned, with the car repainted to the case's colour, and in infrared-style
+ * grey at night (photos.js, built by tools/vehicle-photos/build.py). Every
+ * other case (the truck, the motorbike, the chargers and the car wash) keeps a
+ * flat schematic: one small function per scene returns the scene's background
+ * and where the vehicle stands. VER.frame() adds the vehicle (drawings only),
+ * the plate, the bounding box (coloured by the event's box state), the plate
+ * chip, the camera chip and the timestamp. The photographed cases' cars are
+ * hatchbacks, as in the photos. */
 (function (V) {
   "use strict";
   var uid = 0;
+  var PH = window.VER_PHOTOS || null;
+  var PHOTO_SCENE = { entrance: 1, pump: 1, till: 1, exit: 1 };
   var FONT = ' font-family="system-ui, -apple-system, Segoe UI, sans-serif"';
   var PAINT = [["blue", "#3F6FB5"], ["grey", "#7B8592"], ["dark", "#3B424D"], ["white", "#D5DAE2"],
     ["silver", "#AEB6C1"], ["black", "#262A31"], ["green", "#4E7F5C"], ["red", "#B5483E"]];
@@ -698,10 +704,92 @@ window.VER = (function () {
     var w = text.length * size * 0.6 + 16;
     return R(x, y, w, size + 10, fill, ' rx="5"') + T(x + 8, y + size + 2.5, size, ink, text, ' font-weight="700"');
   }
+  /* The camera chip (top left) and the timestamp (top right). */
+  function camLabels(o) {
+    var out = "", cam = (o.cam || "") + (o.place ? " · " + o.place : "");
+    out += R(14, 14, cam.length * 7.6 + 40, 28, "#080C12", ' opacity=".74" rx="6"');
+    out += R(24, 22, 15, 11, "none", ' stroke="#E6EBF2" stroke-width="1.6" rx="2"') + C(31.5, 27.5, 3, "#E6EBF2");
+    out += T(46, 33, 13, "#E6EBF2", cam, ' font-weight="600"');
+    if (o.t) {
+      var tw = o.t.length * 7.6 + 20;
+      out += R(626 - tw, 14, tw, 28, "#080C12", ' opacity=".74" rx="6"') + T(636 - tw, 33, 13, "#E6EBF2", o.t, ' font-weight="600"');
+    }
+    return out;
+  }
 
-  /* o: { vehicle, box, cam, place, t, plateText, platePrint, glare, mini } */
+  /* ---- photos ---- */
+  function paintOf(colour) {
+    var m = /\b(blue|white|green|red)\b/i.exec(colour || "");
+    return m ? m[1].toLowerCase() : "as"; /* grey, silver, dark: the car as photographed */
+  }
+  function isNight(t) {
+    var m = /(\d{1,2}):\d{2}/.exec(t || ""), h = m ? +m[1] : 12;
+    return h >= 20 || h < 6;
+  }
+  function photoKey(subject, i) {
+    var ev = subject.events[i], next = subject.events[i + 1], scene = ev.scene;
+    if (!PHOTO_SCENE[scene]) return null;
+    if (scene === "pump") {
+      scene = /^Fuelling started/.test(ev.title) ? "pumpFuel" : next && next.scene === "till" ? "pumpWalk" : "pumpDone";
+    }
+    return { scene: scene, key: scene + "-" + (scene === "till" ? "as" : isNight(ev.t) ? "night" : paintOf(subject.vehicle && subject.vehicle.colour)) };
+  }
+  /* The photo for event i of a visit or case, or null for the drawing. A case
+     is shown in photos only when every one of its frames has one, so no case
+     mixes photos and drawings. */
+  function photoFor(subject, i) {
+    if (!PH || !subject || !subject.events) return null;
+    var v = subject.vehicle || {};
+    if (v.type && v.type !== "car") return null;
+    for (var k = 0; k < subject.events.length; k++) {
+      var pk = photoKey(subject, k);
+      if (!pk || PH.keys.indexOf(pk.key) === -1) return null;
+    }
+    var p = photoKey(subject, i);
+    return { key: p.key, geo: PH.geo[p.scene] || {} };
+  }
+  /* The case's plate printed on the photo's plate: drawn 64 x 15 and mapped
+     onto the plate's corners (top left, top right, bottom right, bottom left). */
+  function platePhoto(q, text, glare, gid) {
+    var a = (q[1][0] - q[0][0]) / 64, b = (q[1][1] - q[0][1]) / 64, c = (q[3][0] - q[0][0]) / 15, d = (q[3][1] - q[0][1]) / 15;
+    var m = [a, b, c, d, q[0][0], q[0][1]].map(function (n) { return Math.round(n * 1000) / 1000; }).join(" ");
+    var out = '<g transform="matrix(' + m + ')">' + R(0, 0, 64, 15, "#E9ECF0", ' rx="1.5" stroke="#2A2F36" stroke-width=".9"');
+    if (text) out += T(32, 11.3, 10.5, "#111827", text, ' text-anchor="middle" font-weight="700" letter-spacing=".4"');
+    out += "</g>";
+    if (glare) {
+      var cx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, cy = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4, w = Math.abs(q[1][0] - q[0][0]);
+      out += '<ellipse cx="' + f(cx + w * 0.06) + '" cy="' + f(cy) + '" rx="' + f(w * 0.78) + '" ry="' + f(w * 0.34) + '" fill="url(#' + gid + ')"/>';
+    }
+    return out;
+  }
+  function photoFrame(p, o) {
+    var g = p.geo, v = o.vehicle || {}, id = "vg" + (++uid), b = g.box;
+    var state = BOX[o.box] ? o.box : "neutral", col = BOX[state];
+    var out = '<svg class="ph ph-' + p.key + '" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid ' + (o.mini ? "slice" : "meet") +
+      '" role="img" aria-label="Photo from the ' + esc((o.place || "").toLowerCase()) + ' camera">';
+    out += '<defs><radialGradient id="' + id + '" cx="50%" cy="50%" r="72%"><stop offset="62%" stop-color="#000" stop-opacity="0"/>' +
+      '<stop offset="100%" stop-color="#000" stop-opacity=".38"/></radialGradient>' +
+      '<radialGradient id="' + id + 'g"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".96"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".82"/>' +
+      '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>';
+    if (g.plate) out += platePhoto(g.plate, o.platePrint !== undefined ? o.platePrint : (v.plate || ""), o.glare, id + "g");
+    /* The shop photo has no vehicle: no bounding box, no plate chip. */
+    if (b) {
+      out += '<rect x="' + f(b[0]) + '" y="' + f(b[1]) + '" width="' + f(b[2] - b[0]) + '" height="' + f(b[3] - b[1]) +
+        '" fill="' + col + '" fill-opacity=".06" stroke="' + col + '" stroke-width="' + (o.mini ? 5 : 2.5) + '" rx="4"/>';
+    }
+    out += R(0, 0, 640, 360, "url(#" + id + ")");
+    if (!o.mini) {
+      var label = b ? (o.plateText || "") : "";
+      if (label) out += chip(b[0], b[1] - 30 < 50 ? b[1] + 6 : b[1] - 30, label, col, BOX_INK[state], 13);
+      out += camLabels(o);
+    }
+    return out + "</svg>";
+  }
+
+  /* o: { vehicle, box, cam, place, t, plateText, platePrint, glare, mini, photo } */
   function frame(sceneName, o) {
     o = o || {};
+    if (o.photo) return photoFrame(o.photo, o);
     var sc = (scenes[sceneName] || scenes.entrance)();
     var v = o.vehicle || {}, id = "vg" + (++uid);
     var out = '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid ' + (o.mini ? "slice" : "meet") + '" role="img" aria-label="Drawing of the ' +
@@ -728,18 +816,12 @@ window.VER = (function () {
         var cy = b[1] - 30 < 50 ? b[1] + 6 : b[1] - 30;
         out += chip(b[0], cy, label, col, BOX_INK[state], 13);
       }
-      var cam = (o.cam || "") + (o.place ? " · " + o.place : "");
-      out += R(14, 14, cam.length * 7.6 + 40, 28, "#080C12", ' opacity=".74" rx="6"');
-      out += R(24, 22, 15, 11, "none", ' stroke="#E6EBF2" stroke-width="1.6" rx="2"') + C(31.5, 27.5, 3, "#E6EBF2");
-      out += T(46, 33, 13, "#E6EBF2", cam, ' font-weight="600"');
-      if (o.t) {
-        var tw = o.t.length * 7.6 + 20;
-        out += R(626 - tw, 14, tw, 28, "#080C12", ' opacity=".74" rx="6"') + T(636 - tw, 33, 13, "#E6EBF2", o.t, ' font-weight="600"');
-      }
+      out += camLabels(o);
     }
     return out + "</svg>";
   }
 
   V.scenes = scenes;
   V.frame = frame;
+  V.photoFor = photoFor;
 })(window.VER);

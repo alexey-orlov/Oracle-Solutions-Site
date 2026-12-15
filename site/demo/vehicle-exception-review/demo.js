@@ -73,6 +73,7 @@
         o.plateText = ev.read + (o.glare ? " · glare" : "");
       }
     }
+    o.photo = V.photoFor(subject, i);
     return V.frame(ev.scene, o);
   }
   /* A frame from the camera that read the plate clean (the check frame and
