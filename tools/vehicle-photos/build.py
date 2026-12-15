@@ -32,6 +32,12 @@ def run(args):
         sys.exit("magick failed: %s\n%s" % (" ".join(str(a) for a in args[:6]), r.stderr.strip()))
 
 
+def masked(dst, src, mask, out):
+    """dst with src laid over it where mask is white (mask = a greyscale picture)."""
+    run([dst, "(", src, mask, "-alpha", "off", "-compose", "copy-opacity", "-composite", ")",
+         "-compose", "over", "-composite", out])
+
+
 def pts(poly):
     return " ".join("%g,%g" % (x, y) for x, y in poly)
 
@@ -70,7 +76,9 @@ def clean(src, dst, p, work):
         mask = os.path.join(work, "faces.png")
         draw = " ".join("ellipse %g,%g %g,%g 0,360" % (cx, cy, rx, ry) for cx, cy, rx, ry in faces)
         run(["-size", "%dx%d" % (SRC_W, SRC_H), "xc:black", "-fill", "white", "-draw", draw, "-blur", "0x3", mask])
-        run([dst, "(", "+clone", "-blur", "0x7", ")", mask, "-compose", "over", "-composite", dst])
+        blurred = os.path.join(work, "blurred.png")
+        run([dst, "-blur", "0x7", blurred])
+        masked(dst, blurred, mask, dst)
 
 
 def car_mask(clean_png, p, work, name):
@@ -95,7 +103,7 @@ def variant(clean_png, out_png, p, v, paints, work, name):
     elif v == "night":
         run([clean_png, "-colorspace", "Gray", "-level", "6%,92%", "-gamma", "0.9",
              "(", "-size", "%dx%d" % (SRC_W, SRC_H), "radial-gradient:gray(100%)-gray(40%)", ")",
-             "-compose", "multiply", "-composite", "-attenuate", "0.3", "+noise", "Gaussian", "-colorspace", "sRGB", out_png])
+             "-compose", "multiply", "-composite", "-colorspace", "sRGB", out_png])
     else:
         mask = car_mask(clean_png, p, work, name)
         if v == "white":
@@ -105,11 +113,11 @@ def variant(clean_png, out_png, p, v, paints, work, name):
             run([clean_png, "-colorspace", "HSL", "-channel", "B", "-separate", "+channel", "-level", "22%,34%", step])
             mw = os.path.join(work, name + "-maskw.png")
             run([mask, step, "-compose", "multiply", "-composite", mw])
-            run([clean_png, lifted, mw, "-compose", "over", "-composite", out_png])
+            masked(clean_png, lifted, mw, out_png)
         else:
             tinted = os.path.join(work, name + "-tint.png")
             run([clean_png, "(", "+clone", "-fill", paints[v], "-colorize", "100", ")", "-compose", "colorize", "-composite", tinted])
-            run([clean_png, tinted, mask, "-compose", "over", "-composite", out_png])
+            masked(clean_png, tinted, mask, out_png)
 
 
 def geometry(p):
