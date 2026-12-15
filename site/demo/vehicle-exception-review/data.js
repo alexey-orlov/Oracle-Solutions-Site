@@ -126,7 +126,7 @@ window.VER = (function () {
   var cases = [
     {
       id: "p4", ref: "VX-0412", kind: "unpaid", place: "Pump 4", zone: "fuel", day: "Tue", time: "21:47",
-      vehicle: { type: "car", colour: "Grey estate", plate: "KRT 418", read: 0.98 },
+      vehicle: { type: "car", colour: "Grey hatchback", plate: "KRT 418", read: 0.98 },
       session: { id: "S-42977", what: "Petrol · 52.3\u00a0L" }, amount: 84.60,
       rule: "Left the site with no till payment for its session",
       why: "Plate read clean on the way in and out, and no payment for pump 4.",
@@ -164,7 +164,7 @@ window.VER = (function () {
     },
     {
       id: "p2", ref: "VX-0409", kind: "unable", place: "Pump 2", zone: "fuel", day: "Mon", time: "08:25",
-      vehicle: { type: "car", colour: "White saloon", plate: "BNR 552", read: 0.99 },
+      vehicle: { type: "car", colour: "White hatchback", plate: "BNR 552", read: 0.99 },
       session: { id: "S-41203", what: "Diesel · 35.2\u00a0L" }, amount: 61.20,
       rule: "No payment for the session; the driver stayed at the till",
       why: "The driver told the till they could not pay; staff took their details first.",
@@ -182,7 +182,7 @@ window.VER = (function () {
     },
     {
       id: "p5", ref: "VX-0410", kind: "watch", place: "Pump 5", zone: "fuel", day: "Mon", time: "14:33",
-      vehicle: { type: "car", colour: "Silver SUV", plate: "TDK 930", read: 0.99 },
+      vehicle: { type: "car", colour: "Silver hatchback", plate: "TDK 930", read: 0.99 },
       session: { id: "S-41851", what: "Petrol · 44.9\u00a0L" }, amount: 73.10,
       rule: "Plate on the watch list the network supplies",
       why: "Shown on arrival, so staff asked for payment before the pump started.",
@@ -248,7 +248,7 @@ window.VER = (function () {
     },
     {
       id: "p1", ref: "VX-0413", kind: "unpaid", place: "Pump 1", zone: "fuel", day: "Wed", time: "09:17",
-      vehicle: { type: "car", colour: "Green estate", plate: "OBK 802", read: 0.99 },
+      vehicle: { type: "car", colour: "Green hatchback", plate: "OBK 802", read: 0.99 },
       session: { id: "S-42981", what: "Diesel · 33.4\u00a0L" }, amount: 58.40,
       rule: "No till payment for pump 1's session",
       why: "{eur:58.40} was paid at the till for pump 2 while this car was at pump 1: likely keyed to the wrong pump.",
