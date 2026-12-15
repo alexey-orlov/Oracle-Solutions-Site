@@ -82,11 +82,13 @@ def clean(src, dst, p, work):
 
 
 def car_mask(clean_png, p, work, name):
-    """Car paint only: inside the car outline, not a person, not a coloured or bright part."""
+    """Car paint only: inside the car outline, not a person, window or wheel, not a coloured or bright part."""
     poly = os.path.join(work, name + "-poly.png")
     draw = ["-size", "%dx%d" % (SRC_W, SRC_H), "xc:black", "-fill", "white", "-draw", "polygon " + pts(p["car"])]
-    for person in p.get("people", []):
-        draw += ["-fill", "black", "-draw", "polygon " + pts(person)]
+    for cut in p.get("people", []) + p.get("glass", []):
+        draw += ["-fill", "black", "-draw", "polygon " + pts(cut)]
+    for cx, cy, rx, ry in p.get("wheels", []):
+        draw += ["-fill", "black", "-draw", "ellipse %g,%g %g,%g 0,360" % (cx, cy, rx, ry)]
     run(draw + [poly])
     lowsat = os.path.join(work, name + "-lowsat.png")
     run([clean_png, "-colorspace", "HSL", "-channel", "G", "-separate", "+channel", "-level", "18%,30%", "-negate", lowsat])
@@ -116,7 +118,8 @@ def variant(clean_png, out_png, p, v, paints, work, name):
             masked(clean_png, lifted, mw, out_png)
         else:
             tinted = os.path.join(work, name + "-tint.png")
-            run([clean_png, "(", "+clone", "-fill", paints[v], "-colorize", "100", ")", "-compose", "colorize", "-composite", tinted])
+            run([clean_png, "(", "+clone", "-fill", paints[v]["colour"], "-colorize", "100", ")", "-compose", "colorize", "-composite",
+                 "-modulate", "%d,100,100" % paints[v]["lum"], tinted])
             masked(clean_png, tinted, mask, out_png)
 
 
