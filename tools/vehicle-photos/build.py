@@ -128,6 +128,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
     ap.add_argument("--preview")
+    ap.add_argument("--out", default=OUT_JS, help="where to write photos.js (default: the walkthrough's folder)")
     a = ap.parse_args()
     spec = json.load(open(os.path.join(HERE, "spec.json")))
     out = spec["out"]
@@ -181,8 +182,8 @@ def main():
         "})();",
         "",
     ]
-    open(OUT_JS, "w").write("\n".join(lines))
-    print("wrote %s (%.0f KB)" % (os.path.relpath(OUT_JS, ROOT), os.path.getsize(OUT_JS) / 1024.0))
+    open(a.out, "w").write("\n".join(lines))
+    print("wrote %s (%.0f KB)" % (a.out, os.path.getsize(a.out) / 1024.0))
     shutil.rmtree(work)
 
 
