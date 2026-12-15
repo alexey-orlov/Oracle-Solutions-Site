@@ -182,7 +182,7 @@ window.VER = (function () {
     },
     {
       id: "p5", ref: "VX-0410", kind: "watch", place: "Pump 5", zone: "fuel", day: "Mon", time: "14:33",
-      vehicle: { type: "car", colour: "Silver hatchback", plate: "TDK 930", read: 0.99 },
+      vehicle: { type: "car", colour: "Dark grey hatchback", plate: "TDK 930", read: 0.99 },
       session: { id: "S-41851", what: "Petrol · 44.9\u00a0L" }, amount: 73.10,
       rule: "Plate on the watch list the network supplies",
       why: "Shown on arrival, so staff asked for payment before the pump started.",
