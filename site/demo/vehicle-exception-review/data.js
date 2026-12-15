@@ -758,7 +758,7 @@ window.VER = (function () {
     out += "</g>";
     if (glare) {
       var cx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, cy = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4, w = Math.abs(q[1][0] - q[0][0]);
-      out += '<ellipse cx="' + f(cx + w * 0.06) + '" cy="' + f(cy) + '" rx="' + f(w * 0.78) + '" ry="' + f(w * 0.34) + '" fill="url(#' + gid + ')"/>';
+      out += '<ellipse cx="' + f(cx + w * 0.06) + '" cy="' + f(cy) + '" rx="' + f(w * 0.84) + '" ry="' + f(w * 0.4) + '" fill="url(#' + gid + ')"/>';
     }
     return out;
   }
@@ -769,7 +769,7 @@ window.VER = (function () {
       '" role="img" aria-label="Photo from the ' + esc((o.place || "").toLowerCase()) + ' camera">';
     out += '<defs><radialGradient id="' + id + '" cx="50%" cy="50%" r="72%"><stop offset="62%" stop-color="#000" stop-opacity="0"/>' +
       '<stop offset="100%" stop-color="#000" stop-opacity=".38"/></radialGradient>' +
-      '<radialGradient id="' + id + 'g"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".96"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".82"/>' +
+      '<radialGradient id="' + id + 'g"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".98"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".9"/>' +
       '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>';
     if (g.plate) out += platePhoto(g.plate, o.platePrint !== undefined ? o.platePrint : (v.plate || ""), o.glare, id + "g");
     /* The shop photo has no vehicle: no bounding box, no plate chip. */
