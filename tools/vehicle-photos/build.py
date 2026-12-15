@@ -4,7 +4,11 @@
     python3 -I tools/vehicle-photos/build.py --src <folder of console photos> [--preview <folder>]
 
 The source folder holds the operator console's brand-free event photos under
-the console's own names (entrance-arrival.jpg, pump-fuelling.jpg, ...). Each
+the console's own names (entrance-arrival.jpg, pump-fuelling.jpg, ...), cleared
+for this use by the product's lead, Dmytro Dudchenko (2026-12-14). They sit in
+the pack's work folder on Alex's Mac,
+~/oracle-packs/vehicle-exception-review/.scratch/sources/console-photos/, and
+never in this repo: they still carry the original plates and faces. Each
 photo named in spec.json is cleaned (plates blanked, diesel label and island
 numbers replaced, the yellow give-way sign made white, faces blurred), turned
 into the variants the spec lists (the car repainted blue, white, green or red;
