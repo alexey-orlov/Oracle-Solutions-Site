@@ -24,7 +24,7 @@ mkdirSync(OUT, { recursive: true });
 let W = +(process.env.W || 1440), H = +(process.env.H || 900);
 const DPR = +(process.env.DPR || 1);
 
-const chrome = spawn(CH, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+const chrome = spawn(CH, ["--headless=new", "--use-mock-keychain", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
   "--disable-extensions", "--disable-sync", `--remote-debugging-port=${PORT}`,
   `--user-data-dir=${OUT}/../chrome-profile-${PORT}`, `--window-size=${W},${H}`, "--hide-scrollbars", "about:blank"],
   { stdio: "ignore" });

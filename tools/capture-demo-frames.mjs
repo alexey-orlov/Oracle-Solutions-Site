@@ -26,7 +26,7 @@ const PORT = 9333;
 mkdirSync(OUT, { recursive: true });
 const W = +(process.env.W || 1600), H = +(process.env.H || 1000);
 
-const chrome = spawn(CH, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync",
+const chrome = spawn(CH, ["--headless=new", "--use-mock-keychain", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-sync",
   `--remote-debugging-port=${PORT}`, `--user-data-dir=${OUT}/../chrome-profile-cdp`, `--window-size=${W},${H}`, "--hide-scrollbars", "about:blank"],
   { stdio: "ignore" });
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));

@@ -24,7 +24,7 @@ const SETTLE = +(process.env.SETTLE || 2000);
 const SIZES = (process.env.SIZES || "1440x900,1280x800,1180x820,1100x800,899x900,768x1024m,375x812m").split(",");
 const SHOTS = (process.env.SHOTS || "").split(",").filter(Boolean);
 mkdirSync(OUT, { recursive: true });
-const chrome = spawn(CH, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+const chrome = spawn(CH, ["--headless=new", "--use-mock-keychain", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
   "--disable-extensions", "--disable-sync", `--remote-debugging-port=${PORT}`,
   `--user-data-dir=${OUT}/../chrome-profile-${PORT}`, "--window-size=1440,900", "--hide-scrollbars", "about:blank"],
   { stdio: "ignore" });
