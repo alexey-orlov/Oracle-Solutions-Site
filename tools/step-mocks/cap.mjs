@@ -15,10 +15,13 @@
 //   {"size": {"w": 375, "h": 812, "mobile": true}}  change the viewport
 // Every shot prints "shot <name>" so a caller can log per unit of work.
 import { spawn } from "node:child_process";
-import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const [,, URL_, OUT] = process.argv;
-const CH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+// Google's chrome-headless-shell when it is installed: the Chrome app shows in the Dock at every start,
+// and starts that overlap crash it with a "Google Chrome cannot be opened" dialog (2026-12-17).
+const HEADLESS_SHELL = `${process.env.HOME}/.local/share/chrome-headless-shell/current/chrome-headless-shell`;
+const CH = existsSync(HEADLESS_SHELL) ? HEADLESS_SHELL : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = +(process.env.PORT || 9334);
 mkdirSync(OUT, { recursive: true });
 let W = +(process.env.W || 1440), H = +(process.env.H || 900);

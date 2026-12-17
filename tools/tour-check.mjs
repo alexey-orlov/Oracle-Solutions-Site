@@ -14,11 +14,14 @@
 // Each step: Next on a step that only shows, Skip where the step offers it,
 // otherwise a click on the step's target. One line per size. No dependencies: Node >= 22.
 import { spawn } from "node:child_process";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync } from "node:fs";
 
 const [,, URL_, OUT] = process.argv;
 if (!URL_ || !OUT) { console.error("usage: node tools/tour-check.mjs <walkthrough url> <outdir>"); process.exit(2); }
-const CH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+// Google's chrome-headless-shell when it is installed: the Chrome app shows in the Dock at every start,
+// and starts that overlap crash it with a "Google Chrome cannot be opened" dialog (2026-12-17).
+const HEADLESS_SHELL = `${process.env.HOME}/.local/share/chrome-headless-shell/current/chrome-headless-shell`;
+const CH = existsSync(HEADLESS_SHELL) ? HEADLESS_SHELL : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = +(process.env.PORT || 9351);
 const SETTLE = +(process.env.SETTLE || 2000);
 const SIZES = (process.env.SIZES || "1440x900,1280x800,1180x820,1100x800,899x900,768x1024m,375x812m").split(",");

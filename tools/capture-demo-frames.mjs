@@ -18,10 +18,13 @@
 // Fonts from Google are blocked (ALLOW_NET=1 to allow) so a slow network cannot
 // stall the capture; system fallbacks render instead.
 import { spawn } from "node:child_process";
-import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 
 const [,, URL_, OUT, SCENES] = process.argv;
-const CH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+// Google's chrome-headless-shell when it is installed: the Chrome app shows in the Dock at every start,
+// and starts that overlap crash it with a "Google Chrome cannot be opened" dialog (2026-12-17).
+const HEADLESS_SHELL = `${process.env.HOME}/.local/share/chrome-headless-shell/current/chrome-headless-shell`;
+const CH = existsSync(HEADLESS_SHELL) ? HEADLESS_SHELL : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PORT = 9333;
 mkdirSync(OUT, { recursive: true });
 const W = +(process.env.W || 1600), H = +(process.env.H || 1000);
